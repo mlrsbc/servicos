@@ -727,6 +727,101 @@
     .reveal{transform:none}
     h1 .hl::after{transform:scaleX(1)}
   }
+
+  /* ---------- quatro abas: Início, Resultados, Planos, Contato ---------- */
+  .view{animation:viewIn .45s var(--ease) both}
+  #resultados,#contato,#planos{padding-top:clamp(36px,5vw,64px)}
+  #questionario{scroll-margin-top:76px}
+  #planos-catalogo{scroll-margin-top:76px;padding-top:clamp(36px,5vw,64px)}
+  .nav nav button[data-goto="inicio"]{display:block}
+  @media(max-width:760px){
+    .nav{flex-wrap:nowrap;min-height:60px;padding:0;row-gap:0;gap:4px}
+    .brandmark{order:0;min-height:44px;gap:0}
+    .brandmark>span:last-child{display:none}
+    .nav nav{order:0;flex:1 1 auto;margin-left:auto;width:auto;justify-content:flex-end;gap:0}
+    .nav nav button{flex:none;padding:10px 7px;font-size:.82rem;line-height:1.15;white-space:nowrap;text-align:center;min-height:44px}
+    .nav nav button.nav-cta{padding:10px 10px}
+    .nav nav button.theme-btn{width:40px;height:40px;min-height:40px}
+    section[id]{scroll-margin-top:72px}
+    #questionario{scroll-margin-top:64px}
+  }
+  @media(max-width:380px){
+    .nav nav button{padding:10px 5px;font-size:.76rem}
+    .nav nav button.nav-cta{padding:10px 7px}
+    .mr-logo{width:34px;height:34px}
+  }
+
+  /* entrada do questionário por nome (Resultados e Contato) */
+  .name-entry{
+    margin-top:clamp(26px,4vw,40px);background:var(--surface);border:2px solid var(--ink);
+    border-radius:16px;padding:clamp(22px,3.5vw,32px);box-shadow:var(--shadow);
+  }
+  .name-entry h2,.name-entry h3{font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.022em;line-height:1.16;margin:0 0 8px}
+  .name-entry h2::before,.name-entry h3::before{content:"";display:block;width:38px;height:6px;border-radius:3px;background:var(--signal);margin-bottom:16px}
+  .name-entry p{color:var(--muted);margin:0 0 20px;max-width:42em;font-size:.98rem}
+  .name-entry p b{color:var(--ink)}
+  .name-entry-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .name-entry .field{flex:1 1 260px;margin:0;max-width:26em}
+  .name-entry .form-error{margin:12px 0 0}
+  .cta .name-entry{background:#1a1a1a;border-color:#333331;box-shadow:none;margin-top:28px;position:relative;z-index:1}
+  .cta .name-entry h3{color:#ffffff}
+  .cta .name-entry p{color:#d8d8d2}
+  .cta .name-entry p b{color:#ffffff}
+  .cta .name-entry .field label{color:#ffffff}
+  .cta .name-entry .field input{background:#111111;color:#ffffff;border-color:#444440}
+  .cta .name-entry .field input:focus{border-color:#ffffff}
+  .cta .name-entry .form-error{color:#f2b8b5}
+
+  /* resultados: formas de otimização */
+  .opt-rows{border-top:2px solid var(--ink);margin-bottom:clamp(34px,5vw,54px)}
+  .opt-row{
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,.85fr);
+    gap:10px 34px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start;
+  }
+  @media(max-width:860px){.opt-row{grid-template-columns:1fr;gap:8px}}
+  .opt-row h3{font-size:1.18rem;letter-spacing:-.018em;line-height:1.22;margin:0;display:flex;gap:10px;align-items:flex-start}
+  .opt-row h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--signal);flex:none;margin-top:7px}
+  .opt-row p{margin:0;color:var(--muted);font-size:.97rem}
+  .opt-row p b{color:var(--ink)}
+  .opt-proof{font-size:.93rem;color:var(--muted)}
+  .opt-proof b{display:block;color:var(--ink);font-size:1.22rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+
+  /* ---------- cabeçalho: logo MR + Consultoria de Marketplaces ----------
+     O nome ao lado do logo não repete o MR. No celular o cabeçalho vira
+     duas linhas: logo, nome e tema na primeira; as quatro abas na segunda,
+     para o nome continuar visível sem apertar as abas. */
+  .brand-text{white-space:nowrap;font-size:1rem;font-weight:700;letter-spacing:-.01em}
+  @media(max-width:980px){
+    .brandmark>span:last-child{display:block}
+  }
+  .hero h1{margin-top:0}
+
+  /* botões ao final da página Início, depois das informações */
+  .inicio-end{padding:0 0 clamp(48px,7vw,84px)}
+  .inicio-end-inner{border-top:2px solid var(--ink);padding-top:clamp(28px,4vw,44px)}
+  .inicio-end h2{margin:0 0 10px;font-size:clamp(1.5rem,3vw,2.1rem)}
+  .inicio-end p{color:var(--muted);max-width:44em;margin:0 0 24px;font-size:1.02rem}
+  .inicio-end p b{color:var(--ink)}
+
+  @media(max-width:760px){
+    .nav{flex-wrap:wrap;min-height:0;padding:8px 0 6px;gap:2px 8px}
+    .brandmark{order:1;gap:10px;min-height:44px}
+    .brandmark>span:last-child{display:block}
+    .brand-text{font-size:.94rem}
+    .theme-btn{order:2;margin-left:auto;width:42px;height:42px;min-height:42px;flex:none}
+    .nav nav{order:3;flex:1 1 100%;margin-left:0;width:100%;justify-content:space-between;gap:0}
+    .nav nav button{flex:1 1 auto;padding:8px 4px;font-size:.86rem;text-align:center;white-space:nowrap}
+    .nav nav button.nav-cta{flex:1 1 auto;padding:8px 10px}
+    section[id]{scroll-margin-top:112px}
+    #questionario,#planos-catalogo{scroll-margin-top:112px}
+    .flow{min-height:calc(100dvh - 128px)}
+  }
+  @media(max-width:380px){
+    .brand-text{font-size:.88rem}
+    .nav nav button{padding:8px 3px;font-size:.8rem}
+    .nav nav button.nav-cta{padding:8px 7px}
+  }
+
 </style>
 </head>
 <body>
@@ -735,41 +830,32 @@
   <div class="wrap nav">
     <button class="brandmark" type="button" data-goto="inicio" aria-label="MR Consultoria de Marketplaces — voltar ao início">
       <span class="mr-logo" aria-hidden="true">MR<i>.</i></span>
-      <span>MR Consultoria<small>DE MARKETPLACES</small></span>
+      <span class="brand-text">Consultoria de Marketplaces</span>
     </button>
-    <nav aria-label="Seções do site">
+    <nav aria-label="Abas do site">
       <button type="button" data-goto="inicio" aria-current="page">Início</button>
-      <button type="button" data-goto="quem-atua">Quem atua</button>
-      <button type="button" data-goto="experiencia">Experiência e cases</button>
-      <button type="button" data-goto="questionario">Questionário</button>
+      <button type="button" data-goto="resultados">Resultados</button>
       <button type="button" data-goto="planos">Planos</button>
       <button type="button" class="nav-cta" data-goto="contato">Contato</button>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
     </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
   </div>
 </header>
 
 <main>
 
-  <!-- ============ PÁGINA PRINCIPAL ============ -->
+  <!-- ============ ABA: INÍCIO (empresa e sobre Mauricio) ============ -->
   <div class="view" id="view-inicio">
-
     <!-- PRIMEIRA TELA -->
     <div class="hero" id="inicio">
       <div class="wrap">
-        <span class="kicker">MR Consultoria de Marketplaces</span>
         <h1>Organizar a operação para vender no Mercado Livre e na Shopee, com <span class="hl">margem</span> e controle.</h1>
-        <p class="lead">A MR Consultoria de Marketplaces atende empresas que estão começando a vender online e empresas que já vendem, mas sem saber quanto cada produto rende. O trabalho organiza catálogo, preço, Ads e rotina para a venda crescer com margem conhecida e processo sob controle.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#questionario">Começar o questionário <span class="arr" aria-hidden="true">→</span></a>
-          <button class="btn btn-ghost" type="button" data-goto="quem-atua">Conhecer quem atua</button>
-        </div>
-        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ remoto, direto com Mauricio Rodrigues.</p>
+        <p class="lead">A consultoria atende empresas que estão começando a vender online e empresas que já vendem, mas sem saber quanto cada produto rende. O trabalho organiza catálogo, preço, Ads e rotina para a venda crescer com margem conhecida e processo sob controle.</p>
 
         <ul class="hero-points">
           <li><b>Para quem é</b>Empresa começando a vender online ou já vendendo em marketplace, que precisa de direção sem montar uma equipe interna para isso.</li>
           <li><b>Problema que resolve</b>Vender sem margem clara, anúncio sem padrão, Ads sem leitura de retorno e rotina sem prioridade definida.</li>
-          <li><b>Próximo passo</b>Responder ao questionário: no final você vê o plano indicado para o seu momento, com preço e limite, antes de deixar seus dados.</li>
+          <li><b>Questionário</b>Serve para indicar o plano do seu momento: você responde perguntas curtas, vê o plano indicado com preço e limite e, ao deixar e-mail e WhatsApp, libera a mensagem com o resumo das respostas para continuar a conversa.</li>
         </ul>
       </div>
     </div>
@@ -786,7 +872,7 @@
           <div class="quem-card reveal">
             <span class="mr-logo" aria-hidden="true">MR<i>.</i></span>
             <h3>Mauricio Rodrigues</h3>
-            <p class="quem-role">Analista de e-commerce e marketplaces, responsável pela MR Consultoria de Marketplaces.</p>
+            <p class="quem-role">Analista de e-commerce e marketplaces, responsável pela consultoria.</p>
             <ul class="quem-meta">
               <li><b>Base:</b> São Bernardo do Campo/SP</li>
               <li><b>Atendimento:</b> PJ remoto, para empresas de todo o Brasil</li>
@@ -816,14 +902,58 @@
       </div>
     </section>
 
+    <!-- BOTÕES AO FINAL DO INÍCIO -->
+    <div class="inicio-end">
+      <div class="wrap">
+        <div class="inicio-end-inner reveal">
+          <h2>Qual plano combina com o seu momento?</h2>
+          <p>O questionário serve para isso: você responde <b>perguntas curtas</b> sobre a sua operação e vê o <b>plano indicado, com preço e limite</b>. Depois, ao deixar seu e-mail e WhatsApp, você libera a <b>mensagem com o resumo das respostas</b> para continuar a conversa com Mauricio.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-start-questionnaire>Começar o questionário <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn-ghost" type="button" data-goto="resultados">Ver resultados</button>
+          </div>
+          <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ remoto, direto com Mauricio Rodrigues.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ ABA: RESULTADOS ============ -->
+  <div class="view" id="view-resultados" hidden>
     <!-- EXPERIÊNCIA E CASES -->
-    <section id="experiencia">
+    <section id="resultados">
       <div class="wrap">
         <div class="sec-head reveal">
-          <span class="kicker">Experiência e cases</span>
-          <h2>Experiência de operação, mostrada em dois cases.</h2>
-          <p>Os nomes das empresas são <b>fictícios</b>, para não expor cliente nem operação. O primeiro case mostra <b>resultado de vendas medido</b>, comparando o mesmo período de dois anos. O segundo mostra <b>escala e nível de conta alcançados</b> em operação multicanal — sem número de vendas, porque o resultado dele é outro, e está dito no próprio case.</p>
+          <span class="kicker">Resultados</span>
+          <h2>Otimização com organização, estrutura e processo.</h2>
+          <p>Resultado em marketplace não vem de uma ação isolada. Vem de <b>organização, estrutura e processos definidos</b>, alinhados com <b>estratégia e análise dos números</b>: saber qual produto sustenta a receita, quanto cada venda rende depois das tarifas, onde o anúncio ajuda e onde ele só consome margem. Abaixo estão as formas de otimização que já apliquei e que são possíveis com esse trabalho — mostradas em dois cases reais, com nomes fictícios.</p>
         </div>
+
+
+        <div class="opt-rows reveal" aria-label="Formas de otimização">
+          <div class="opt-row">
+            <h3>Concentrar o esforço no produto que sustenta a receita</h3>
+            <p>Com o catálogo lido por participação na receita, anúncio, estoque e preço passam a proteger primeiro o produto principal, em vez de espalhar esforço por itens baratos de pouco retorno. <b>É organização de prioridade, não sorte de catálogo.</b></p>
+            <div class="opt-proof"><b>10,1% → 49,0%</b>da receita vinda dos quadros montados (case 1)</div>
+          </div>
+          <div class="opt-row">
+            <h3>Preço com margem conhecida, produto a produto</h3>
+            <p>Custo, embalagem, comissão e frete dentro da conta, com preço mínimo e preço ideal abertos. A venda deixa de buscar volume a qualquer preço e passa a buscar <b>valor por pedido</b>, com o líquido acompanhado depois das tarifas.</p>
+            <div class="opt-proof"><b>Ticket +62,3%</b>R$ 76,82 → R$ 124,65 por pedido (case 1)</div>
+          </div>
+          <div class="opt-row">
+            <h3>Ads com critério, sem depender de anúncio para vender</h3>
+            <p>Campanhas acompanhadas por retorno, com orçamento onde o anúncio devolve venda com margem. O objetivo não é gastar mais em mídia: é a receita crescer com uma <b>fatia menor vinda de publicidade</b>.</p>
+            <div class="opt-proof"><b>25,8% → 14,9%</b>das vendas por publicidade na receita (case 1)</div>
+          </div>
+          <div class="opt-row">
+            <h3>Estrutura e rotina para a conta subir de nível</h3>
+            <p>Catálogo com padrão, reputação acompanhada e rotina de loja com responsável e prazo. É essa estrutura, mantida mês a mês, que sustenta <b>selo e nível altos</b> em contas iniciadas do zero — sem prometer selo para conta nova, porque ele depende dos critérios de cada canal.</p>
+            <div class="opt-proof"><b>5 de 5 com selo</b>contas Shopee gerenciadas; 3 lojas Platinum em equipe no Mercado Livre (case 2)</div>
+          </div>
+        </div>
+        <p class="case-note reveal">Os dois cases abaixo mostram esses resultados com gráficos. Os nomes das empresas são fictícios, para não expor cliente nem operação. O primeiro mostra resultado de vendas medido, comparando o mesmo período de dois anos. O segundo mostra escala e nível de conta alcançados — sem número de vendas, porque o resultado dele é outro, e está dito no próprio case. Nenhum dos dois é promessa de que o mesmo resultado se repita igual em outra empresa.</p>
 
         <div class="case-head reveal">
           <span class="kicker">Case 1 · nome fictício</span>
@@ -949,8 +1079,8 @@
             <p>Em um ano, a mesma operação passou a faturar mais por mês, com menos pedidos, ticket maior e uma fatia menor da receita vindo de publicidade. É o retrato de janeiro a julho de 2025 contra janeiro a julho de 2026, com nome fictício — sem prometer que o mesmo resultado venha de uma única ação, nem que se repita igual em outra empresa.</p>
           </div>
           <div class="case-actions">
-            <button class="btn btn-signal" type="button" data-goto="questionario">Quero vender com mais valor <span aria-hidden="true">→</span></button>
-            <button class="btn btn-outline" type="button" data-goto="planos">Ver os planos</button>
+            <button class="btn btn-signal" type="button" data-start-questionnaire>Quero vender com mais valor <span aria-hidden="true">→</span></button>
+            <button class="btn btn-outline" type="button" data-goto="planos-catalogo">Ver os planos</button>
           </div>
         </div>
 
@@ -1020,16 +1150,39 @@
             <p>Responda ao questionário e veja o plano indicado para o seu momento — começar, organizar ou delegar o canal — com preço e limite definidos antes de qualquer conversa.</p>
           </div>
           <div class="case-actions">
-            <button class="btn btn-signal" type="button" data-goto="questionario">Responder ao questionário <span aria-hidden="true">→</span></button>
-            <button class="btn btn-outline" type="button" data-goto="planos">Ver os planos</button>
+            <button class="btn btn-signal" type="button" data-start-questionnaire>Responder ao questionário <span aria-hidden="true">→</span></button>
+            <button class="btn btn-outline" type="button" data-goto="planos-catalogo">Ver os planos</button>
           </div>
+        </div>
+        <div class="name-entry reveal">
+          <h2>Quer esse tipo de otimização na sua operação?</h2>
+          <p>O questionário serve para indicar o plano do seu momento: você responde <b>perguntas curtas</b>, vê o <b>plano indicado com preço e limite</b> e, ao deixar e-mail e WhatsApp, libera a <b>mensagem com o resumo das respostas</b> para continuar a conversa. Comece pelo seu nome.</p>
+          <form class="js-name-entry" novalidate>
+            <div class="name-entry-row">
+              <div class="field">
+                <label for="nameEntry-resultados">Seu nome</label>
+                <input id="nameEntry-resultados" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+              </div>
+              <button class="btn btn-primary" type="submit">Prosseguir para o questionário <span class="arr" aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-error" hidden>Escreva seu nome para continuar.</p>
+          </form>
         </div>
       </div>
     </section>
+  </div>
 
-    <!-- QUESTIONÁRIO: uma tela, pergunta e respostas sempre visíveis -->
-    <section id="questionario">
+  <!-- ============ ABA: PLANOS (questionário dentro dela) ============ -->
+  <div class="view" id="view-planos" hidden>
+    <section id="planos" style="padding-top:clamp(36px,5vw,64px)">
       <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Planos</span>
+          <h2>Questionário e planos, na mesma aba.</h2>
+          <p>Responda ao questionário e veja o plano indicado para o seu momento, com preço e limite, antes de deixar seus dados. Logo abaixo estão todos os planos, pontuais e recorrentes, com escopo e limite fechados.</p>
+        </div>
+
+        <div id="questionario">
         <div class="flow" id="flow">
           <aside class="flow-side" aria-label="Suas respostas até aqui. Toque numa resposta amarela para voltar àquela pergunta e corrigir; as outras respostas ficam guardadas.">
             <div class="side-head">
@@ -1049,32 +1202,10 @@
             <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CONTATO -->
-    <section id="contato" style="padding-top:0">
-      <div class="wrap">
-        <div class="cta reveal">
-          <h2>Quer conversar sobre o seu momento?</h2>
-          <p>Responda ao questionário: você vê o plano indicado para o seu momento, com preço e limite, e ao deixar seu e-mail e WhatsApp a mensagem para continuar a conversa com Mauricio fica liberada, já preenchida com o resumo.</p>
-          <p>Se preferir escrever direto, o e-mail é <a href="mailto:mlr.sbc@gmail.com">mlr.sbc@gmail.com</a>.</p>
-          <div class="cta-actions">
-            <button class="btn btn-signal" type="button" data-goto="questionario">Responder ao questionário <span aria-hidden="true">→</span></button>
-            <a class="btn btn-outline" href="mailto:mlr.sbc@gmail.com">Enviar e-mail</a>
-          </div>
         </div>
-      </div>
-    </section>
 
-  </div>
-
-  <!-- ============ ABA DE PLANOS ============ -->
-  <div class="view" id="view-planos" hidden>
-    <section id="planos" style="padding-top:clamp(36px,5vw,64px)">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">Planos</span>
+        <div class="sec-head" id="planos-catalogo" style="margin-top:clamp(44px,6vw,72px)">
+          <span class="kicker">Todos os planos</span>
           <h2>Planos com escopo, limite e preço fechados.</h2>
           <p>Cada plano tem limite de canais, produtos, reuniões e responsável pela execução. O que ficar fora do pacote é tratado como aditivo ou como o próximo plano, sempre combinado antes.</p>
         </div>
@@ -1324,7 +1455,7 @@
         <div class="faq">
           <details>
             <summary>Não sei qual plano é para mim. Por onde começo?</summary>
-            <p>Responda ao questionário na página inicial. São perguntas simples sobre o seu momento, e no final aparece o plano indicado, com preço e limite. Se ainda ficar dúvida, a sessão estratégica ou o diagnóstico ajudam a decidir com calma.</p>
+            <p>Responda ao questionário logo acima, nesta aba. São perguntas simples sobre o seu momento, e no final aparece o plano indicado, com preço e limite. Se ainda ficar dúvida, a sessão estratégica ou o diagnóstico ajudam a decidir com calma.</p>
           </details>
           <details>
             <summary>Posso contratar só um plano pontual, sem mensalidade?</summary>
@@ -1349,12 +1480,44 @@
         </div>
 
         <div class="form-actions" style="margin-top:clamp(36px,5vw,56px)">
-          <button class="btn btn-primary" type="button" data-goto="questionario">Responder ao questionário <span class="arr" aria-hidden="true">→</span></button>
+          <button class="btn btn-primary" type="button" data-start-questionnaire>Responder ao questionário <span class="arr" aria-hidden="true">→</span></button>
           <button class="btn btn-ghost" type="button" data-goto="contato">Como falar com Mauricio</button>
         </div>
 
       </div>
     </section>
+  </div>
+
+  <!-- ============ ABA: CONTATO ============ -->
+  <div class="view" id="view-contato" hidden>
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>Quer conversar sobre o seu momento?</h2>
+          <p>O caminho mais direto é o questionário: você vê o plano indicado para o seu momento, com preço e limite, e ao deixar seu e-mail e WhatsApp a mensagem para continuar a conversa com Mauricio fica liberada, já preenchida com o resumo das suas respostas.</p>
+          <p>Atendimento PJ remoto, direto com Mauricio Rodrigues, de São Bernardo do Campo/SP para empresas de todo o Brasil. Se preferir escrever direto, o e-mail é <a href="mailto:mlr.sbc@gmail.com">mlr.sbc@gmail.com</a>.</p>
+          <div class="name-entry reveal">
+          <h3>Comece pelo seu nome.</h3>
+          <p>O questionário serve para indicar o plano do seu momento: <b>perguntas curtas</b>, <b>plano indicado com preço e limite</b> e, ao deixar e-mail e WhatsApp, a <b>mensagem com o resumo das respostas</b> liberada para continuar a conversa. Comece pelo seu nome.</p>
+          <form class="js-name-entry" novalidate>
+            <div class="name-entry-row">
+              <div class="field">
+                <label for="nameEntry-contato">Seu nome</label>
+                <input id="nameEntry-contato" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+              </div>
+              <button class="btn btn-primary" type="submit">Prosseguir para o questionário <span class="arr" aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-error" hidden>Escreva seu nome para continuar.</p>
+          </form>
+        </div>
+          <div class="cta-actions" style="margin-top:18px">
+            <a class="btn btn-outline" href="mailto:mlr.sbc@gmail.com">Enviar e-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
 </main>
@@ -1367,9 +1530,8 @@
       <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
     </span>
     <span>
-      <button class="foot-link" type="button" data-goto="quem-atua">Quem atua</button> ·
-      <button class="foot-link" type="button" data-goto="experiencia">Experiência e cases</button> ·
-      <button class="foot-link" type="button" data-goto="questionario">Questionário</button> ·
+      <button class="foot-link" type="button" data-goto="inicio">Início</button> ·
+      <button class="foot-link" type="button" data-goto="resultados">Resultados</button> ·
       <button class="foot-link" type="button" data-goto="planos">Planos</button> ·
       <button class="foot-link" type="button" data-goto="contato">Contato</button>
     </span>
@@ -1399,51 +1561,51 @@
     try { localStorage.setItem('mr-theme', next); } catch (e) {}
   });
 
-  /* ---------- navegação entre página principal e aba de planos ---------- */
-  var viewInicio = document.getElementById('view-inicio');
-  var viewPlanos = document.getElementById('view-planos');
+  /* ---------- navegação: quatro abas, uma de cada vez ----------
+     Início, Resultados, Planos (com o questionário dentro) e Contato.
+     Trocar de aba mostra só aquela aba e não apaga o questionário: as
+     respostas ficam guardadas no estado e voltam como estavam. */
+  var VIEWS = ['inicio', 'resultados', 'planos', 'contato'];
   var navButtons = Array.prototype.slice.call(document.querySelectorAll('.nav nav button[data-goto]'));
 
-  /* Trocar de página no topo não apaga o questionário: as respostas ficam
-     guardadas no estado e voltam como estavam ao retornar. */
-  function showView(name, anchorId, navKey){
-    var planos = name === 'planos';
-    viewPlanos.hidden = !planos;
-    viewInicio.hidden = planos;
-    var current = navKey || name;
-    navButtons.forEach(function(b){
-      if (b.getAttribute('data-goto') === current) {
-        b.setAttribute('aria-current', 'page');
-      } else {
-        b.removeAttribute('aria-current');
-      }
+  function showView(name, anchorId){
+    if (VIEWS.indexOf(name) === -1) name = 'inicio';
+    var wasHidden = document.getElementById('view-' + name).hidden;
+    VIEWS.forEach(function(v){
+      document.getElementById('view-' + v).hidden = v !== name;
     });
-    var hash = planos ? '#planos' : (anchorId ? '#' + anchorId : '#inicio');
+    navButtons.forEach(function(b){
+      if (b.getAttribute('data-goto') === name) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    var hash = '#' + (anchorId || name);
     if (window.location.hash !== hash) {
       try { history.replaceState(null, '', hash); } catch (e) {}
     }
     if (anchorId) {
       var el = document.getElementById(anchorId);
-      if (el) { el.scrollIntoView({ behavior:'smooth' }); return; }
+      if (el) { el.scrollIntoView({ behavior: wasHidden ? 'instant' : 'smooth' }); return; }
     }
-    window.scrollTo({ top: 0, behavior:'smooth' });
+    window.scrollTo({ top: 0, behavior:'instant' });
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(el){
     el.addEventListener('click', function(){
       var target = el.getAttribute('data-goto');
-      if (target === 'planos') showView('planos', null, 'planos');
-      else if (target === 'inicio') showView('inicio', null, 'inicio');
-      else showView('inicio', target, target);
+      if (target === 'questionario') showView('planos', 'questionario');
+      else if (target === 'planos-catalogo') showView('planos', 'planos-catalogo');
+      else if (target === 'quem-atua') showView('inicio', 'quem-atua');
+      else if (target === 'experiencia' || target === 'case') showView('resultados');
+      else showView(target);
     });
   });
 
   var hashTarget = window.location.hash.slice(1);
-  if (hashTarget === 'case') hashTarget = 'experiencia';
-  if (hashTarget === 'planos') showView('planos', null, 'planos');
-  else if (['quem-atua', 'experiencia', 'questionario', 'contato'].indexOf(hashTarget) !== -1) {
-    showView('inicio', hashTarget, hashTarget);
-  }
+  if (hashTarget === 'questionario') showView('planos', 'questionario');
+  else if (hashTarget === 'planos-catalogo') showView('planos', 'planos-catalogo');
+  else if (hashTarget === 'quem-atua') showView('inicio', 'quem-atua');
+  else if (hashTarget === 'experiencia' || hashTarget === 'case') showView('resultados');
+  else if (VIEWS.indexOf(hashTarget) !== -1 && hashTarget !== 'inicio') showView(hashTarget);
 
   /* ---------- abas dentro da página de planos ---------- */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
@@ -1470,7 +1632,7 @@
   function openPlanTab(id){
     var btn = document.getElementById(id);
     if (btn) selectTab(btn, false);
-    showView('planos');
+    showView('planos', 'planos-catalogo');
   }
 
   /* ---------- utilidades ---------- */
@@ -1915,6 +2077,7 @@
         return;
       }
       lead.nome = name;
+      syncNameInputs();
       advanceFrom(0);
     });
     if (direction !== 'init') input.focus({ preventScroll: true });
@@ -2008,7 +2171,7 @@
         '</div>' +
         planCardHtml(plan,
           '<div class="result-actions">' +
-            '<button class="btn btn-ghost" type="button" id="seeInPlans">Ver este plano na aba de planos <span class="arr" aria-hidden="true">→</span></button>' +
+            '<button class="btn btn-ghost" type="button" id="seeInPlans">Ver este plano nos planos abaixo <span class="arr" aria-hidden="true">→</span></button>' +
             '<button class="btn btn-ghost" type="button" id="restartFlow">Refazer</button>' +
           '</div>') +
       '</div></div>';
@@ -2037,6 +2200,7 @@
     editing = false;
     returnToResult = false;
     leadConfirmed = false;
+    syncNameInputs();
     renderName('back');
   }
 
@@ -2184,7 +2348,7 @@
           '<a class="btn btn-whats" href="' + WHATSAPP + '?text=' + encodeURIComponent(summaryText(plan)) + '" target="_blank" rel="noopener">Enviar mensagem no WhatsApp <span class="arr" aria-hidden="true">→</span></a>' +
         '</div>' +
         '<div class="result-actions">' +
-          '<button class="btn btn-ghost" type="button" id="seeInPlans">Ver este plano na aba de planos</button>' +
+          '<button class="btn btn-ghost" type="button" id="seeInPlans">Ver este plano nos planos abaixo</button>' +
           '<button class="btn btn-ghost" type="button" id="restartFlow">Refazer o questionário</button>' +
         '</div>' +
       '</div>';
@@ -2230,6 +2394,77 @@
       step--;
       renderQuestion('back');
     }
+  });
+
+
+  /* ---------- entrada por nome nas outras abas ----------
+     Resultados e Contato têm campo de nome; o Início não tem. Ao
+     prosseguir, o questionário abre na aba Planos já na próxima
+     pergunta, com o nome preservado nas respostas amarelas. Se o
+     questionário já estava em andamento, volta ao ponto mais avançado,
+     sem apagar nada. */
+  function syncNameInputs(){
+    Array.prototype.forEach.call(document.querySelectorAll('.js-name-entry input[name="nome"]'), function(input){
+      input.value = lead.nome || '';
+    });
+  }
+
+  function enterQuestionnaireWithName(name){
+    var changed = lead.nome !== name;
+    lead.nome = name;
+    syncNameInputs();
+    if (changed && furthestStep > QUESTIONS.length) {
+      /* nome trocado depois do plano: a autorização é dada de novo no
+         clique para continuar a partir do plano indicado */
+      lead.consent = false;
+      leadConfirmed = false;
+    }
+    editing = false;
+    returnToResult = false;
+    showView('planos', 'questionario');
+    if (showingUnlocked && !changed) return;
+    var target = furthestStep > 0 ? furthestStep : 1;
+    if (target === TOTAL_STEPS - 1 && !lead.consent) target = QUESTIONS.length + 1;
+    if (target > furthestStep) furthestStep = target;
+    goToStep(target, 'fwd');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.js-name-entry'), function(form){
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var input = form.querySelector('input[name="nome"]');
+      var error = form.querySelector('.form-error');
+      var name = input.value.trim();
+      if (name.length < 2) {
+        error.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+      enterQuestionnaireWithName(name);
+    });
+  });
+
+  /* botões "começar/responder o questionário": em aba com campo de nome
+     (Resultados), levam a esse campo; sem campo na aba (Início, ao final
+     da página), abrem a aba Planos no início do questionário; com o nome
+     já preenchido, vão direto ao ponto em que o questionário estava */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-start-questionnaire]'), function(el){
+    el.addEventListener('click', function(){
+      if (lead.nome) { enterQuestionnaireWithName(lead.nome); return; }
+      var visible = null;
+      Array.prototype.forEach.call(document.querySelectorAll('.js-name-entry input[name="nome"]'), function(input){
+        if (!visible && input.offsetParent !== null) visible = input;
+      });
+      if (visible) {
+        visible.scrollIntoView({ behavior:'smooth', block:'center' });
+        window.setTimeout(function(){ visible.focus({ preventScroll:true }); }, 450);
+      } else {
+        showView('planos', 'questionario');
+      }
+    });
   });
 
   renderName('init');
