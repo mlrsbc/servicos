@@ -1581,6 +1581,287 @@
      a classificação por nível e o plano de cada um aparecem depois, no
      questionário e nos planos da aba Planos. Resultados prova e
      Contato fala direto. */
+  /* planos por momento (ICP): uma faixa só, sem repetir o catálogo */
+  .icp-strip{list-style:none;margin:0 0 clamp(24px,4vw,36px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .icp-strip li{padding:20px 22px}
+  .icp-strip li+li{border-left:1px solid var(--line)}
+  .icp-strip b{display:block;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:5px}
+  .icp-strip b::before{content:"";display:block;width:30px;height:5px;border-radius:3px;background:var(--signal);margin-bottom:12px}
+  .icp-strip span{color:var(--muted);font-size:.94rem;display:block}
+  .icp-strip span strong{color:var(--ink);font-weight:700}
+  @media(max-width:760px){.icp-strip{grid-template-columns:1fr}.icp-strip li+li{border-left:none;border-top:1px solid var(--line)}.icp-strip li{padding:16px 18px}}
+
+  /* ---------- encaixe nos monitores comerciais e no celular ----------
+     Prioridade: notebook (1366×768, com a altura útil menor por
+     barra do navegador, escala do Windows e moldura do app).
+     O bloco do questionário nunca passa de 700px de altura: em
+     1440×900 e 1920×1080 ele não estica com vazio dentro, e o
+     conteúdo cresce um pouco para acompanhar. Abaixo de 900px de
+     altura útil o conteúdo aperta por faixas, para nenhuma opção
+     cortar e a etapa (rodapé) ficar sempre visível, inclusive em
+     altura útil de ~550px. No celular o mesmo aperto vale para
+     telas baixas (667/640px), onde as opções cortavam. */
+  .flow{
+    height:min(700px,calc(100dvh - var(--header-h,65px) - var(--chosen-h,0px) - 68px));
+    height:min(700px,calc(100svh - var(--header-h,65px) - var(--chosen-h,0px) - 68px));
+  }
+  .warm{max-width:58em}
+  .chip-answer{max-width:min(400px,78vw)}
+  .chip-v{max-width:300px}
+  #planos{padding-top:clamp(28px,4vw,44px) !important}
+  #planos .wrap>.sec-head:first-of-type{margin-bottom:clamp(20px,3vw,30px)}
+
+  /* tela liberada no computador: planilha de um lado, plano e
+     WhatsApp do outro, sem rolagem interna nos monitores comuns */
+  @media(min-width:761px){
+    .unlock-wrap{
+      max-width:none;display:grid;align-content:center;
+      grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+      column-gap:clamp(20px,3vw,36px);
+    }
+    .unlock-wrap>*{margin-top:0;margin-bottom:0;min-width:0}
+    .unlock-wrap>:nth-child(1),.unlock-wrap>:nth-child(2),
+    .unlock-wrap>:nth-child(3),.unlock-wrap>:nth-child(8){grid-column:1/-1}
+    .unlock-wrap>:nth-child(4){grid-column:1;grid-row:4/7;margin:0}
+    .unlock-wrap>:nth-child(5){grid-column:2;grid-row:4;margin:0 0 12px}
+    .unlock-wrap>:nth-child(6){grid-column:2;grid-row:5}
+    .unlock-wrap>:nth-child(7){grid-column:2;grid-row:6;margin:12px 0 0}
+    .unlock-wrap>:nth-child(8){margin-top:18px}
+    .unlock-wrap .result-actions:has(.btn-whats){position:static}
+  }
+
+  /* monitor grande (1440×900 para cima em altura útil): o conteúdo
+     acompanha o bloco, sem vazio desproporcional */
+  @media(min-width:761px) and (min-height:901px){
+    .flow-main{padding:28px 40px}
+    .flow-q h3{font-size:2rem}
+    .flow-q .hint{font-size:1.02rem;margin-bottom:12px}
+    .warm{padding:11px 14px;font-size:.94rem;margin-bottom:16px}
+    .opts{gap:12px}
+    .opt{padding:16px 18px;min-height:64px}
+    .opt b{font-size:1.08rem}
+    .opt span.desc{font-size:.94rem}
+    .flow-side{padding-top:8px;padding-bottom:8px}
+    .plan-compact,.result-contact{padding:24px}
+    .unlock-wrap h3{font-size:1.7rem}
+  }
+
+  /* notebook e monitor comum: aperto leve, folga para escala/zoom */
+  @media(min-width:761px) and (max-height:900px){
+    .flow-main{padding:18px 32px}
+    .flow-q h3{font-size:1.65rem;margin-bottom:5px}
+    .flow-q .hint{font-size:.95rem;margin-bottom:8px}
+    .warm{padding:8px 12px;margin-bottom:10px}
+    .opts{gap:9px}
+    .opt{padding:12px 15px;min-height:56px}
+    .opt b{font-size:1rem}
+    .opt span.desc{font-size:.88rem}
+    .flow-side{padding-top:6px;padding-bottom:6px}
+    .flow-foot{min-height:48px}
+  }
+  /* altura útil de notebook com moldura/escala (~620–700px) */
+  @media(min-width:761px) and (max-height:700px){
+    .flow-main{padding:12px 28px}
+    .flow-q h3{font-size:1.45rem}
+    .flow-q.many .hint{display:none}
+    .warm{padding:7px 11px;font-size:.86rem;margin-bottom:8px}
+    .opts{gap:7px}
+    .opt{padding:10px 14px;min-height:50px}
+    .opt span.desc{font-size:.85rem}
+    .flow-side{padding-top:5px;padding-bottom:5px}
+    .flow-foot{min-height:44px}
+    .unlock-wrap h3{font-size:1.35rem;margin-bottom:6px}
+    .unlock-wrap .send-note{font-size:.9rem;margin-bottom:10px}
+    .sheet-delivery{padding:14px 16px}
+    .sheet-delivery p{font-size:.9rem;margin:6px 0 10px}
+    .plan-summary{padding:11px 14px}
+    .followup-note{font-size:.88rem}
+  }
+  /* altura útil baixa (~550–600px): sem corte de opção */
+  @media(min-width:761px) and (max-height:600px){
+    .flow-main{padding:10px 26px}
+    .flow-q h3{font-size:1.32rem;margin-bottom:4px}
+    .flow-q.many .warm{display:none}
+    .warm{padding:6px 10px;font-size:.84rem;margin-bottom:7px}
+    .opts{gap:7px}
+    .opt{padding:8px 12px;min-height:48px;gap:11px}
+    .opt .opt-ic{width:30px;height:30px}
+    .opt b{font-size:.96rem}
+    .opt span.desc{font-size:.84rem;line-height:1.35}
+    .flow-side{padding-top:4px;padding-bottom:4px}
+    .chip-answer{min-height:40px}
+    .flow-foot{min-height:42px}
+    .flow.is-final .flow-main{padding-top:8px;padding-bottom:8px}
+    .plan-compact{padding:11px 14px}
+    .final-why,.final-items{font-size:.8rem;line-height:1.38}
+    .final-canal{font-size:.78rem;padding:6px 9px}
+    .result-contact{padding:11px 14px;gap:7px}
+    .result-contact .field input{min-height:44px}
+    .sheet-promise{font-size:.8rem;padding:7px 10px}
+    .result-contact .btn-primary{min-height:46px}
+    .fine-print{font-size:.67rem;line-height:1.45}
+  }
+  @media(min-width:761px) and (max-height:540px){
+    .flow-main{padding:8px 24px}
+    .flow-q h3{font-size:1.24rem}
+    .flow-q .hint,.warm{display:none}
+    .opt{padding:7px 11px;min-height:44px}
+    .opt span.desc{font-size:.82rem}
+    .flow-side{padding-top:3px;padding-bottom:3px}
+    .flow-foot{min-height:40px}
+    .final-links button{min-height:36px;padding:6px 0}
+  }
+
+  /* celular: finalização inteira numa visão, WhatsApp liberado
+     sempre à mão na tela de dados confirmados */
+  @media(max-width:760px){
+    .chip-v{max-width:220px}
+    #planos{padding-top:28px !important}
+    #planos .wrap>.sec-head:first-of-type{margin-bottom:20px}
+    .flow.is-final .flow-main{padding:8px 14px}
+    .plan-compact{padding:10px 13px}
+    .plan-compact-head{margin:3px 0 5px}
+    .final-why,.final-items{font-size:.8rem;line-height:1.38;margin-bottom:5px}
+    .final-canal{font-size:.78rem;line-height:1.38;padding:6px 9px;margin-bottom:5px}
+    .result-contact{padding:10px 13px;gap:6px}
+    .result-contact .field label{font-size:.8rem;margin-bottom:2px}
+    .result-contact .field input{min-height:44px;padding:8px 11px}
+    .sheet-promise{font-size:.76rem;padding:7px 10px;line-height:1.38}
+    .result-contact .btn-primary{min-height:46px}
+    .fine-print{font-size:.67rem;line-height:1.42}
+    .unlock-wrap .result-actions:has(.btn-whats){
+      position:sticky;bottom:8px;z-index:2;margin-top:14px;
+    }
+    .unlock-wrap .btn-whats{flex:1 1 auto;box-shadow:inset 0 -4px 0 var(--ink),0 12px 24px -14px rgba(17,17,17,.55)}
+    .unlock-wrap h3{font-size:1.22rem;margin-bottom:5px}
+    .unlock-wrap .send-note{font-size:.87rem;line-height:1.42;margin-bottom:9px}
+    .sheet-delivery{padding:12px 13px;margin-bottom:12px}
+    .sheet-delivery b.sheet-title{font-size:1.02rem}
+    .sheet-delivery p{font-size:.87rem;line-height:1.45;margin:6px 0 10px}
+    .sheet-delivery .btn{min-height:46px}
+  }
+  /* celular baixo (667px e afins): opções sem corte */
+  @media(max-width:760px) and (max-height:760px){
+    .flow-main{padding:10px 14px}
+    .flow-q h3{font-size:1.24rem;margin-bottom:5px}
+    .flow-q .hint{font-size:.88rem;margin-bottom:8px}
+    .warm{font-size:.8rem;padding:7px 9px;margin-bottom:8px;line-height:1.4}
+    .opts{gap:7px}
+    .opt{min-height:50px;padding:9px 12px}
+    .opt b{font-size:.97rem}
+    .opt span.desc{font-size:.82rem;line-height:1.35}
+    .opts-many{gap:6px}
+    .opts-many .opt{min-height:44px;padding:6px 10px}
+    .opts-many .opt b{font-size:.92rem}
+    .flow-side{padding-top:5px;padding-bottom:5px}
+    .flow-foot{min-height:46px}
+  }
+  @media(max-width:760px) and (max-height:700px){
+    .flow-main{padding:9px 13px}
+    .flow-q h3{font-size:1.18rem}
+    .flow-q .hint{display:none}
+    .flow-q.many .warm{display:none}
+    .flow-q.q-momento .opt span.desc{display:none}
+    .flow-q.q-momento .opt{min-height:48px}
+    .opts{gap:6px}
+    .opt{min-height:48px;padding:8px 11px}
+    .flow-side{padding-top:4px;padding-bottom:4px}
+    .flow-foot{min-height:44px}
+    .plan-compact{padding:9px 12px}
+    .final-why,.final-items,.final-canal{font-size:.76rem;line-height:1.36}
+    .result-contact{padding:9px 12px;gap:5px}
+    .sheet-promise{font-size:.72rem;padding:6px 9px}
+    .fine-print{font-size:.64rem;line-height:1.4}
+    .unlock-wrap h3{font-size:1.18rem}
+    .unlock-wrap .send-note{font-size:.86rem;margin-bottom:9px}
+    .sheet-delivery{padding:12px 13px}
+    .sheet-delivery p{font-size:.88rem;margin:6px 0 10px}
+  }
+  @media(max-width:760px) and (max-height:640px){
+    .flow-main{padding:8px 12px}
+    .flow-q h3{font-size:1.12rem;margin-bottom:4px}
+    .warm{font-size:.76rem;padding:6px 8px;margin-bottom:6px}
+    .opts{gap:5px}
+    .opt{min-height:46px;padding:8px 11px}
+    .opts-many{gap:5px}
+    .opts-many .opt{min-height:44px;padding:5px 10px}
+    .flow-side{padding-top:3px;padding-bottom:3px}
+    .flow-foot{min-height:42px}
+    .final-why,.final-items,.final-canal{font-size:.74rem}
+    .result-contact .field input{min-height:42px}
+    .result-contact .btn-primary{min-height:44px}
+  }
+
+  /* finalização e tela liberada: o restante do encaixe */
+  @media(max-width:760px){
+    /* no celular alto a finalização usa a altura toda disponível,
+       para plano, contato, Continuar e letras miúdas caberem juntos */
+    .flow.is-final{
+      height:min(724px,calc(100dvh - var(--header-h,65px) - var(--chosen-h,0px) - 64px));
+      height:min(724px,calc(100svh - var(--header-h,65px) - var(--chosen-h,0px) - 64px));
+    }
+    .plan-compact{padding:8px 12px}
+    .plan-compact h3{font-size:.94rem}
+    .plan-compact .price{font-size:1.05rem}
+    .final-why,.final-items{font-size:.76rem;line-height:1.34;margin-bottom:3px}
+    .final-canal{font-size:.74rem;line-height:1.34;padding:5px 8px;margin-bottom:3px}
+    .final-links button{min-height:34px;padding:5px 0}
+    .result-contact{padding:9px 12px;gap:5px}
+    .result-contact .field label{font-size:.76rem}
+    .result-contact .field input{min-height:42px}
+    .sheet-promise{font-size:.72rem;line-height:1.34;padding:6px 9px}
+    .result-contact .btn-primary{min-height:44px}
+    .fine-print{font-size:.64rem;line-height:1.38}
+  }
+  @media(min-width:761px) and (max-height:900px){
+    .unlock-wrap h3{margin-bottom:6px}
+    .unlock-wrap .send-note{margin-bottom:12px}
+    .unlock-wrap>:nth-child(8){margin-top:12px}
+    .unlock-wrap .btn{min-height:48px}
+  }
+  @media(min-width:761px) and (max-height:700px){
+    .unlock-wrap h3{font-size:1.25rem}
+    .unlock-wrap .send-note{font-size:.86rem;margin-bottom:9px}
+    .sheet-delivery{padding:12px 14px}
+    .sheet-delivery b.sheet-title{font-size:1rem}
+    .sheet-delivery p{font-size:.86rem}
+    .plan-summary{padding:9px 12px;margin-bottom:9px}
+    .followup-note{font-size:.84rem;margin-top:9px}
+    .unlock-wrap .btn{min-height:44px}
+    .unlock-wrap>:nth-child(8){margin-top:10px}
+  }
+  @media(min-width:761px) and (max-height:600px){
+    .unlock-wrap h3{font-size:1.15rem}
+    .unlock-wrap .send-note{font-size:.82rem;line-height:1.4}
+    .sheet-delivery p{font-size:.82rem;line-height:1.42}
+    .followup-note{display:none}
+    .plan-compact{padding:10px 13px}
+    .final-links button{min-height:38px;padding:7px 0}
+    .sheet-promise{font-size:.77rem}
+    .fine-print{font-size:.65rem}
+  }
+  /* conteúdo mais alto que a área nunca corta por cima ao centralizar;
+     na finalização quem rola por dentro é o cartão do plano (celular)
+     ou cada coluna (computador baixo), com contato e Continuar fixos */
+  .unlock-wrap{align-content:safe center}
+  /* a âncora de rolagem do navegador deslocava o bloco enquadrado
+     quando cabeçalho e faixa de contexto mudavam de altura ao
+     confirmar os dados; o enquadramento é explícito, sem âncora */
+  html,body{overflow-anchor:none}
+  @media(min-width:761px){
+    .unlock-wrap .send-note{max-width:52em}
+  }
+  @media(max-width:760px){
+    .result-final{overflow:hidden}
+    .final-grid{display:flex;flex-direction:column;height:100%}
+    .plan-compact{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .result-contact{flex:none}
+  }
+  @media(min-width:761px) and (max-height:640px){
+    .result-final{overflow:hidden}
+    .final-grid{height:100%}
+    .plan-compact,.result-contact{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  }
 </style>
 </head>
 <body>
@@ -1982,7 +2263,7 @@
         <div class="sec-head">
           <span class="kicker">Planos · decisão</span>
           <h2>Responda e veja o plano do seu momento.</h2>
-          <p>O questionário identifica o seu nível pelo faturamento e indica o plano de entrada; o catálogo logo abaixo mostra todos, para comparar escopo, limite e preço antes de decidir.</p>
+          <p>Cinco perguntas curtas sobre o seu momento, canal e maior dificuldade. No final, um plano só — o indicado para você, com preço e limite. O catálogo abaixo é para comparar, se quiser.</p>
           <p class="planos-context" id="planosContext" hidden></p>
         </div>
 
@@ -2007,7 +2288,7 @@
             <div class="flow-stage" id="flowStage" aria-live="polite"></div>
           </div>
           <div class="flow-foot">
-            <span class="flow-step-label" id="flowStepLabel">Etapa 1 de 9</span>
+            <span class="flow-step-label" id="flowStepLabel">Etapa 1 de 8</span>
             <div class="flow-progress-track" aria-hidden="true"><div class="flow-progress" id="flowProgress"></div></div>
             <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
           </div>
@@ -2018,21 +2299,28 @@
         <div class="sec-head" id="planos-catalogo" style="margin-top:clamp(44px,6vw,72px)">
           <span class="kicker">Todos os planos</span>
           <h2>Planos com escopo, limite e preço fechados.</h2>
-          <p>Compare com o plano indicado acima. O que ficar fora do pacote vira aditivo ou o próximo plano, sempre combinado antes.</p>
+          <p>Organizados pelo seu momento. Pontual resolve uma vez; recorrente acompanha todo mês; operação maior é projeto sob proposta.</p>
         </div>
+
+        <ul class="icp-strip" aria-label="Planos por momento da empresa">
+          <li><b>Quero vender</b><span>Até R$ 3.000/mês. Entrada: <strong>diagnóstico + plano</strong>; depois, implantação da loja.</span></li>
+          <li><b>Poucas vendas</b><span>R$ 3.001 a R$ 15.000/mês. Entrada: <strong>diagnóstico + plano</strong>; depois, acompanhamento mensal.</span></li>
+          <li><b>Vendas sem estrutura</b><span>R$ 15.001 a R$ 100.000/mês. Entrada: <strong>assessoria</strong> se sua equipe executa, <strong>gestão de canal</strong> se quer delegar. Acima disso, projeto sob proposta.</span></li>
+        </ul>
 
         <div class="tabs" role="tablist" aria-label="Tipos de plano">
           <button class="tab-btn" role="tab" id="tab-pontuais" aria-controls="panel-pontuais" aria-selected="true" type="button">Pontuais</button>
           <button class="tab-btn" role="tab" id="tab-recorrentes" aria-controls="panel-recorrentes" aria-selected="false" type="button" tabindex="-1">Recorrentes</button>
+          <button class="tab-btn" role="tab" id="tab-proposta" aria-controls="panel-proposta" aria-selected="false" type="button" tabindex="-1">Sob proposta</button>
         </div>
 
         <!-- PONTUAIS -->
         <div class="tab-panel" role="tabpanel" id="panel-pontuais" aria-labelledby="tab-pontuais">
-          <p class="tab-intro"><b>Planos pontuais</b> resolvem um problema específico, com começo, entrega e fim. Você contrata um, vê o resultado e decide o próximo passo.</p>
+          <p class="tab-intro"><b>Pontuais</b> resolvem uma vez, com entrega e fim: a entrada de quem quer vender e de quem vende pouco, e o ajuste específico de quem já vende.</p>
           <div class="svc-grid">
 
             <article id="plano-sessao" data-plan="sessao" class="svc">
-              <span class="svc-tag">Pontual · Dúvida específica</span>
+              <span class="svc-tag">Pontual · Qualquer momento</span>
               <h3>Sessão estratégica</h3>
               <p class="svc-for">Para quem tem uma dúvida específica e quer uma orientação antes de investir mais.</p>
               <div class="price">R$ 290 <small>· sessão única</small></div>
@@ -2048,10 +2336,10 @@
             </article>
 
             <article id="plano-diagnostico" data-plan="diagnostico" class="svc highlight">
-              <span class="badge">Entrada · níveis 1 e 2</span>
-              <span class="svc-tag">Pontual · Entender a operação</span>
+              <span class="badge">Entrada · quero vender e poucas vendas</span>
+              <span class="svc-tag">Pontual · Quero vender · Poucas vendas</span>
               <h3>Diagnóstico completo + plano de ação</h3>
-              <p class="svc-for">Porta de entrada de quem quer vender (até R$ 3.000/mês) e de quem vende pouco sem margem (até R$ 15.000/mês): saber onde perde venda antes de gastar com execução ou mensalidade.</p>
+              <p class="svc-for">A entrada de quem quer vender e de quem vende pouco: saber onde perde venda antes de gastar com execução ou mensalidade.</p>
               <div class="price">R$ 890 <small>· pagamento único</small></div>
               <ul>
                 <li>Catálogo, títulos, fotos, descrição e categoria analisados</li>
@@ -2067,9 +2355,9 @@
             </article>
 
             <article id="plano-implantacao" data-plan="implantacao" class="svc">
-              <span class="svc-tag">Pontual · Começar</span>
+              <span class="svc-tag">Pontual · Quero vender</span>
               <h3>Implantação de loja</h3>
-              <p class="svc-for">Passo seguinte do nível 1, depois do diagnóstico: colocar a loja no ar de forma organizada.</p>
+              <p class="svc-for">Depois do diagnóstico, colocar a loja no ar de forma organizada.</p>
               <div class="price">R$ 790 <small>· pagamento único</small></div>
               <ul>
                 <li>Conta e página da loja organizadas</li>
@@ -2084,7 +2372,7 @@
             </article>
 
             <article id="plano-implantacaoCompleta" data-plan="implantacaoCompleta" class="svc">
-              <span class="svc-tag">Pontual · Começar com catálogo maior</span>
+              <span class="svc-tag">Pontual · Quero vender · Catálogo maior</span>
               <h3>Implantação completa</h3>
               <p class="svc-for">Para quem vai começar com mais produtos e quer a rotina documentada desde o início.</p>
               <div class="price">R$ 1.490 <small>· pagamento único</small></div>
@@ -2101,7 +2389,7 @@
             </article>
 
             <article id="plano-pacoteAnuncios" data-plan="pacoteAnuncios" class="svc">
-              <span class="svc-tag">Pontual · Anúncios</span>
+              <span class="svc-tag">Pontual · Poucas vendas · Sem estrutura</span>
               <h3>Pacote de anúncios</h3>
               <p class="svc-for">Para quem precisa criar ou corrigir muitos anúncios, com padrão de título e descrição.</p>
               <div class="price">R$ 490 <small>· por lote</small></div>
@@ -2117,7 +2405,7 @@
             </article>
 
             <article id="plano-precificacao" data-plan="precificacao" class="svc">
-              <span class="svc-tag">Pontual · Margem</span>
+              <span class="svc-tag">Pontual · Quero vender · Poucas vendas</span>
               <h3>Precificação de catálogo</h3>
               <p class="svc-for">Para quem quer parar de copiar o preço do concorrente e saber quanto cada produto rende.</p>
               <div class="price">R$ 590 <small>· pagamento único</small></div>
@@ -2137,13 +2425,13 @@
 
         <!-- RECORRENTES -->
         <div class="tab-panel" role="tabpanel" id="panel-recorrentes" aria-labelledby="tab-recorrentes" hidden>
-          <p class="tab-intro"><b>Planos recorrentes</b> acompanham a operação todo mês. A diferença entre eles é quem executa: você, sua equipe com direção, ou eu cuidando do canal.</p>
+          <p class="tab-intro"><b>Recorrentes</b> acompanham todo mês. A diferença é quem executa: você, sua equipe com direção, ou eu cuidando do canal. Operação maior vira projeto sob proposta.</p>
           <div class="svc-grid">
 
             <article id="plano-acompanhamento" data-plan="acompanhamento" class="svc">
-              <span class="svc-tag">Recorrente · Você executa</span>
+              <span class="svc-tag">Recorrente · Poucas vendas · Você executa</span>
               <h3>Acompanhamento</h3>
-              <p class="svc-for">Passo seguinte do nível 2, depois do diagnóstico: orientação todo mês para quem cuida da própria loja, com prioridades claras.</p>
+              <p class="svc-for">Depois do diagnóstico, orientação todo mês para quem cuida da própria loja.</p>
               <div class="price">R$ 590<small>/mês</small></div>
               <ul>
                 <li>Revisão de indicadores: vendas, conversão, visitas e reputação</li>
@@ -2157,9 +2445,9 @@
             </article>
 
             <article id="plano-assessoria" data-plan="assessoria" class="svc">
-              <span class="svc-tag">Recorrente · Sua equipe executa</span>
+              <span class="svc-tag">Recorrente · Sem estrutura · Equipe executa</span>
               <h3>Assessoria executiva</h3>
-              <p class="svc-for">Entrada do nível 3 (R$ 15.001 a R$ 100.000/mês) quando sua equipe executa: direção, prioridade e leitura de margem.</p>
+              <p class="svc-for">Para quem já vende e tem equipe: direção, prioridade e leitura de margem.</p>
               <div class="price">R$ 1.190<small>/mês</small></div>
               <ul>
                 <li>Painel de indicadores e margem por produto</li>
@@ -2174,7 +2462,7 @@
             </article>
 
             <article id="plano-gestaoAds" data-plan="gestaoAds" class="svc">
-              <span class="svc-tag">Recorrente · Anúncios pagos</span>
+              <span class="svc-tag">Recorrente · Poucas vendas · Sem estrutura</span>
               <h3>Gestão de Ads</h3>
               <p class="svc-for">Para quem anuncia e quer saber quanto cada campanha devolve.</p>
               <div class="price">R$ 690<small>/mês</small></div>
@@ -2191,9 +2479,9 @@
 
             <article id="plano-gestaoCanal" data-plan="gestaoCanal" class="svc highlight">
               <span class="badge">Delegar o canal</span>
-              <span class="svc-tag">Recorrente · Eu cuido do canal</span>
+              <span class="svc-tag">Recorrente · Sem estrutura · Eu cuido do canal</span>
               <h3>Gestão de canal</h3>
-              <p class="svc-for">Entrada do nível 3 (R$ 15.001 a R$ 100.000/mês) quando você quer delegar: o canal cuidado por um especialista, acompanhado por relatório.</p>
+              <p class="svc-for">Para quem já vende e quer delegar: o canal cuidado por um especialista, acompanhado por relatório.</p>
               <div class="price">a partir de R$ 990<small>/mês</small></div>
               <ul>
                 <li>Anúncios, preço, promoções, Ads e reputação acompanhados</li>
@@ -2207,7 +2495,7 @@
             </article>
 
             <article id="plano-gestaoCrescimento" data-plan="gestaoCrescimento" class="svc">
-              <span class="svc-tag">Recorrente · Canal em crescimento</span>
+              <span class="svc-tag">Recorrente · Sem estrutura · Catálogo maior</span>
               <h3>Gestão de canal em crescimento</h3>
               <p class="svc-for">Para canal que já vende bem e precisa de testes de anúncio e leitura semanal.</p>
               <div class="price">R$ 1.490<small>/mês</small> <small>ou 5% das vendas do canal</small></div>
@@ -2223,10 +2511,20 @@
                           <button class="btn btn-ghost svc-cta" type="button" data-want-plan="gestaoCrescimento">Quero este plano <span class="arr" aria-hidden="true">→</span></button>
             </article>
 
+
+          </div>
+        </div>
+
+
+        <!-- SOB PROPOSTA -->
+        <div class="tab-panel" role="tabpanel" id="panel-proposta" aria-labelledby="tab-proposta" hidden>
+          <p class="tab-intro"><b>Projeto sob proposta</b> para operação acima de R$ 100.000/mês, vários canais ou catálogo extenso. Escopo e preço fechados antes de começar, sem plano de prateleira.</p>
+          <div class="svc-grid">
+
             <article id="plano-multicanal" data-plan="multicanal" class="svc">
-              <span class="svc-tag">Recorrente · Vários canais</span>
-              <h3>Gestão multicanal</h3>
-              <p class="svc-for">Para operação em dois ou mais canais, com preço e margem vistos de forma única.</p>
+              <span class="svc-tag">Sob proposta · Operação maior</span>
+              <h3>Projeto sob proposta</h3>
+              <p class="svc-for">Para operação acima de R$ 100.000/mês, vários canais ou catálogo extenso: escopo e preço definidos com você, antes de começar.</p>
               <div class="price">a partir de R$ 2.490<small>/mês</small> <small>· sob proposta</small></div>
               <ul>
                 <li>Escopo definido por produtos, pedidos e reuniões</li>
@@ -2238,7 +2536,6 @@
               </div>
                           <button class="btn btn-ghost svc-cta" type="button" data-want-plan="multicanal">Quero este plano <span class="arr" aria-hidden="true">→</span></button>
             </article>
-
           </div>
         </div>
 
@@ -2278,7 +2575,7 @@
         <div class="faq">
           <details>
             <summary>Não sei qual plano é para mim. Por onde começo?</summary>
-            <p>Responda ao questionário logo acima, nesta aba. Ele identifica o seu nível pelo faturamento e, no final, aparece o plano de entrada desse nível, com preço e limite. Se ainda ficar dúvida, a sessão estratégica ou o diagnóstico ajudam a decidir com calma.</p>
+            <p>Responda ao questionário logo acima, nesta aba. Ele lê o seu momento, o canal e a maior dificuldade e, no final, aparece um plano só: o indicado para você, com preço e limite. Se ainda ficar dúvida, a sessão estratégica ou o diagnóstico ajudam a decidir com calma.</p>
           </details>
           <details>
             <summary>Posso contratar só um plano pontual, sem mensalidade?</summary>
@@ -2701,94 +2998,138 @@
   })();
 
   /* ---------- questionário ---------- */
+  /* Arquitetura do questionário — 5 perguntas, cada uma muda o plano
+     e nenhuma repete o que a anterior já disse:
+     1 momento (venda + faturamento numa pergunta só) define o ICP:
+       quero vender (até R$ 3.000) · poucas vendas (R$ 3.001–15.000) ·
+       vendas sem estrutura (R$ 15.001–100.000) · acima, sob proposta;
+     2 canal define se a operação é minha (Mercado Livre/Shopee), se
+       o trabalho é análise, estratégia e direção (Amazon ou outro
+       canal) ou se é multicanais (mais de 1 marketplace — delegado,
+       vira projeto sob proposta); "ainda não sei" só aparece para
+       quem está começando;
+     3 dificuldade muda conforme o ICP — só entram dores possíveis
+       naquele momento, e cada uma aponta um plano diferente;
+     4 quem executa só é perguntado quando a dificuldade ainda não
+       respondeu (delegar e equipe sem direção já dizem quem executa);
+     5 produtos define o escopo (faixa da implantação/gestão, lotes).
+     Dúvida específica encerra na sessão: não pergunta estrutura nem
+     produtos. Frequência não é perguntada: quem define pontual ou
+     recorrente é o plano indicado, mostrado no final. */
   var QUESTIONS = [
     {
-      id: 'vende', type: 'options',
-      title: 'Você já vende em marketplace?',
-      hint: 'Escolha a opção mais parecida com o seu momento hoje.',
-      warm: '<b>Começar certo sai mais barato que corrigir depois:</b> preço e anúncio errados no início viram retrabalho quando a venda aparece.',
+      id: 'momento', type: 'options',
+      title: 'Como estão suas vendas hoje?',
+      hint: 'Escolha a opção mais parecida com a média dos últimos meses.',
+      warm: '<b>O momento muda o plano:</b> começar, corrigir a margem e organizar a operação são trabalhos diferentes.',
       options: [
-        { value:'ainda-nao', label:'Ainda não vendo', desc:'Tenho produto ou empresa, mas a loja ainda não existe ou não vende.' },
-        { value:'pouco',     label:'Comecei há pouco', desc:'As primeiras vendas entraram, mas ainda é tudo muito inicial.' },
-        { value:'todo-mes',  label:'Já vendo todo mês', desc:'A loja vende com regularidade e quero organizar a operação.' }
-      ]
-    },
-    {
-      id: 'faturamento', type: 'options',
-      title: 'Em qual nível está o seu faturamento hoje?',
-      hint: 'Vale a média dos últimos meses. É essa faixa que define o plano de entrada indicado no final.',
-      warm: '<b>O nível muda o plano:</b> querendo vender, diagnóstico e implantação; vendendo pouco sem margem, diagnóstico e acompanhamento; vendendo sem estrutura, assessoria ou gestão.',
-      options: [
-        { value:'sem-vendas',  label:'Ainda não faturo', desc:'Nível 1 · Quero vender: a loja ainda não vende ou está para começar.' },
-        { value:'ate3000',     label:'Até R$ 3.000 por mês', desc:'Nível 1 · Quero vender: estou começando e as vendas ainda são pequenas.' },
-        { value:'ate15000',    label:'De R$ 3.001 a R$ 15.000', desc:'Nível 2 · Poucas vendas: já vendo, mas sem margem e sem controle.' },
-        { value:'ate100000',   label:'De R$ 15.001 a R$ 100.000', desc:'Nível 3 · Vendas sem estrutura: vendo bem, a operação é que não acompanha.' },
-        { value:'acima100000', label:'Acima de R$ 100.000', desc:'Operação maior: o escopo é definido sob proposta.' }
+        { value:'quero-vender',  label:'Ainda não vendo, ou até R$ 3.000/mês', desc:'Quero vender: a loja ainda não vende ou está começando.' },
+        { value:'poucas-vendas', label:'De R$ 3.001 a R$ 15.000/mês', desc:'Poucas vendas: já vendo, mas sem margem e sem controle.' },
+        { value:'sem-estrutura', label:'De R$ 15.001 a R$ 100.000/mês', desc:'Vendas sem estrutura: vendo bem, a operação é que não acompanha.' },
+        { value:'acima',         label:'Acima de R$ 100.000/mês', desc:'Operação maior: o escopo é definido sob proposta.' }
       ]
     },
     {
       id: 'canal', type: 'options',
       title: 'Em qual canal você vende ou quer vender?',
-      hint: 'Se vende em mais de um, escolha o principal.',
-      warm: '<b>Canal errado consome tempo e margem:</b> comissão, frete e concorrência mudam de um canal para o outro.',
+      hint: 'Escolha um canal, ou multicanais se vende em mais de um marketplace.',
+      warm: '<b>Comissão, frete e concorrência mudam por canal</b> — o plano precisa nascer no canal certo.',
       options: [
-        { value:'mercado-livre', label:'Mercado Livre', desc:'É o meu canal principal, ou é onde quero começar.' },
-        { value:'shopee',        label:'Shopee', desc:'É o meu canal principal, ou é onde quero começar.' },
-        { value:'mercado-livre-e-shopee', label:'Mercado Livre e Shopee', desc:'Vendo nos dois canais, ou quero começar pelos dois.' },
-        { value:'outro',         label:'Outro canal', desc:'Amazon, Magalu, site próprio ou outro marketplace.' },
-        { value:'nao-sei',       label:'Ainda não sei', desc:'Quero ajuda para escolher por onde começar.' }
+        { value:'mercado-livre', label:'Mercado Livre', desc:'Meu canal principal, ou onde quero começar.' },
+        { value:'shopee',        label:'Shopee', desc:'Meu canal principal, ou onde quero começar.' },
+        { value:'amazon',        label:'Amazon', desc:'Quero análise e estratégia para vender na Amazon.' },
+        { value:'multicanais',   label:'Multicanais — mais de 1 marketplace', desc:'Vendo em mais de um, ou quero começar em mais de um.' },
+        { value:'outro',         label:'Outro canal', desc:'Magalu, site próprio ou outro marketplace.' },
+        { value:'nao-sei',       label:'Ainda não sei', desc:'Quero ajuda para escolher por onde começar.', icps:[1] }
+      ]
+    },
+    {
+      id: 'dificuldade', type: 'options',
+      title: 'Qual é a sua maior dificuldade hoje?',
+      hint: 'A que mais pesa. É ela que aponta o plano.',
+      warm: '<b>Dor sem nome vira gasto sem retorno:</b> Ads e desconto só ajudam depois de saber onde a venda trava.',
+      options: [
+        { value:'comecar',       label:'Não sei por onde começar', desc:'O que fazer primeiro para vender online.', icps:[1] },
+        { value:'sem-margem',    label:'Vendo sem margem e sem controle', desc:'Não sei quanto cada produto rende.', icps:[1,2,3,4] },
+        { value:'anuncio-ads',   label:'Meu anúncio não vende', desc:'Gasto com Ads e o retorno não aparece.', icps:[2,3,4] },
+        { value:'muitos-anuncios',label:'Preciso criar ou corrigir muitos anúncios', desc:'O catálogo está incompleto ou desorganizado.', icps:[1,2,3,4] },
+        { value:'equipe-direcao',label:'Tenho equipe, mas falta direção', desc:'A equipe trabalha sem prioridade clara.', icps:[3,4] },
+        { value:'delegar',       label:'Quero delegar, não tenho tempo', desc:'Não consigo cuidar da loja como ela pede.', icps:[1,2,3,4] },
+        { value:'duvida',        label:'Tenho uma dúvida específica', desc:'Uma orientação pontual antes de decidir.', icps:[1,2,3,4] }
+      ]
+    },
+    {
+      id: 'estrutura', type: 'options',
+      title: 'Quem executa o dia a dia da loja?',
+      hint: 'Isso separa orientação, direção e gestão do canal.',
+      warm: '<b>Loja sem responsável vira tarefa esquecida:</b> pergunta sem resposta derruba conversão e reputação.',
+      options: [
+        { value:'eu',     label:'Eu mesmo', desc:'Anúncio, pergunta, preço e expedição passam por mim.' },
+        { value:'equipe', label:'Minha equipe', desc:'Tenho pessoas que executam a rotina.' },
+        { value:'voce',   label:'Quero que você cuide', desc:'Prefiro delegar e acompanhar por relatório.' }
       ]
     },
     {
       id: 'produtos', type: 'options',
       title: 'Quantos produtos você tem ou quer anunciar?',
-      hint: 'Conte os produtos, sem contar variação de cor e tamanho.',
-      warm: '<b>Catálogo grande sem prioridade espalha o esforço:</b> poucos produtos costumam sustentar a maior parte da receita.',
+      hint: 'Sem contar variação de cor e tamanho. Define o escopo do plano.',
+      warm: '<b>Poucos produtos sustentam a maior parte da receita</b> — o escopo começa pelos prioritários.',
       options: [
         { value:'ate10',   label:'Até 10 produtos', desc:'Catálogo enxuto, foco nos principais.' },
         { value:'ate30',   label:'Até 30 produtos', desc:'A linha principal completa.' },
         { value:'ate100',  label:'Até 100 produtos', desc:'Catálogo amplo, várias linhas.' },
         { value:'mais100', label:'Mais de 100 produtos', desc:'Catálogo extenso, operação maior.' }
       ]
-    },
-    {
-      id: 'dificuldade', type: 'options',
-      title: 'Qual é a sua maior dificuldade hoje?',
-      hint: 'Escolha a que mais pesa no dia a dia. É ela que ajuda a indicar o plano certo.',
-      warm: '<b>Dor sem nome vira gasto sem retorno:</b> Ads, promoção e desconto só ajudam depois de saber onde a venda trava.',
-      options: [
-        { value:'comecar',       label:'Não sei por onde começar', desc:'Não sei o que fazer primeiro para vender online.' },
-        { value:'sem-margem',    label:'Vendo, mas sem margem e sem controle', desc:'Não sei quanto cada produto rende nem acompanho os números.' },
-        { value:'equipe-direcao',label:'Tenho equipe, mas falta direção', desc:'A equipe trabalha, mas sem prioridade clara nem leitura de margem.' },
-        { value:'delegar',       label:'Quero delegar, não tenho tempo', desc:'Não consigo cuidar da loja com a atenção que ela pede.' },
-        { value:'anuncio-ads',   label:'Meu anúncio não vende', desc:'Anuncio, gasto com Ads e o retorno não aparece.' },
-        { value:'muitos-anuncios',label:'Preciso criar ou corrigir muitos anúncios', desc:'O catálogo está incompleto ou desorganizado.' },
-        { value:'duvida',        label:'Tenho uma dúvida específica', desc:'Quero uma orientação pontual antes de decidir.' }
-      ]
-    },
-    {
-      id: 'quem-cuida', type: 'options',
-      title: 'Quem cuida da loja no dia a dia?',
-      hint: 'Isso mostra se você precisa de orientação, direção ou de alguém cuidando do canal.',
-      warm: '<b>Loja sem responsável vira tarefa esquecida:</b> pergunta sem resposta e preço desatualizado derrubam conversão e reputação.',
-      options: [
-        { value:'eu',     label:'Eu mesmo', desc:'Faço tudo: anúncio, pergunta, preço e expedição.' },
-        { value:'equipe', label:'Minha equipe', desc:'Tenho pessoas que executam a rotina da loja.' },
-        { value:'voce',   label:'Quero que você cuide', desc:'Prefiro delegar o canal e acompanhar por relatório.' }
-      ]
-    },
-    {
-      id: 'frequencia', type: 'options',
-      title: 'Você quer resolver uma vez ou acompanhar todo mês?',
-      hint: 'Não precisa decidir agora. Se tiver dúvida, escolha a última opção.',
-      warm: '<b>Sem revisão, o erro se repete todo mês:</b> o plano certo depende de quanto acompanhamento a sua rotina pede.',
-      options: [
-        { value:'uma-vez', label:'Resolver uma vez', desc:'Um serviço fechado, com entrega e fim.' },
-        { value:'mensal',  label:'Acompanhar todo mês', desc:'Um plano recorrente, com reunião e indicadores.' },
-        { value:'nao-sei', label:'Ainda não sei', desc:'Quero ver a indicação e decidir depois.' }
-      ]
     }
   ];
+
+  /* ICP a partir do momento; sem resposta, 0 (fluxo ainda no início) */
+  function icpOf(a){
+    return { 'quero-vender':1, 'poucas-vendas':2, 'sem-estrutura':3, 'acima':4 }[a.momento] || 0;
+  }
+  function icpLabel(a){
+    return { 1:'Quero vender (até R$ 3.000/mês)', 2:'Poucas vendas (R$ 3.001 a R$ 15.000/mês)',
+      3:'Vendas sem estrutura (R$ 15.001 a R$ 100.000/mês)', 4:'Acima de R$ 100.000/mês (sob proposta)' }[icpOf(a)] || '';
+  }
+  /* opções possíveis no ICP da pessoa: dificuldade e canal se adaptam */
+  function visibleOptions(q, a){
+    var icp = icpOf(a);
+    return q.options.filter(function(o){ return !o.icps || !icp || o.icps.indexOf(icp) !== -1; });
+  }
+  /* pergunta que a dificuldade já respondeu não é feita de novo:
+     delegar/equipe sem direção dizem quem executa; dúvida específica
+     encerra na sessão, sem estrutura nem produtos */
+  function questionApplies(q, a){
+    if (q.id === 'estrutura') {
+      return ['delegar','equipe-direcao','duvida'].indexOf(a.dificuldade) === -1;
+    }
+    if (q.id === 'produtos') return a.dificuldade !== 'duvida';
+    return true;
+  }
+  function applicableQuestions(a){
+    return QUESTIONS.filter(function(q){ return questionApplies(q, a); });
+  }
+  /* quem executa, incluindo o que a dificuldade já declarou */
+  function quemExecuta(a){
+    if (a.dificuldade === 'delegar') return 'voce';
+    if (a.dificuldade === 'equipe-direcao') return 'equipe';
+    return a.estrutura || '';
+  }
+  function firstMissingStep(){
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (questionApplies(QUESTIONS[i], answers) && !answers[QUESTIONS[i].id]) return i + 1;
+    }
+    return 0;
+  }
+  /* respostas que deixaram de valer ao corrigir momento/canal são
+     limpas, para o fluxo perguntar de novo em vez de indicar errado */
+  function pruneInvalidAnswers(){
+    QUESTIONS.forEach(function(q){
+      if (!answers[q.id]) return;
+      var valid = visibleOptions(q, answers).some(function(o){ return o.value === answers[q.id]; });
+      if (!valid || !questionApplies(q, answers)) delete answers[q.id];
+    });
+  }
 
   var PLANS = {
     sessao: {
@@ -2825,7 +3166,7 @@
       price:'R$ 890', priceNote:'pagamento único',
       items:['Catálogo, títulos, fotos, descrição e categoria analisados','Preço, comissão, frete, margem mínima e preço ideal por produto','Concorrência direta e reputação analisadas','Plano de 30 dias com prioridade, responsável e prazo','Reunião de apresentação da entrega'],
       limits:['<b>1 canal</b>','Até <b>30 produtos</b>','<b>Sem</b> execução'],
-      next:'Com o plano de ação na mão, o próximo passo é a implantação da loja (nível 1) ou o acompanhamento mensal (nível 2), conforme o seu momento.'
+      next:'Com o plano de ação na mão, o próximo passo é a implantação da loja ou o acompanhamento mensal, conforme o seu momento.'
     },
     precificacao: {
       tab:'tab-pontuais', tag:'Plano indicado · Pontual',
@@ -2888,12 +3229,12 @@
       price:'R$ 1.490', priceNote:'/mês ou 5% das vendas do canal, o maior dos dois',
       items:['Tudo da gestão de canal','Testes de anúncio e leitura semanal','Revisão de faixa a cada 3 meses'],
       limits:['<b>1 canal</b>','Até <b>100 produtos ativos</b>','Revisão <b>a cada 3 meses</b>'],
-      next:'Ao abrir o segundo canal, o próximo passo é a gestão multicanal, sob proposta a partir de R$ 2.490/mês.'
+      next:'Ao abrir o segundo canal ou passar do limite de produtos, o próximo passo é o projeto sob proposta, a partir de R$ 2.490/mês.'
     },
     multicanal: {
-      tab:'tab-recorrentes', tag:'Plano indicado · Sob proposta',
-      name:'Gestão multicanal',
-      why:'Sua operação é maior, com muitos produtos ou vários canais. O cuidado aqui é enxergar preço e margem de forma única, sem um canal prejudicar o outro. O escopo é definido sob proposta.',
+      tab:'tab-proposta', tag:'Plano indicado · Projeto sob proposta',
+      name:'Projeto sob proposta',
+      why:'Sua operação é maior, com muitos produtos ou vários canais. O escopo — produtos, canais, reuniões e quem executa — é definido sob proposta, com preço fechado antes de começar.',
       price:'a partir de R$ 2.490', priceNote:'/mês · sob proposta',
       items:['Escopo definido por produtos, pedidos e reuniões','Preço e margem por canal, com prioridades entre canais','Percentual menor conforme o volume cresce'],
       limits:['<b>2 ou mais canais</b>','Escopo <b>sob proposta</b>'],
@@ -2950,112 +3291,133 @@
       why:'Operação com testes de anúncio e leitura semanal, com remuneração ligada ao que o canal vende.',
       items:'Tudo da gestão de canal · Testes de anúncio e leitura semanal · Revisão de faixa a cada 3 meses'
     },
-    'Gestão multicanal': {
-      why:'Preço e margem enxergados de forma única entre canais, sem um prejudicar o outro, com escopo sob proposta.',
+    'Projeto sob proposta': {
+      why:'Escopo e preço definidos com você, antes de começar: produtos, canais, reuniões e quem executa.',
       items:'Escopo por produtos, pedidos e reuniões · Preço e margem por canal · Percentual menor conforme o volume cresce'
     }
   };
 
+  /* Matriz de indicação. Cada resposta muda o resultado:
+     momento define o ICP e a entrada; dificuldade aponta o plano;
+     quem executa separa acompanhamento, assessoria e gestão;
+     produtos define a faixa; Amazon e outro canal nunca viram
+     operação minha (especialidade: Mercado Livre e Shopee — Amazon
+     e outro canal são análise, estratégia e direção); multicanais
+     (mais de 1 marketplace) delegado vira projeto sob proposta. */
   function recommend(a){
-    var vende = a.vende, produtos = a.produtos, dificuldade = a.dificuldade;
-    var quem = a['quem-cuida'], frequencia = a.frequencia;
-    var delegar = quem === 'voce' || dificuldade === 'delegar';
+    var icp = icpOf(a), produtos = a.produtos, dificuldade = a.dificuldade;
+    var quem = quemExecuta(a), delegar = quem === 'voce';
+    var amazon = a.canal === 'amazon', outro = a.canal === 'outro';
+    var multicanais = a.canal === 'multicanais';
+    var grande = produtos === 'ate100' || produtos === 'mais100';
 
-    function comWhy(plan, why, whyShort){
+    function comWhy(plan, why, whyShort, next){
       var copia = {};
       for (var k in plan) copia[k] = plan[k];
       copia.why = why;
       copia.whyShort = whyShort;
+      if (next) copia.next = next;
       return copia;
     }
-
-    /* Outro canal: nunca gestão de canal, implantação operada nem gestão de
-       Ads. A especialidade de operação é Mercado Livre e Shopee; em outros
-       canais o trabalho é análise, estratégia e direção da execução.
-       Mercado Livre, Shopee e os dois juntos seguem a lógica abaixo. */
-    if (a.canal === 'outro') {
-      if (dificuldade === 'duvida') return PLANS.sessao;
-      if (dificuldade === 'anuncio-ads' && vende !== 'ainda-nao') {
-        return (frequencia === 'mensal' || quem === 'equipe') ? PLANS.assessoria : PLANS.sessao;
-      }
-      if (delegar) {
-        return comWhy(PLANS.diagnostico,
-          'Você quer delegar a operação. Como minha especialidade de operação é Mercado Livre e Shopee, o primeiro passo neste canal é o diagnóstico: eu analiso a operação, defino a estratégia e avalio com você se faz sentido seguir aqui ou começar pelo Mercado Livre ou pela Shopee.',
-          'Neste canal, o primeiro passo é o diagnóstico: análise, estratégia e a decisão de seguir aqui ou começar por Mercado Livre ou Shopee.');
-      }
-      if (vende === 'ainda-nao') {
-        if (produtos === 'ate100' || produtos === 'mais100' || dificuldade === 'equipe-direcao') {
-          return comWhy(PLANS.diagnostico,
-            'Você ainda não vende neste canal. Antes de investir na operação, o diagnóstico analisa catálogo, preço, margem e concorrência e entrega o plano de ação para começar do jeito certo.',
-            'Antes de investir neste canal, o diagnóstico analisa catálogo, preço, margem e concorrência e entrega o plano para começar certo.');
-        }
-        return comWhy(PLANS.sessao,
-          'Você ainda não vende neste canal. Uma sessão estratégica orienta por onde começar, o que priorizar e se este é o canal certo para o seu momento, antes de investir mais.',
-          'Uma sessão para orientar por onde começar e se este é o canal certo para o seu momento, antes de investir mais.');
-      }
-      if (frequencia === 'uma-vez') {
-        return dificuldade === 'sem-margem' ? PLANS.precificacao : PLANS.diagnostico;
-      }
-      if (frequencia === 'mensal') {
-        return (quem === 'equipe' || dificuldade === 'equipe-direcao') ? PLANS.assessoria : PLANS.acompanhamento;
-      }
-      return (quem === 'equipe' || dificuldade === 'equipe-direcao') ? PLANS.assessoria : PLANS.diagnostico;
-    }
+    function diagnostico(why, whyShort, next){ return comWhy(PLANS.diagnostico, why, whyShort, next); }
+    function projeto(why, whyShort){ return comWhy(PLANS.multicanal, why, whyShort); }
 
     if (dificuldade === 'duvida') return PLANS.sessao;
 
-    /* Plano de entrada definido pelo nível (faturamento):
-       nível 1, quero vender (R$ 0 a 3.000): diagnóstico, depois implantação;
-       nível 2, poucas vendas sem margem (R$ 3.001 a 15.000): diagnóstico,
-       depois acompanhamento;
-       nível 3, vendas sem estrutura (R$ 15.001 a 100.000): assessoria
-       executiva se a equipe executa, gestão de canal se delegar.
-       Dificuldade específica (Ads, muitos anúncios, preço) não pula o
-       diagnóstico nos níveis 1 e 2: é ele que mostra onde a venda trava
-       antes de gastar com execução ou mensalidade. */
-    var nivel = (a.faturamento === 'sem-vendas' || a.faturamento === 'ate3000') ? 1 :
-      a.faturamento === 'ate15000' ? 2 :
-      a.faturamento === 'ate100000' ? 3 :
-      a.faturamento === 'acima100000' ? 4 : 0;
-
-    if (nivel === 1) {
-      return comWhy(PLANS.diagnostico,
-        'Você está no nível 1, querendo vender (até R$ 3.000 por mês). Nessa fase, o primeiro passo não é mensalidade nem delegar: é o diagnóstico completo, que analisa catálogo, preço, margem e concorrência e entrega um plano de ação de 30 dias, na ordem certa. Com o plano na mão, o passo seguinte é a implantação da loja. A planilha de margem e precificação entra nessa entrega.',
-        'Nível 1, querendo vender: o primeiro passo é o diagnóstico completo, com plano de ação de 30 dias e a planilha de precificação. Depois, a implantação da loja.');
-    }
-
-    if (nivel === 2) {
-      return comWhy(PLANS.diagnostico,
-        'Você está no nível 2, vendendo pouco e sem margem clara (R$ 3.001 a R$ 15.000 por mês). Antes de mensalidade, o diagnóstico completo mostra quanto cada produto rende, onde a venda trava e em que ordem corrigir, com plano de ação de 30 dias. Executando esse plano, o passo seguinte é o acompanhamento mensal. A planilha de margem e precificação entra nessa entrega.',
-        'Nível 2, poucas vendas sem margem: o primeiro passo é o diagnóstico completo, com plano de ação de 30 dias e a planilha de precificação. Depois, o acompanhamento mensal.');
-    }
-
-    if (nivel === 3 || nivel === 4) {
-      var faixa = nivel === 3 ? 'R$ 15.001 a R$ 100.000 por mês' : 'acima de R$ 100.000 por mês';
-      if (delegar) {
-        if (nivel === 4 || produtos === 'mais100') {
-          return comWhy(PLANS.multicanal,
-            'Você vende sem estrutura, faturando ' + faixa + ', e quer delegar. Nessa escala, a entrada é a gestão com escopo sob proposta: preço e margem enxergados de forma única, com planejamento, análise e estratégia sobre a operação inteira.',
-            'Vendas sem estrutura, delegando: gestão com escopo sob proposta, com planejamento, análise e estratégia sobre a operação.');
-        }
-        var gestao = produtos === 'ate100' ? PLANS.gestaoCrescimento : PLANS.gestaoCanal;
-        return comWhy(gestao,
-          'Você está no nível 3, vendendo sem estrutura (' + faixa + '), e quer delegar. A entrada é a gestão de canal: eu cuido de anúncios, preço, promoções, Ads e reputação, com planejamento e análise por trás, e você acompanha por relatório mensal.',
-          'Nível 3, vendas sem estrutura: delegando, a entrada é a gestão de canal, acompanhada por relatório mensal.');
+    /* Amazon e outro canal: análise, estratégia e direção — nunca
+       implantação operada, gestão de canal nem gestão de Ads */
+    if (amazon || outro) {
+      if (dificuldade === 'sem-margem' && icp <= 2) return PLANS.precificacao;
+      if (dificuldade === 'anuncio-ads') {
+        return quem === 'equipe' ? PLANS.assessoria : PLANS.sessao;
       }
-      return comWhy(PLANS.assessoria,
-        'Você está no nível 3, vendendo sem estrutura (' + faixa + '). A entrada é a assessoria executiva: planejamento, análise e estratégia com prioridade semanal, margem por produto e decisão com indicador, enquanto você ou sua equipe executam — sem eu operar a conta.',
-        'Nível 3, vendas sem estrutura: a entrada é a assessoria executiva, com planejamento, análise e estratégia direcionando a execução.');
+      if (dificuldade === 'equipe-direcao') return PLANS.assessoria;
+      if (icp >= 3 && !delegar) {
+        return quem === 'equipe' ? PLANS.assessoria : PLANS.acompanhamento;
+      }
+      if (amazon) {
+        return diagnostico(
+          'Minha especialidade de operação é Mercado Livre e Shopee. Na Amazon, meu trabalho é análise, estratégia e direção: analiso catálogo, preço, margem e concorrência, defino a estratégia e direciono quem executa — sem operar a sua conta na Amazon.',
+          'Na Amazon, o primeiro passo é o diagnóstico: análise, estratégia e direção, sem eu operar a conta.',
+          'Com o diagnóstico na mão, o próximo passo é a assessoria executiva, direcionando quem executa na Amazon.');
+      }
+      return diagnostico(
+        'Minha especialidade de operação é Mercado Livre e Shopee. Neste canal, o primeiro passo é o diagnóstico: analiso catálogo, preço, margem e concorrência, defino a estratégia e avaliamos juntos se faz sentido seguir aqui ou começar pelo Mercado Livre ou pela Shopee.',
+        'Neste canal, o primeiro passo é o diagnóstico: análise, estratégia e a decisão de seguir aqui ou começar por Mercado Livre ou Shopee.',
+        'Com o diagnóstico na mão, o próximo passo é a assessoria executiva, direcionando quem executa — ou a implantação, se a decisão for começar no Mercado Livre ou na Shopee.');
     }
 
-    /* sem faturamento respondido (não deve acontecer no fluxo): volta
-       ao momento declarado, para nunca indicar plano vazio */
-    if (vende === 'ainda-nao') {
-      return produtos === 'ate10' ? PLANS.implantacao : PLANS.implantacaoCompleta;
+    /* acima de R$ 100.000/mês: projeto sob proposta, qualquer que
+       seja a dificuldade — escopo antes de preço fechado */
+    if (icp === 4) {
+      return projeto(
+        'Sua operação já passa de R$ 100.000 por mês. Nessa escala, plano de prateleira não serve: o projeto é desenhado sob proposta, com planejamento, análise e estratégia sobre produtos, canais e equipe — e preço fechado antes de começar.',
+        'Operação acima de R$ 100.000/mês: projeto sob proposta, com escopo e preço fechados antes de começar.');
     }
-    if (delegar) return PLANS.gestaoCanal;
-    if (quem === 'equipe' || dificuldade === 'equipe-direcao') return PLANS.assessoria;
-    return PLANS.acompanhamento;
+
+    if (icp === 1) { /* quero vender */
+      if (dificuldade === 'sem-margem') return PLANS.precificacao;
+      if (dificuldade === 'muitos-anuncios') {
+        if (produtos === 'ate10') return PLANS.implantacao;
+        if (produtos === 'ate30') return PLANS.implantacaoCompleta;
+        return diagnostico(
+          'Você quer começar já com um catálogo grande. Publicar tudo de uma vez espalha o esforço: o diagnóstico escolhe os produtos prioritários, precifica com margem e entrega a ordem de entrada. A implantação vem em seguida, pelos prioritários.',
+          'Catálogo grande para começar: o diagnóstico escolhe os prioritários e a ordem de entrada; a implantação vem em seguida.',
+          'Com os prioritários definidos, o próximo passo é a implantação completa (R$ 1.490), em lotes.');
+      }
+      if (delegar) {
+        return diagnostico(
+          'Você quer delegar, mas ainda está começando a vender. Delegar sem base vira mensalidade sem retorno: primeiro o diagnóstico, com plano de ação de 30 dias e a planilha de precificação. Com a loja vendendo, ' + (multicanais ? 'delegar mais de um marketplace vira projeto sob proposta.' : 'a gestão de canal passa a fazer sentido.'),
+          'Querendo vender e delegar: primeiro o diagnóstico e a implantação' + (multicanais ? '.' : '; a gestão entra quando a loja estiver vendendo.'),
+          multicanais
+            ? 'Com a loja no ar e vendendo, o próximo passo é a implantação e, depois, o projeto sob proposta para delegar os canais.'
+            : 'Com a loja no ar e vendendo, o próximo passo é a implantação e, depois, a gestão de canal.');
+      }
+      return diagnostico(
+        'Você está querendo vender (até R$ 3.000 por mês). O primeiro passo não é mensalidade: é o diagnóstico completo — catálogo, preço, margem e concorrência analisados, com plano de ação de 30 dias na ordem certa e a planilha de precificação na entrega.',
+        'Quero vender: o primeiro passo é o diagnóstico completo, com plano de ação de 30 dias e a planilha de precificação.',
+        'Com o plano na mão, o próximo passo é a implantação da loja (a partir de R$ 790).');
+    }
+
+    if (icp === 2) { /* poucas vendas */
+      if (dificuldade === 'muitos-anuncios') return PLANS.pacoteAnuncios;
+      var proximo = quem === 'equipe'
+        ? 'Executando o plano, o próximo passo é a assessoria executiva (R$ 1.190/mês), direcionando sua equipe.'
+        : delegar
+          ? (multicanais
+            ? 'Executando o plano e com a margem conhecida, delegar mais de um marketplace vira projeto sob proposta.'
+            : 'Executando o plano e com a margem conhecida, o próximo passo é a gestão de canal, delegando com base.')
+          : 'Executando o plano, o próximo passo é o acompanhamento mensal (R$ 590/mês).';
+      if (dificuldade === 'anuncio-ads') {
+        return diagnostico(
+          'Você vende pouco (R$ 3.001 a R$ 15.000 por mês) e o anúncio não devolve o gasto com Ads. Antes de aumentar a verba, o diagnóstico mostra se o problema é preço, anúncio, reputação ou campanha — e entrega o plano de correção de 30 dias.',
+          'Poucas vendas e Ads sem retorno: o diagnóstico mostra onde a venda trava antes de gastar mais com campanha.',
+          (multicanais && delegar)
+            ? 'Com o anúncio e o preço corrigidos, delegar mais de um marketplace vira projeto sob proposta.'
+            : 'Com o anúncio e o preço corrigidos, o próximo passo é a gestão de Ads (R$ 690/mês), com leitura de ACOS e ROAS.');
+      }
+      return diagnostico(
+        'Você vende pouco e sem margem clara (R$ 3.001 a R$ 15.000 por mês). Antes de mensalidade, o diagnóstico completo mostra quanto cada produto rende, onde a venda trava e em que ordem corrigir, com plano de ação de 30 dias e a planilha de precificação na entrega.',
+        'Poucas vendas sem margem: o primeiro passo é o diagnóstico completo, com plano de ação de 30 dias e a planilha de precificação.',
+        proximo);
+    }
+
+    /* icp === 3: vendas sem estrutura */
+    if (dificuldade === 'equipe-direcao') return PLANS.assessoria;
+    if (delegar) {
+      if (multicanais || produtos === 'mais100') {
+        return projeto(
+          'Você vende sem estrutura e quer delegar ' + (multicanais ? 'mais de um marketplace' : 'um catálogo extenso') + '. Isso é projeto sob proposta: preço e margem enxergados de forma única entre os canais, com escopo e preço fechados antes de começar.',
+          'Vendas sem estrutura, delegando ' + (multicanais ? 'mais de um marketplace' : 'catálogo extenso') + ': projeto sob proposta, com escopo fechado antes de começar.');
+      }
+      return grande ? PLANS.gestaoCrescimento : PLANS.gestaoCanal;
+    }
+    if (dificuldade === 'muitos-anuncios') return PLANS.pacoteAnuncios;
+    if (dificuldade === 'anuncio-ads') {
+      return quem === 'equipe' ? PLANS.assessoria : PLANS.gestaoAds;
+    }
+    /* sem margem, já vendendo bem: quem executa decide o formato */
+    return quem === 'equipe' ? PLANS.assessoria : PLANS.acompanhamento;
   }
 
   var flowBox = document.getElementById('flow');
@@ -3110,8 +3472,17 @@
       var root = document.documentElement;
       var previous = root.style.scrollBehavior;
       root.style.scrollBehavior = 'auto';
+      /* enquadramento explícito não é rolagem do visitante: a trava
+         não pode desfazer este ajuste nem guardar a posição antiga
+         quando cabeçalho/faixa mudam de altura entre etapas */
+      frameLockSnapping = true;
       window.scrollBy(0, delta);
+      frameLockSnapping = false;
       root.style.scrollBehavior = previous;
+    }
+    if (frameLocked) {
+      frameLockY = window.scrollY;
+      frameLockPrevTop = headerH + 8;
     }
     /* a troca da fonte e o desenho da nova etapa podem deslocar o bloco
        alguns pixels depois do enquadramento: confere de novo no quadro
@@ -3392,7 +3763,8 @@
     frameLockPrevTop = questionnaireTop();
   }
 
-  /* etapas: 0 nome · 1..6 perguntas · 7 finalização em uma tela só (plano
+  /* etapas: 0 nome · 1..5 perguntas (algumas puladas conforme a
+     dificuldade) · finalização em uma tela só (plano
      indicado, contexto das respostas e bloco de WhatsApp e e-mail) ·
      8 dados confirmados, com o WhatsApp liberado. Antes do clique em
      Continuar nessa tela não há botão de WhatsApp ativo na página.
@@ -3441,15 +3813,40 @@
   var partialProbeInFlight = false;
   var pendingPartial = null;
 
-  function answersPayload(){
+  /* tipo do plano indicado: pontual, recorrente ou sob proposta */
+  function planTypeLabel(plan){
+    if (!plan) return '';
+    if (plan.tag.indexOf('Sob proposta') !== -1) return 'Projeto sob proposta';
+    return plan.tag.indexOf('Recorrente') !== -1 ? 'Recorrente' : 'Pontual';
+  }
+  /* bastidor da jornada (warm/cold): não aparece para o cliente,
+     vai no payload para Mauricio saber de onde o lead veio e com
+     que temperatura abordar — calculadora ou catálogo antes do
+     questionário é lead aquecido; questionário direto é frio */
+  function journeyLabel(){
+    var partes = [];
+    if (calcTouched) partes.push('calculadora');
+    if (chosenPlanKey) partes.push('catálogo');
+    partes.push('questionário');
     return {
-      ja_vende: optionLabel('vende', answers.vende),
-      faturamento: optionLabel('faturamento', answers.faturamento),
+      jornada: partes.join(' → '),
+      temperatura: partes.length > 1 ? 'quente' : 'frio'
+    };
+  }
+  function answersPayload(){
+    var plan = answers.dificuldade ? recommend(answers) : null;
+    return {
+      momento: optionLabel('momento', answers.momento),
+      icp: icpLabel(answers),
       canal: optionLabel('canal', answers.canal),
-      produtos: optionLabel('produtos', answers.produtos),
       maior_dificuldade: optionLabel('dificuldade', answers.dificuldade),
-      quem_cuida: optionLabel('quem-cuida', answers['quem-cuida']),
-      frequencia: optionLabel('frequencia', answers.frequencia)
+      quem_executa: { eu:'Eu mesmo', equipe:'Minha equipe', voce:'Quero que você cuide' }[quemExecuta(answers)] || '',
+      produtos: optionLabel('produtos', answers.produtos),
+      /* chaves antigas da planilha, derivadas das respostas novas */
+      ja_vende: answers.momento === 'quero-vender' ? 'Ainda não vendo ou começando' : 'Já vendo',
+      faturamento: optionLabel('momento', answers.momento),
+      quem_cuida: { eu:'Eu mesmo', equipe:'Minha equipe', voce:'Quero que você cuide' }[quemExecuta(answers)] || '',
+      frequencia: plan ? planTypeLabel(plan) : ''
     };
   }
 
@@ -3479,7 +3876,8 @@
   function canalPhrase(){
     return {
       'mercado-livre':'no Mercado Livre', 'shopee':'na Shopee',
-      'mercado-livre-e-shopee':'no Mercado Livre e na Shopee',
+      'amazon':'na Amazon',
+      'multicanais':'nos marketplaces onde você vende',
       'outro':'no seu canal'
     }[answers.canal] || 'na sua loja';
   }
@@ -3566,7 +3964,7 @@
       sessao: leadSessionId,
       etapa: etapa,
       etapa_numero: etapaNumero,
-      etapa_total: TOTAL_STEPS,
+      etapa_total: applicableQuestions(answers).length + 3,
       nome: lead.nome,
       respostas: answersPayload(),
       email: lead.email,
@@ -3594,6 +3992,10 @@
          para o recebedor enviar com o anexo e mensagem de
          acompanhamento no WhatsApp pronta para Mauricio */
       entrega_planilha: tipo === 'completo' ? sheetDeliveryPayload(plan) : '',
+      icp: icpLabel(answers),
+      tipo_plano: plan ? planTypeLabel(plan) : (answers.dificuldade ? planTypeLabel(recommend(answers)) : ''),
+      jornada: journeyLabel().jornada,
+      temperatura: journeyLabel().temperatura,
       origem: 'site-pj-questionario',
       atualizado_em: new Date().toISOString()
     };
@@ -3703,8 +4105,8 @@
   });
 
   var SHORT_LABELS = {
-    vende:'Já vende', faturamento:'Faturamento', canal:'Canal', produtos:'Produtos',
-    dificuldade:'Maior dificuldade', 'quem-cuida':'Quem cuida', frequencia:'Frequência'
+    momento:'Momento', canal:'Canal', dificuldade:'Maior dificuldade',
+    estrutura:'Quem executa', produtos:'Produtos'
   };
 
   function optionLabel(questionId, value){
@@ -3721,7 +4123,7 @@
 
   function answersMade(){
     var count = lead.nome ? 1 : 0;
-    QUESTIONS.forEach(function(q){ if (answers[q.id]) count++; });
+    applicableQuestions(answers).forEach(function(q){ if (answers[q.id]) count++; });
     return count;
   }
 
@@ -3748,7 +4150,7 @@
     var html = '';
     if (lead.nome) html += chipHtml(0, 'Nome', lead.nome);
     QUESTIONS.forEach(function(q, i){
-      if (answers[q.id]) {
+      if (answers[q.id] && questionApplies(q, answers)) {
         html += chipHtml(i + 1, SHORT_LABELS[q.id] || q.title, optionLabel(q.id, answers[q.id]));
       }
     });
@@ -3805,12 +4207,20 @@
   }
 
   function setChrome(){
-    progress.style.width = (showingUnlocked ? 100 : showingResult ? ((TOTAL_STEPS - 1) / TOTAL_STEPS * 100) : (step / TOTAL_STEPS * 100)) + '%';
+    /* total muda com o caminho: dúvida específica pula perguntas */
+    var total = applicableQuestions(answers).length + 3;
+    var position = showingUnlocked ? total
+      : showingResult ? total - 1
+      : step === 0 ? 1
+      : 1 + applicableQuestions(answers).filter(function(q){
+          return QUESTIONS.indexOf(q) < step;
+        }).length + 1;
+    progress.style.width = (position / total * 100) + '%';
     stepLabel.textContent = showingUnlocked
       ? 'Dados confirmados'
       : showingResult
         ? 'Plano indicado'
-        : 'Etapa ' + (step + 1) + ' de ' + TOTAL_STEPS;
+        : 'Etapa ' + position + ' de ' + total;
     backBtn.hidden = step === 0 && !showingResult;
     backBtn.textContent = showingUnlocked ? '← Ajustar dados' : '← Voltar';
   }
@@ -3826,24 +4236,25 @@
      mais avançado (ou ao resultado, reenviando o lead atualizado); senão,
      avança uma etapa. Nenhuma resposta é apagada no caminho. */
   function advanceFrom(currentStep){
+    pruneInvalidAnswers();
     if (editing) {
       editing = false;
-      if (returnToResult) {
+      var missing = firstMissingStep();
+      if (missing) { /* correção abriu pergunta nova: responde ela */
+        step = missing;
+        if (step > furthestStep) furthestStep = step;
+        goToStep(step, 'fwd');
+        return;
+      }
+      if (returnToResult || furthestStep > currentStep) {
         returnToResult = false;
         step = QUESTIONS.length + 1;
         renderPlan('fwd');
         return;
       }
-      if (furthestStep > currentStep) {
-        /* resposta corrigida volta à finalização para conferir o plano
-           e clicar em Continuar de novo, mesmo se já tinha confirmado */
-        var target = furthestStep;
-        if (target === TOTAL_STEPS - 1) target = QUESTIONS.length + 1;
-        goToStep(target, 'fwd');
-        return;
-      }
     }
-    step = currentStep + 1;
+    var next = firstMissingStep();
+    step = next || QUESTIONS.length + 1;
     if (step > furthestStep) furthestStep = step;
     goToStep(step, 'fwd');
   }
@@ -3902,19 +4313,20 @@
     var q = QUESTIONS[step - 1];
     var firstName = lead.nome ? lead.nome.split(' ')[0] : '';
     var title = q.title;
-    if (step === 1 && firstName) title = firstName + ', você já vende em marketplace?';
+    if (step === 1 && firstName) title = firstName + ', como estão suas vendas hoje?';
 
     var letters = ['A','B','C','D','E','F','G'];
-    var opts = q.options.map(function(o, i){
+    var visible = visibleOptions(q, answers);
+    var opts = visible.map(function(o, i){
       var picked = answers[q.id] === o.value ? ' picked' : '';
       return '<button type="button" class="opt' + picked + '" data-value="' + o.value + '">' +
         '<span class="opt-ic" aria-hidden="true">' + letters[i] + '</span>' +
         '<span><b>' + o.label + '</b><span class="desc">' + o.desc + '</span></span></button>';
     }).join('');
 
-    var many = q.options.length > 4;
+    var many = visible.length > 4;
     stage.innerHTML =
-      '<div class="flow-q' + (direction === 'back' ? ' back' : '') + (many ? ' many' : '') + '">' +
+      '<div class="flow-q q-' + q.id + (direction === 'back' ? ' back' : '') + (many ? ' many' : '') + '">' +
         '<h3 tabindex="-1" id="flowTitle">' + esc(title) + '</h3>' +
         '<p class="hint">' + q.hint + '</p>' +
         (q.warm ? '<p class="warm"><span>' + q.warm + '</span></p>' : '') +
@@ -3925,6 +4337,7 @@
     Array.prototype.forEach.call(stage.querySelectorAll('.opt'), function(btn){
       btn.addEventListener('click', function(){
         answers[q.id] = btn.getAttribute('data-value');
+        pruneInvalidAnswers();
         capturePartial(SHORT_LABELS[q.id] || q.title, step + 1);
         Array.prototype.forEach.call(stage.querySelectorAll('.opt'), function(o){ o.classList.remove('picked'); });
         btn.classList.add('picked');
@@ -3968,11 +4381,29 @@
   }
 
   function canalNoteHtml(plan){
+    if (answers.canal === 'amazon' && plan.key !== 'diagnostico') {
+      return '<p class="final-canal"><b>Amazon: análise, estratégia e direção.</b> ' +
+        'Operação é Mercado Livre e Shopee — não opero a sua conta na Amazon.</p>';
+    }
     if (answers.canal === 'outro') {
       return '<p class="final-canal"><b>Operação: Mercado Livre e Shopee.</b> ' +
         'Em outro canal, análise, estratégia e direção — sem operar o canal.</p>';
     }
-    if (answers.canal === 'nao-sei' && (plan === PLANS.implantacao || plan === PLANS.implantacaoCompleta)) {
+    if (answers.canal === 'multicanais') {
+      if (plan.key === 'multicanal') {
+        return '<p class="final-canal"><b>Operação: Mercado Livre e Shopee.</b> ' +
+          'Se houver outro canal no projeto, nele é análise, estratégia e direção.</p>';
+      }
+      if (quemExecuta(answers) === 'voce') {
+        return '<p class="final-canal"><b>Multicanais delegado é projeto sob proposta</b> — ' +
+          'depois desta etapa, com escopo fechado (operação no Mercado Livre e na Shopee).</p>';
+      }
+      if (plan.limits.join(' ').indexOf('1 canal') !== -1 ||
+          plan.key === 'pacoteAnuncios' || plan.key === 'precificacao') {
+        return '<p class="final-canal"><b>Começamos por um canal</b> — o principal, no Mercado Livre ou na Shopee — e os demais entram no próximo passo, sem disputarem preço e margem.</p>';
+      }
+    }
+    if (answers.canal === 'nao-sei' && (plan.key === 'implantacao' || plan.key === 'implantacaoCompleta')) {
       return '<p class="final-canal"><b>A implantação começa por Mercado Livre ou Shopee</b>, minha especialidade de operação. A escolha é definida com você.</p>';
     }
     return '';
@@ -4125,27 +4556,22 @@
     var produtos = {
       'ate10':'até 10 produtos', 'ate30':'até 30 produtos',
       'ate100':'até 100 produtos', 'mais100':'mais de 100 produtos'
-    }[answers.produtos] || 'alguns produtos';
+    }[answers.produtos] || '';
     var canal = {
       'mercado-livre':'no Mercado Livre', 'shopee':'na Shopee',
-      'mercado-livre-e-shopee':'no Mercado Livre e na Shopee',
+      'amazon':'na Amazon',
+      'multicanais':'em mais de um marketplace',
       'outro':'em outro canal'
-    }[answers.canal];
-
-    var momento;
-    if (answers.vende === 'ainda-nao') {
-      momento = canal
-        ? 'Ainda não vendo, quero começar ' + canal + ' e tenho ' + produtos + ' para anunciar.'
-        : 'Ainda não vendo e ainda não sei em qual canal começar. Tenho ' + produtos + ' para anunciar.';
-    } else if (answers.vende === 'pouco') {
-      momento = canal
-        ? 'Comecei há pouco ' + canal + ' e tenho ' + produtos + '.'
-        : 'Comecei há pouco, mas ainda não sei qual canal priorizar. Tenho ' + produtos + '.';
-    } else {
-      momento = canal
-        ? 'Já vendo todo mês ' + canal + ' e tenho ' + produtos + '.'
-        : 'Já vendo todo mês, mas ainda não sei qual canal priorizar. Tenho ' + produtos + '.';
-    }
+    }[answers.canal] || '';
+    var momento = {
+      'quero-vender':'Ainda não vendo, ou faturo até R$ 3.000 por mês',
+      'poucas-vendas':'Faturo de R$ 3.001 a R$ 15.000 por mês',
+      'sem-estrutura':'Faturo de R$ 15.001 a R$ 100.000 por mês',
+      'acima':'Faturo acima de R$ 100.000 por mês'
+    }[answers.momento] || '';
+    if (momento && canal) momento += ', ' + (answers.momento === 'quero-vender' ? 'quero vender ' : 'vendo ') + canal;
+    if (momento && produtos) momento += ' e tenho ' + produtos;
+    if (momento) momento += '.';
 
     var dificuldade = {
       'comecar':'Minha maior dificuldade hoje é não saber por onde começar.',
@@ -4157,51 +4583,21 @@
       'duvida':'Hoje, o que eu mais preciso é tirar uma dúvida específica antes de decidir.'
     }[answers.dificuldade] || '';
 
-    /* quem cuida e frequência entram numa frase só, sem repetir o que a
-       dificuldade já disse (delegar, equipe sem direção) */
-    var quem = answers['quem-cuida'];
+    /* quem executa só entra se a dificuldade ainda não disse isso */
     var quemFrase = '';
-    if (quem === 'eu') {
-      quemFrase = answers.vende === 'ainda-nao'
-        ? 'a ideia é eu mesmo cuidar da loja'
-        : 'hoje eu mesmo cuido da loja';
-    } else if (quem === 'equipe' && answers.dificuldade !== 'equipe-direcao') {
-      quemFrase = answers.vende === 'ainda-nao'
-        ? 'tenho equipe para cuidar da loja no dia a dia'
-        : 'hoje minha equipe cuida da loja no dia a dia';
-    } else if (quem === 'voce' && answers.dificuldade !== 'delegar') {
-      quemFrase = 'quero que você cuide ' + (canal ? 'do canal' : 'da loja');
-    }
-    var frequenciaFrase = {
-      'uma-vez':'prefiro resolver isso de uma vez',
-      'mensal':'quero acompanhar isso todo mês',
-      'nao-sei':'ainda não sei se prefiro resolver de uma vez ou acompanhar todo mês'
-    }[answers.frequencia] || '';
+    if (answers.estrutura === 'eu') quemFrase = 'Hoje eu mesmo cuido da loja.';
+    else if (answers.estrutura === 'equipe') quemFrase = 'Hoje minha equipe cuida da loja no dia a dia.';
+    else if (answers.estrutura === 'voce') quemFrase = 'Quero que você cuide do canal.';
 
-    var contexto = '';
-    if (quemFrase && frequenciaFrase) {
-      contexto = quemFrase.charAt(0).toUpperCase() + quemFrase.slice(1) + ' e ' + frequenciaFrase + '.';
-    } else if (quemFrase) {
-      contexto = quemFrase.charAt(0).toUpperCase() + quemFrase.slice(1) + '.';
-    } else if (frequenciaFrase) {
-      contexto = 'Neste momento, ' + frequenciaFrase + '.';
-    }
-
-    /* mensagem personalizada pelas respostas, só com o nome do plano
-       indicado, sem o valor do plano */
     var frases = [
       'Oi, Mauricio. Vim pelo site.' + (lead.nome ? ' Sou ' + lead.nome + '.' : ''),
       momento,
       dificuldade,
-      (answers.faturamento === 'ate3000' ? 'Hoje faturo até R$ 3.000 por mês.' :
-        answers.faturamento === 'ate15000' ? 'Hoje faturo de R$ 3.001 a R$ 15.000 por mês.' :
-        answers.faturamento === 'ate100000' ? 'Hoje faturo de R$ 15.001 a R$ 100.000 por mês.' :
-        answers.faturamento === 'acima100000' ? 'Hoje faturo acima de R$ 100.000 por mês.' : ''),
+      quemFrase,
       (typeof calcSummaryText === 'function' ? calcSummaryText() : ''),
       sheetDownloaded
         ? 'Baixei a planilha de margem e precificação no site.'
         : 'Liberei a planilha de margem e precificação no site.',
-      contexto,
       (chosenPlanKey && PLANS[chosenPlanKey] && chosenPlanKey !== plan.key)
         ? 'Eu tinha escolhido o plano ' + PLANS[chosenPlanKey].name + '.'
         : '',
@@ -4307,14 +4703,18 @@
       renderPlan('back');
     } else if (showingResult) {
       captureContactDraft();
-      step = QUESTIONS.length;
+      var applicable = applicableQuestions(answers);
+      step = QUESTIONS.indexOf(applicable[applicable.length - 1]) + 1;
       renderQuestion('back');
     } else if (step === 1) {
       step = 0;
       renderName('back');
     } else if (step > 1 && step <= QUESTIONS.length) {
-      step--;
-      renderQuestion('back');
+      var prev = step - 1;
+      while (prev >= 1 && !questionApplies(QUESTIONS[prev - 1], answers)) prev--;
+      step = prev;
+      if (step === 0) renderName('back');
+      else renderQuestion('back');
     }
   });
 
@@ -4384,7 +4784,7 @@
   function updateJourneyState(){
     if (typeof lead === 'undefined') return;
     var firstName = lead.nome ? lead.nome.split(' ')[0] : '';
-    var answered = QUESTIONS.filter(function(q){ return !!answers[q.id]; }).length;
+    var answered = applicableQuestions(answers).filter(function(q){ return !!answers[q.id]; }).length;
     var plan = answers.dificuldade ? recommend(answers) : null;
     if (plan) markIndicatedPlan(plan);
 
@@ -4606,7 +5006,7 @@
     renderChips();
 
     var firstName = name.split(' ')[0];
-    var answered = QUESTIONS.filter(function(q){ return !!answers[q.id]; }).length;
+    var answered = applicableQuestions(answers).filter(function(q){ return !!answers[q.id]; }).length;
     if (showingUnlocked) {
       inicioNextTitle.textContent = 'Seu plano já está indicado, ' + firstName + '.';
       inicioNextText.textContent = 'Você pode rever o plano indicado ou continuar vendo a calculadora e os resultados — nada se perde.';
