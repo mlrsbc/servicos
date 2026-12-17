@@ -772,6 +772,39 @@
   .cta .name-entry .field input:focus{border-color:#ffffff}
   .cta .name-entry .form-error{color:#f2b8b5}
 
+  /* Resultados, balão final: campo de nome com a mesma formatação do
+     questionário da aba Planos — rótulo "Seu nome" acima do campo em
+     branco, exemplo de nome dentro e o botão Continuar no mesmo estilo
+     (.btn-primary), só com o símbolo da seta, dentro do bloco de
+     escrever o nome. O botão ocupa toda a altura do campo, encostado
+     nas bordas de cima, de baixo e da direita, como uma extensão do
+     próprio bloco: sem respiro ao redor, sem flutuar menor no meio e
+     com os cantos da direita seguindo o arredondado do campo. O respiro
+     à direita do texto digitado reserva o espaço do botão, para o nome
+     nunca ficar atrás dele. O campo usa .field, como no questionário;
+     só o rótulo fica branco para se ler sobre o bloco escuro. */
+  .case-next-final{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr)}
+  @media(max-width:860px){.case-next-final{grid-template-columns:minmax(0,1fr)}}
+  .case-next-final .case-actions{align-items:flex-start;min-width:0}
+  .name-inline{flex:1 1 280px;min-width:0}
+  .name-questionnaire .field{margin:0;max-width:none}
+  .name-questionnaire .field label{color:#ffffff}
+  .name-questionnaire-row{position:relative}
+  .name-questionnaire-row input{width:100%;min-width:0;padding-right:76px}
+  .name-questionnaire-row .btn-primary{
+    position:absolute;right:0;top:0;bottom:0;
+    width:60px;height:auto;min-height:0;padding:0;border:none;
+    border-radius:0 12px 12px 0;font-size:1.15rem;
+  }
+  .name-questionnaire-row .btn-primary:hover{transform:none}
+  .case-next-final .case-actions>.btn-outline{margin-top:32px}
+  .name-action{margin:10px 2px 0;font-size:.92rem;font-weight:700;color:#ffffff}
+  .case-next-final .form-error{color:#f2b8b5;margin:8px 2px 0}
+  @media(max-width:640px){
+    .name-inline{flex:1 1 100%}
+    .case-next-final .case-actions .btn-outline{flex:1 1 100%;margin-top:0}
+  }
+
   /* resultados: formas de otimização */
   .opt-rows{border-top:2px solid var(--ink);margin-bottom:clamp(34px,5vw,54px)}
   .opt-row{
@@ -1073,17 +1106,6 @@
           </div>
         </div>
 
-        <div class="case-next reveal">
-          <div>
-            <h3>O resultado gerado</h3>
-            <p>Em um ano, a mesma operação passou a faturar mais por mês, com menos pedidos, ticket maior e uma fatia menor da receita vindo de publicidade. É o retrato de janeiro a julho de 2025 contra janeiro a julho de 2026, com nome fictício — sem prometer que o mesmo resultado venha de uma única ação, nem que se repita igual em outra empresa.</p>
-          </div>
-          <div class="case-actions">
-            <button class="btn btn-signal" type="button" data-start-questionnaire>Quero vender com mais valor <span aria-hidden="true">→</span></button>
-            <button class="btn btn-outline" type="button" data-goto="planos-catalogo">Ver os planos</button>
-          </div>
-        </div>
-
         <hr class="case-divider" aria-hidden="true" />
 
         <div class="case-head reveal">
@@ -1144,29 +1166,25 @@
           </div>
         </div>
 
-        <div class="case-next reveal">
+        <div class="case-next case-next-final reveal">
           <div>
             <h3>Quer esse cuidado na sua operação?</h3>
             <p>Responda ao questionário e veja o plano indicado para o seu momento — começar, organizar ou delegar o canal — com preço e limite definidos antes de qualquer conversa.</p>
           </div>
           <div class="case-actions">
-            <button class="btn btn-signal" type="button" data-start-questionnaire>Responder ao questionário <span aria-hidden="true">→</span></button>
-            <button class="btn btn-outline" type="button" data-goto="planos-catalogo">Ver os planos</button>
-          </div>
-        </div>
-        <div class="name-entry reveal">
-          <h2>Quer esse tipo de otimização na sua operação?</h2>
-          <p>O questionário serve para indicar o plano do seu momento: você responde <b>perguntas curtas</b>, vê o <b>plano indicado com preço e limite</b> e, ao deixar e-mail e WhatsApp, libera a <b>mensagem com o resumo das respostas</b> para continuar a conversa. Comece pelo seu nome.</p>
-          <form class="js-name-entry" novalidate>
-            <div class="name-entry-row">
+            <form class="js-name-entry name-inline name-questionnaire" novalidate>
               <div class="field">
                 <label for="nameEntry-resultados">Seu nome</label>
-                <input id="nameEntry-resultados" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+                <div class="name-questionnaire-row">
+                  <input id="nameEntry-resultados" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+                  <button class="btn btn-primary" type="submit" aria-label="Responder ao questionário"><span class="arr" aria-hidden="true">→</span></button>
+                </div>
               </div>
-              <button class="btn btn-primary" type="submit">Prosseguir para o questionário <span class="arr" aria-hidden="true">→</span></button>
-            </div>
-            <p class="form-error" hidden>Escreva seu nome para continuar.</p>
-          </form>
+              <p class="name-action">Responder ao questionário</p>
+              <p class="form-error" hidden>Escreva seu nome para continuar.</p>
+            </form>
+            <button class="btn btn-outline" type="button" data-goto="planos-catalogo">Ver os planos</button>
+          </div>
         </div>
       </div>
     </section>
