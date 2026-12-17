@@ -190,8 +190,6 @@
   .price{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;line-height:1}
   .price small{font-size:.92rem;font-weight:600;color:var(--muted);letter-spacing:0}
   .price-note{font-size:.88rem;color:var(--good);font-weight:600;margin:8px 0 0}
-  .hour-note{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin:8px 0 0;line-height:1.5}
-  .hour-note b{color:var(--brand)}
   .pkg ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
   .pkg li{display:flex;gap:10px;font-size:.95rem}
   .pkg li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
@@ -296,46 +294,9 @@
   .source-note a{color:var(--brand);font-weight:600}
   .calc-note{margin-top:14px;font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
 
-  /* preco justo: conta aberta + pacotes escalaveis por momento */
-  .fair{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:stretch}
-  @media(max-width:920px){.fair{grid-template-columns:minmax(0,1fr)}}
-  .ledger{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;min-width:0}
-  .ledger h3{margin:0 0 6px;font-size:1.25rem;letter-spacing:-.01em}
-  .ledger .sub{color:var(--muted);font-size:.94rem;margin:0 0 18px}
-  .ledger-row{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
-  .ledger-row span{color:var(--muted)}
-  .ledger-row b{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
-  .ledger-row.total{border-bottom:0;margin-top:6px;background:var(--brand-soft);border-radius:12px;padding:14px 16px;align-items:center}
-  .ledger-row.total span{color:var(--ink);font-weight:700}
-  .ledger-row.total b{font-size:1.12rem;color:var(--brand)}
-  .ledger .fine{font-size:.85rem;color:var(--muted);margin:16px 0 0}
-  .tax-head,.tax-row{display:grid;grid-template-columns:.72fr 1fr 1fr 1.05fr;gap:12px;align-items:center}
-  .tax-head{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 14px 10px}
-  .tax-row{padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--surface-2)}
-  .tax-row .tax{font-weight:900;font-size:1.15rem;letter-spacing:-.02em}
-  .tax-row .num{font-family:"IBM Plex Mono",monospace;font-size:.92rem;font-weight:600;white-space:nowrap}
-  .tax-row .num small{display:block;font-family:"Archivo",sans-serif;color:var(--muted);font-weight:500;font-size:.78rem}
-  .hour-dual{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:520px){.hour-dual{grid-template-columns:1fr}}
-  .hour-card{border-radius:16px;padding:18px 20px}
-  .hour-card.now{background:var(--signal);color:var(--signal-ink)}
-  .hour-card.goal{background:var(--surface-2);border:2px dashed var(--brand);color:var(--ink)}
-  .hour-card .tag{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;opacity:.85}
-  .hour-card .big{font-size:2rem;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:6px 0 6px}
-  .hour-card p{margin:0;font-size:.9rem;font-weight:600;line-height:1.45}
-  .hour-card.goal p{color:var(--muted);font-weight:500}
-  .hour-path{grid-column:1/-1;padding:2px 4px 0}
-  .hour-path .track{height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
-  .hour-path .fill{height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--signal),var(--brand))}
-  .hour-path .labels{display:flex;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted);margin-top:7px}
-  .hour-path .labels b{color:var(--brand)}
-  @media(max-width:620px){
-    .tax-head{display:none}
-    .tax-row{grid-template-columns:1fr 1fr}
-    .tax-row .num::before{content:attr(data-label);display:block;font-family:"Archivo",sans-serif;font-size:.74rem;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
-  }
-  .scale{margin-top:34px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface)}
-  .scale-head,.scale-row{display:grid;grid-template-columns:1.05fr 1.25fr .62fr .88fr}
+  /* pacotes escalaveis por nivel e momento da empresa */
+  .scale{margin-top:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface)}
+  .scale-head,.scale-row{display:grid;grid-template-columns:1fr 1.15fr 1fr .85fr}
   .scale-head{background:var(--surface-2);font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .scale-head>div,.scale-cell{padding:20px 22px;min-width:0}
   .scale-row + .scale-row{border-top:1px solid var(--line)}
@@ -348,8 +309,8 @@
   .scale-cell .desc{color:var(--muted);font-size:.92rem;margin-top:5px}
   .scale-cell .pack{font-weight:800;line-height:1.3}
   .scale-cell .scope{color:var(--muted);font-size:.92rem;margin-top:5px}
-  .scale-cell .hours{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;color:var(--brand);white-space:nowrap}
-  .scale-cell .hours-note{color:var(--muted);font-size:.86rem;margin-top:5px}
+  .scale-cell .gain{font-weight:800;font-size:1rem;color:var(--brand);line-height:1.3}
+  .scale-cell .gain-note{color:var(--muted);font-size:.86rem;margin-top:5px}
   .scale-cell .invest{font-weight:900;font-size:1.18rem;letter-spacing:-.02em;line-height:1.2}
   .scale-cell .vs{color:var(--good);font-size:.88rem;font-weight:600;margin-top:6px}
   @media(max-width:860px){
@@ -366,29 +327,6 @@
   .scale-rule b{display:block;margin-bottom:7px;letter-spacing:-.01em}
   .scale-rule p{margin:0;color:var(--muted);font-size:.94rem}
   .scale-rule .mono{color:var(--brand);font-weight:600}
-
-  /* jornada 44h: teto de trabalho e descanso */
-  .journey>*{min-width:0}
-  .journey{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,48px);align-items:center}
-  @media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr)}}
-  .journey .big44{font-size:clamp(3rem,6vw,4.4rem);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--brand)}
-  .journey .big44 small{font-size:1.05rem;color:var(--muted);font-weight:700;letter-spacing:0}
-  .journey h3{margin:10px 0 8px;font-size:1.3rem;letter-spacing:-.01em}
-  .journey p{margin:0;color:var(--muted);font-size:.97rem}
-  .journey p + p{margin-top:10px}
-  .journey p b{color:var(--ink)}
-  .week-bar{display:flex;height:44px;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600}
-  .week-bar .bill{background:var(--signal);color:var(--signal-ink);display:flex;align-items:center;justify-content:center;padding:0 8px;text-align:center;flex:0 0 47%}
-  .week-bar .rest{background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;padding:0 8px;text-align:center;flex:1}
-  .week-legend{display:grid;gap:9px;margin-top:16px;font-size:.94rem}
-  .week-legend div{display:flex;gap:10px;align-items:flex-start}
-  .week-legend i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:4px}
-  .week-legend .sw-bill{background:var(--signal)}
-  .week-legend .sw-rest{background:var(--brand-soft);border:1px solid var(--brand)}
-  .week-legend span{color:var(--muted)}
-  .week-legend b{color:var(--ink)}
-  .journey .off{margin-top:16px;background:var(--good-soft);border-radius:14px;padding:14px 16px;font-size:.94rem;color:var(--ink)}
-  .journey .off b{color:var(--good)}
 
   /* limits + process */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -445,7 +383,7 @@
       <a href="#pacotes">Pacotes</a>
       <a href="#momento">Seu momento</a>
       <a href="#mercado">Mercado</a>
-      <a href="#preco-justo">Preço justo</a>
+      <a href="#niveis">Níveis</a>
       <a href="#exemplos">Exemplos</a>
       <a class="nav-cta" href="#contato">Contato</a>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
@@ -465,7 +403,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#pacotes">Ver os pacotes <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ, direto com o especialista, em jornada de 44 horas semanais — sem camada de agência no meio e sem operação 24/7.</p>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ, direto com o especialista — sem camada de agência no meio.</p>
       </div>
 
       <div class="panel" id="panel" aria-label="Exemplo ilustrativo de um diagnóstico de anúncio">
@@ -556,7 +494,6 @@
           <h3>Diagnóstico completo + plano de ação</h3>
           <p class="for">Para quem quer saber exatamente onde está perdendo venda — antes de gastar com execução.</p>
           <div class="price">R$ 800 <small>· pagamento único</small></div>
-          <p class="hour-note">Régua de hoje: <b>≈13,3h × R$ 60/h</b> (hora de início) — preço fechado por entrega, conta aberta abaixo.</p>
           <ul>
             <li>Loja e página no Mercado Livre analisadas por fora, sem mexer na sua conta</li>
             <li>Catálogo completo × produtos faltantes</li>
@@ -576,7 +513,6 @@
           <p class="for">Para quem já tem equipe ou operação rodando e precisa de leitura de métrica e estratégia, não de mais um operador.</p>
           <div class="price">R$ 1.500<small>/mês</small> <small>· ciclo mensal</small></div>
           <p class="price-note">50% do diagnóstico abatido para quem fez o Degrau 1.</p>
-          <p class="hour-note">Régua de hoje: <b>≈25h/mês × R$ 60/h</b> (hora de início) de direção e análise.</p>
           <ul>
             <li>Ciclo mensal de acompanhamento e análise das métricas do canal</li>
             <li>Estratégia executiva para a sua equipe executar</li>
@@ -593,7 +529,6 @@
           <p class="for">Para quem quer o canal cuidado por um especialista, com remuneração ligada ao que o canal vende.</p>
           <div class="price">R$ 800<small>/mês</small> <small>ou 10% das vendas</small></div>
           <p class="price-note">Faixa inicial, começando em R$ 800 ou 10% — vale o maior dos dois, com virada em R$ 8.000 de vendas gerenciadas. Com volume maior, o percentual cai na revisão trimestral.</p>
-          <p class="hour-note">Mínimo na régua de hoje: <b>≈13,3h/mês × R$ 60/h</b> (hora de início); acima da virada, a remuneração acompanha as vendas.</p>
           <ul>
             <li>Implantação e gestão no Mercado Livre e Shopee</li>
             <li>Criação e otimização de anúncios e loja oficial</li>
@@ -768,96 +703,20 @@
     </div>
   </section>
 
-  <!-- PRECO JUSTO: equivalencia CLT x PJ e pacotes escalaveis por momento -->
-  <section id="preco-justo" style="padding-top:0">
+  <!-- NIVEIS: pacotes escalaveis por nivel e momento da empresa -->
+  <section id="niveis" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Preço justo · conta aberta</span>
-        <h2>Hora de especialista: R$ 150. Hoje, começando: R$ 60.</h2>
-        <p>Os valores dos degraus nascem de uma conta simples e verificável: manter, como PJ, a mesma remuneração anual de referência de um analista CLT de <strong>R$ 4.000/mês</strong> — já contando 13º, férias e FGTS — e faturar o suficiente para sobrar esse valor depois do imposto, trabalhando no máximo <strong>44 horas por semana</strong>. PJ não é sinônimo de jornada infinita: fora das 44 horas, descanso — cabeça desligada também faz parte da conta. É essa conta que sustenta a <strong>hora atual de início, R$ 60</strong> — a régua que dimensiona cada pacote hoje, sem setup de agência e sem hora aberta. A <strong>referência plena de especialista é R$ 150/hora</strong>: conforme prova e resultado se acumulam, a hora sobe em direção a ela.</p>
-      </div>
-
-      <div class="fair">
-        <div class="ledger reveal">
-          <h3>1 · Quanto vale o CLT no ano</h3>
-          <p class="sub">Referência: salário CLT de R$ 4.000/mês, com os direitos que o PJ não tem e precisa se pagar.</p>
-          <div class="ledger-row"><span>12 salários</span><b>R$ 48.000,00</b></div>
-          <div class="ledger-row"><span>13º salário</span><b>R$ 4.000,00</b></div>
-          <div class="ledger-row"><span>Adicional de férias (1/3)</span><b>R$ 1.333,33</b></div>
-          <div class="ledger-row"><span>FGTS (8% sobre 12 salários)</span><b>R$ 3.840,00</b></div>
-          <div class="ledger-row total"><span>Equivalente anual a manter</span><b>R$ 57.173,33/ano</b></div>
-          <p class="fine">Conta simplificada e conservadora: não inclui benefícios, INSS patronal nem provisões de rescisão. É o piso de equivalência — não um teto de mercado.</p>
-        </div>
-
-        <div class="ledger reveal">
-          <h3>2 · Quanto o PJ precisa faturar</h3>
-          <p class="sub">Para sobrarem os mesmos R$ 57.173,33 depois do imposto sobre o faturamento, em três cenários de imposto efetivo:</p>
-          <div class="tax-head" aria-hidden="true"><span>Imposto</span><span>Faturar / ano</span><span>Faturar / mês</span><span>Hora de jornada · 44h/sem</span></div>
-          <div class="tax-row">
-            <span class="tax">6%</span>
-            <span class="num" data-label="Faturar / ano">R$ 60.823</span>
-            <span class="num" data-label="Faturar / mês">R$ 5.069</span>
-            <span class="num" data-label="Hora de jornada">R$ 26,58<small>por hora das 44h semanais</small></span>
-          </div>
-          <div class="tax-row">
-            <span class="tax">11%</span>
-            <span class="num" data-label="Faturar / ano">R$ 64.240</span>
-            <span class="num" data-label="Faturar / mês">R$ 5.353</span>
-            <span class="num" data-label="Hora de jornada">R$ 28,08<small>por hora das 44h semanais</small></span>
-          </div>
-          <div class="tax-row">
-            <span class="tax">15,5%</span>
-            <span class="num" data-label="Faturar / ano">R$ 67.661</span>
-            <span class="num" data-label="Faturar / mês">R$ 5.638</span>
-            <span class="num" data-label="Hora de jornada">R$ 29,57<small>por hora das 44h semanais</small></span>
-          </div>
-          <div class="hour-dual" aria-label="Hora atual de início e hora de referência de especialista">
-            <div class="hour-card now">
-              <span class="tag">Hoje · hora de início</span>
-              <div class="big">R$ 60/hora</div>
-              <p>É a régua dos pacotes atuais. A R$ 60/h, a meta do ano se paga com cerca de 85 a 94 horas faturáveis por mês — menos da metade da jornada de 44h semanais.</p>
-            </div>
-            <div class="hour-card goal">
-              <span class="tag">Referência · especialista</span>
-              <div class="big">R$ 150/hora</div>
-              <p>Valor pleno de especialista. Não é o preço de hoje — é para onde a hora caminha. A R$ 150/h, a mesma meta cairia para cerca de 34 a 38 horas faturáveis por mês.</p>
-            </div>
-            <div class="hour-path" aria-hidden="true">
-              <div class="track"><div class="fill"></div></div>
-              <div class="labels"><span><b>R$ 60</b> hoje, iniciando</span><span>prova e resultado →</span><span><b>R$ 150</b> especialista</span></div>
-            </div>
-          </div>
-          <p class="fine">Como ler a última coluna: <strong>44h por semana são cerca de 190,7h por mês e 2.288h por ano</strong> de trabalho total. Espalhando o faturamento necessário por toda essa jornada, cada hora de jornada vale de <strong>R$ 26,58 a R$ 29,57</strong> conforme o imposto. Mas nem toda hora da jornada é vendida a cliente — prospecção, administração, estudo e imprevistos não são cobrados de ninguém. Por isso a hora <em>faturável</em> precisa ser maior que a hora de jornada: os <strong>R$ 60 de hoje</strong> cobrem a meta com 85 a 94h faturáveis por mês, deixando o restante da jornada para o trabalho invisível e para respiro. Cobrar R$ 26,58 pela hora faturável faria o PJ ganhar menos que o CLT equivalente. Os percentuais são cenários de imposto efetivo — a alíquota real depende de regime, faturamento e enquadramento, e não é promessa tributária.</p>
-        </div>
-      </div>
-
-
-      <div class="journey reveal">
-        <div>
-          <div class="big44">44h<small> / semana</small></div>
-          <h3>Jornada de trabalho, mesmo sendo PJ.</h3>
-          <p>Meu trabalho é dimensionado em <strong>44 horas semanais</strong> — cerca de <strong>190,7h por mês</strong> e <strong>2.288h por ano</strong> — contando atendimento, execução, estudo, prospecção e administração. Não é só a hora vendida ao cliente: é o teto da semana inteira.</p>
-          <p>É por isso que a hora faturável de início é <strong>R$ 60</strong>, e não os R$ 26,58 a R$ 29,57 da hora de jornada: a meta do ano se paga com <strong>85 a 94 horas faturáveis por mês</strong>, sem precisar vender todas as horas nem esticar a semana.</p>
-          <p class="off"><b>Fora das 44 horas, descanso.</b> Sem plantão, sem operação 24/7 e sem cabeça ligada no cliente o fim de semana inteiro — descanso mental também é parte do preço justo, para a entrega dentro da jornada ser de especialista, não de exausto.</p>
-        </div>
-        <div>
-          <div class="week-bar" role="img" aria-label="Divisão da jornada mensal de 190,7 horas: 85 a 94 horas faturáveis a clientes e 97 a 106 horas para prospecção, estudo, administração, imprevistos e respiro">
-            <span class="bill">85–94h faturáveis</span>
-            <span class="rest">97–106h da jornada</span>
-          </div>
-          <div class="week-legend">
-            <div><i class="sw-bill" aria-hidden="true"></i><span><b>85 a 94h/mês faturáveis a R$ 60/h</b> — pagam a meta de R$ 5.069 a R$ 5.638/mês, conforme o imposto. É daqui que saem os pacotes: diagnóstico ≈13,3h, análise executiva ≈25h/mês, especialista com mínimo de ≈13,3h/mês.</span></div>
-            <div><i class="sw-rest" aria-hidden="true"></i><span><b>97 a 106h/mês dentro da jornada</b> — prospecção, estudo, administração, imprevistos e respiro entre entregas. Trabalho real, não cobrado de nenhum cliente.</span></div>
-            <div><i class="sw-rest" aria-hidden="true"></i><span><b>A R$ 150/h de especialista</b>, a mesma meta cairia para <b>34 a 38h faturáveis por mês</b>: a hora sobe com prova e resultado, a jornada continua de 44h — o ganho vira margem e descanso, não mais horas.</span></div>
-          </div>
-        </div>
+        <span class="kicker">Para cada momento da empresa</span>
+        <h2>Comece pelo que a loja precisa. Escale quando ela crescer.</h2>
+        <p>Você não precisa contratar o pacote maior para começar — nem trocar de fornecedor quando a operação evoluir. Cada nível resolve o problema daquele momento, com escopo e investimento fechados antes de começar, e o próximo passo já fica visível desde a primeira conversa.</p>
       </div>
 
       <div class="scale reveal" role="table" aria-label="Pacotes escaláveis por nível da empresa e momento da loja">
         <div class="scale-head" role="row">
           <div role="columnheader">Nível e momento da empresa</div>
-          <div role="columnheader">Pacote que escala com você</div>
-          <div role="columnheader">Capacidade</div>
+          <div role="columnheader">Pacote recomendado</div>
+          <div role="columnheader">O que muda para você</div>
           <div role="columnheader">Investimento</div>
         </div>
 
@@ -869,11 +728,11 @@
           </div>
           <div class="scale-cell" role="cell" data-label="Pacote">
             <div class="pack">Degrau 1 — Diagnóstico completo + plano de ação</div>
-            <p class="scope">Um canal em foco, documento e reunião. O próximo passo já vem indicado no plano, sem obrigação de seguir.</p>
+            <p class="scope">Um canal em foco, documento e reunião de apresentação.</p>
           </div>
-          <div class="scale-cell" role="cell" data-label="Capacidade">
-            <div class="hours">≈13,3h</div>
-            <p class="hours-note">no projeto, pela hora de início de R$ 60/h</p>
+          <div class="scale-cell" role="cell" data-label="O que muda para você">
+            <div class="gain">Clareza antes de gastar</div>
+            <p class="gain-note">Você descobre onde perde venda e em que ordem corrigir — e decide o próximo passo com número na mesa, sem compromisso de seguir.</p>
           </div>
           <div class="scale-cell" role="cell" data-label="Investimento">
             <div class="invest">R$ 800 <small>único</small></div>
@@ -889,11 +748,11 @@
           </div>
           <div class="scale-cell" role="cell" data-label="Pacote">
             <div class="pack">Diagnóstico → direção mensal, se fizer sentido</div>
-            <p class="scope">Primeiro abre a conta produto a produto; depois, ciclo mensal de prioridades para a sua equipe executar.</p>
+            <p class="scope">Primeiro o diagnóstico abre a conta produto a produto; depois, acompanhamento mensal das prioridades.</p>
           </div>
-          <div class="scale-cell" role="cell" data-label="Capacidade">
-            <div class="hours">≈13,3h + ≈25h/mês</div>
-            <p class="hours-note">diagnóstico, depois direção mensal</p>
+          <div class="scale-cell" role="cell" data-label="O que muda para você">
+            <div class="gain">Margem sob controle</div>
+            <p class="gain-note">Você passa a saber qual produto dá lucro, qual preço sustenta a operação e o que corrigir primeiro a cada mês.</p>
           </div>
           <div class="scale-cell" role="cell" data-label="Investimento">
             <div class="invest">R$ 800, depois R$ 1.500<small>/mês</small></div>
@@ -911,9 +770,9 @@
             <div class="pack">Degrau 2 — Análise executiva e acompanhamento</div>
             <p class="scope">Direção e cobrança do indicador, sem operar a conta. Sua equipe executa com critério.</p>
           </div>
-          <div class="scale-cell" role="cell" data-label="Capacidade">
-            <div class="hours">≈25h/mês</div>
-            <p class="hours-note">de análise, estratégia e reuniões de direção</p>
+          <div class="scale-cell" role="cell" data-label="O que muda para você">
+            <div class="gain">Equipe com direção</div>
+            <p class="gain-note">Prioridades claras toda semana, decisões registradas e métricas acompanhadas — sem contratar um gestor em tempo integral.</p>
           </div>
           <div class="scale-cell" role="cell" data-label="Investimento">
             <div class="invest">R$ 1.500<small>/mês</small></div>
@@ -929,11 +788,11 @@
           </div>
           <div class="scale-cell" role="cell" data-label="Pacote">
             <div class="pack">Degrau 3 — Especialista por canal</div>
-            <p class="scope">Implantação e gestão do canal com relatório mensal. Capacidade e faixa revistas a cada 3 meses.</p>
+            <p class="scope">Implantação e gestão do canal, com relatório mensal e revisão de faixa a cada 3 meses.</p>
           </div>
-          <div class="scale-cell" role="cell" data-label="Capacidade">
-            <div class="hours">mín. ≈13,3h/mês</div>
-            <p class="hours-note">o mínimo cobre essa capacidade; acima da virada, acompanha as vendas</p>
+          <div class="scale-cell" role="cell" data-label="O que muda para você">
+            <div class="gain">Canal cuidado, custo ligado à venda</div>
+            <p class="gain-note">O marketplace sai da sua lista de preocupações e o investimento acompanha o que o canal vende — sem setup de agência.</p>
           </div>
           <div class="scale-cell" role="cell" data-label="Investimento">
             <div class="invest">R$ 800<small>/mês</small> ou 10%</div>
@@ -945,11 +804,11 @@
       <div class="scale-rules">
         <div class="scale-rule reveal">
           <b>Sobe de degrau, não de contrato</b>
-          <p>Cada nível tem escopo, capacidade e preço fechados antes de começar. Você só avança quando o momento da empresa pedir — o próximo passo fica visível desde a primeira conversa.</p>
+          <p>Cada nível tem escopo e investimento fechados antes de começar. Você só avança quando o momento da empresa pedir — sem pacote maior do que precisa hoje.</p>
         </div>
         <div class="scale-rule reveal">
-          <b>Expansão com a mesma régua</b>
-          <p>Canal adicional, catálogo maior ou frente nova entram como aditivo de escopo fechado, estimado pela hora atual de início, <span class="mono">R$ 60/hora</span>, e aprovado antes — por exemplo, um bloco de 10h = <span class="mono">R$ 600</span>. Sem hora aberta, sem surpresa na fatura.</p>
+          <b>Expansão sem surpresa</b>
+          <p>Canal adicional, catálogo maior ou frente nova entram como aditivo de escopo e valor fechados, aprovados por você antes de qualquer execução. Nada muda na fatura sem o seu aval.</p>
         </div>
         <div class="scale-rule reveal">
           <b>Volume maior, percentual menor</b>
@@ -1043,7 +902,6 @@
             <li><span class="ic" aria-hidden="true">✕</span><div><b>Emitir nota fiscal</b> <span>— responsabilidade fiscal da sua empresa.</span></div></li>
             <li><span class="ic" aria-hidden="true">✕</span><div><b>Estoque físico</b> <span>— acompanho o indicador, não conto caixa.</span></div></li>
             <li><span class="ic" aria-hidden="true">✕</span><div><b>SAC integral</b> <span>— perguntas e reputação acompanhadas, atendimento completo é outro escopo.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✕</span><div><b>Plantão fora da jornada</b> <span>— trabalho dimensionado em 44 horas semanais; fora delas, descanso, sem operação 24/7.</span></div></li>
             <li><span class="ic" aria-hidden="true">✕</span><div><b>Garantia de vendas</b> <span>— ninguém sério garante. O que eu garanto é método, entrega e número na mesa.</span></div></li>
           </ul>
         </div>
@@ -1077,8 +935,8 @@
             <p>É a faixa inicial, começando em R$ 800/mês ou 10% das vendas gerenciadas — vale o maior dos dois, com virada em R$ 8.000. Conforme o volume sobe, o percentual cai na revisão de faixa a cada 3 meses, sem tabela fixa prometida. O percentual incide só sobre canais gerenciados, pedidos pagos e não cancelados, com contrato mínimo de 3 meses.</p>
           </details>
           <details>
-            <summary>Como você chegou ao preço dos pacotes?</summary>
-            <p>Pela equivalência com um analista CLT de R$ 4.000/mês: com 13º, férias e FGTS, são R$ 57.173,33/ano. Para sobrar esse valor como PJ depois do imposto, é preciso faturar de R$ 60.823 a R$ 67.661/ano conforme o cenário — o que, espalhado pela jornada de 44 horas semanais (cerca de 190,7h/mês e 2.288h/ano), dá de R$ 26,58 a R$ 29,57 por hora de jornada. Como nem toda hora da jornada é vendida a cliente — prospecção, estudo e administração ficam por minha conta, e fora das 44 horas é descanso —, a hora faturável adotada hoje, iniciando como PJ, é R$ 60: ela paga a meta com cerca de 85 a 94 horas faturáveis por mês, sem vender a semana inteira. Cada pacote é dimensionado por ela: diagnóstico ≈13,3h, análise executiva ≈25h/mês e especialista com mínimo de ≈13,3h/mês. A referência plena de especialista é R$ 150/hora: conforme prova e resultado se acumulam, a hora sobe em direção a ela. A conta completa está na seção <a href="#preco-justo" style="color:var(--brand);font-weight:600">Preço justo</a>.</p>
+            <summary>Por que o preço fica abaixo do de agência?</summary>
+            <p>Porque você contrata direto o especialista, sem setup, sem account manager e sem estrutura de agência embutida na mensalidade. O escopo de cada degrau é fechado antes de começar — e a comparação com propostas públicas do mercado, com fontes, está na seção <a href="#mercado" style="color:var(--brand);font-weight:600">Mercado</a>.</p>
           </details>
           <details>
             <summary>Você atende quais canais?</summary>
@@ -1110,7 +968,7 @@
     <span><strong style="color:var(--ink)">Mauricio Rodrigues</strong> · Consultoria de marketplaces · São Bernardo do Campo/SP</span>
     <span>
       <a href="#pacotes">Pacotes</a> &nbsp;·&nbsp;
-      <a href="#preco-justo">Preço justo</a> &nbsp;·&nbsp;
+      <a href="#niveis">Níveis</a> &nbsp;·&nbsp;
       <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
     </span>
   </div>
