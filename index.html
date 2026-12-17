@@ -215,9 +215,8 @@
   .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--danger)}
   .field .field-hint{color:var(--muted);font-size:.9rem;margin:7px 0 0}
   .form-error{color:var(--danger);font-weight:600;font-size:.95rem;margin:0 0 16px}
-  .consent{display:flex;gap:12px;align-items:flex-start;max-width:38em;margin:4px 0 24px;cursor:pointer;font-size:.96rem;color:var(--muted)}
-  .consent input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:#111111;cursor:pointer}
-  .consent b{color:var(--ink)}
+  .auth-note{font-size:.92rem;color:var(--muted);margin:14px 0 0;max-width:36em;line-height:1.5}
+  .auth-note b{color:var(--ink)}
   .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
   /* ---------- resultado ---------- */
@@ -477,7 +476,6 @@
     .opts-many .opt span.desc{display:none}
     .field{margin-bottom:14px}
     .field input,.field textarea{padding:12px 14px}
-    .consent{margin-bottom:16px;font-size:.92rem}
     .result-grid{gap:20px}
     .result h3{font-size:1.42rem}
     .result .where{font-size:.96rem}
@@ -1333,7 +1331,12 @@
       chip.addEventListener('click', function(){
         var target = parseInt(chip.getAttribute('data-step'), 10);
         if (target === step && !showingResult) return;
-        if (target <= QUESTIONS.length) leadConfirmed = false;
+        if (target <= QUESTIONS.length) {
+          leadConfirmed = false;
+          /* corrigir nome ou resposta pode mudar o plano: a autorização
+             precisa ser dada de novo no clique de continuar do plano */
+          lead.consent = false;
+        }
         editing = true;
         returnToResult = showingResult;
         goToStep(target, 'back');
@@ -1377,7 +1380,11 @@
         return;
       }
       if (furthestStep > currentStep) {
-        goToStep(furthestStep, 'fwd');
+        /* sem a autorização do clique no plano, volta ao plano antes
+           de chegar à etapa de e-mail e WhatsApp */
+        var target = furthestStep;
+        if (target === TOTAL_STEPS - 1 && !lead.consent) target = QUESTIONS.length + 1;
+        goToStep(target, 'fwd');
         return;
       }
     }
@@ -1511,6 +1518,7 @@
           '<div class="result-actions" style="margin-top:0">' +
             '<button class="btn btn-primary" type="button" id="goContact">Continuar e deixar meus dados <span class="arr" aria-hidden="true">→</span></button>' +
           '</div>' +
+          '<p class="auth-note"><b>Ao clicar em continuar, você autoriza Mauricio a entrar em contato</b> pelo e-mail e WhatsApp que você deixar, sobre o plano indicado.</p>' +
         '</div>' +
         planCardHtml(plan,
           '<div class="result-actions">' +
@@ -1521,6 +1529,9 @@
     renderChips();
 
     document.getElementById('goContact').addEventListener('click', function(){
+      /* a autorização é dada neste clique, junto ao texto ao lado do botão;
+         não há caixa de consentimento na etapa seguinte */
+      lead.consent = true;
       step = TOTAL_STEPS - 1;
       if (step > furthestStep) furthestStep = step;
       renderContact('fwd');
@@ -1543,9 +1554,11 @@
     renderName('back');
   }
 
-  /* depois os dados: e-mail e WhatsApp, os dois, com consentimento.
+  /* depois os dados: e-mail e WhatsApp, os dois. A autorização já foi dada
+     no clique para continuar a partir do plano indicado, sem caixa aqui.
      O botão de WhatsApp aparece bloqueado e só é liberado na confirmação. */
   function renderContact(direction){
+    if (!lead.consent) { renderPlan(direction); return; }
     showingResult = false;
     showingUnlocked = false;
     step = TOTAL_STEPS - 1;
@@ -1555,7 +1568,7 @@
     stage.innerHTML =
       '<div class="flow-q unlock-wrap' + (direction === 'back' ? ' back' : '') + '">' +
         '<h3 tabindex="-1" id="flowTitle">' + (firstName ? esc(firstName) + ', deixe seus dados para continuar.' : 'Deixe seus dados para continuar.') + '</h3>' +
-        '<p class="hint">Preencha seu e-mail e WhatsApp e autorize o contato. Ao confirmar, suas respostas são salvas e o botão de WhatsApp é liberado com a mensagem pronta, resumida, para Mauricio continuar a conversa com você.</p>' +
+        '<p class="hint">Preencha seu e-mail e WhatsApp. Ao confirmar, suas respostas são salvas e o botão de WhatsApp é liberado com a mensagem pronta, resumida, para Mauricio continuar a conversa com você.</p>' +
         '<div class="plan-summary"><span class="sb-label">Plano indicado</span>' +
           '<b>' + plan.name + '</b> <span>— ' + plan.price + ' ' + plan.priceNote + '</span></div>' +
         '<form id="contactForm" novalidate>' +
@@ -1567,10 +1580,6 @@
             '<label for="leadWhats">WhatsApp <small>(com DDD)</small></label>' +
             '<input id="leadWhats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" value="' + esc(lead.whatsapp) + '">' +
           '</div>' +
-          '<label class="consent" for="leadConsent">' +
-            '<input id="leadConsent" type="checkbox"' + (lead.consent ? ' checked' : '') + '>' +
-            '<span><b>Autorizo o contato</b> da MR Consultoria de Marketplaces por e-mail e WhatsApp sobre este pedido.</span>' +
-          '</label>' +
           '<p class="form-error" id="contactFormError" hidden></p>' +
           '<div class="form-actions">' +
             '<button class="btn btn-primary" type="submit">Confirmar dados e liberar o WhatsApp <span class="arr" aria-hidden="true">→</span></button>' +
@@ -1586,7 +1595,6 @@
       ev.preventDefault();
       var email = document.getElementById('leadEmail').value.trim();
       var whatsapp = document.getElementById('leadWhats').value.trim();
-      var consent = document.getElementById('leadConsent').checked;
       var error = document.getElementById('contactFormError');
       var whatsDigits = whatsapp.replace(/\D/g, '');
 
@@ -1603,11 +1611,10 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Confira o e-mail digitado.', 'leadEmail');
       if (!whatsapp) return fail('Preencha seu WhatsApp, com DDD, para continuar.', 'leadWhats');
       if (whatsDigits.length < 10) return fail('Confira o WhatsApp digitado, com DDD.', 'leadWhats');
-      if (!consent) return fail('Marque a autorização de contato para continuar.', 'leadConsent');
 
       lead.email = email;
       lead.whatsapp = whatsapp;
-      lead.consent = consent;
+      /* lead.consent já é true: veio do clique para continuar do plano */
       editing = false;
       returnToResult = false;
       furthestStep = TOTAL_STEPS - 1;
@@ -1630,7 +1637,8 @@
       email: lead.email,
       whatsapp: lead.whatsapp,
       plano_recomendado: plan.name + ' — ' + plan.price + ' ' + plan.priceNote,
-      consentimento: lead.consent
+      /* autorização dada no clique para continuar a partir do plano indicado */
+      consentimento: lead.consent ? 'sim' : 'não'
     };
   }
 
