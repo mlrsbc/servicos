@@ -751,11 +751,9 @@
 
   var LINKEDIN = 'https://www.linkedin.com/in/mauricio-rodrigues-sbc/';
 
-  /* Destino do lead (planilha Google). Enquanto estiver vazio, o formulário
-     fica pronto nesta tela e o resultado avisa que o envio será confirmado,
-     sem afirmar que algo foi salvo. Para ativar, informe a URL do endpoint
-     que recebe o POST com nome, respostas, e-mail, WhatsApp e plano. */
-  var LEAD_ENDPOINT = '';
+  /* Destino do lead: planilha Google via Apps Script. Recebe o POST com
+     nome, respostas, e-mail, WhatsApp, plano recomendado e consentimento. */
+  var LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRQ4rF0YLSRKh1V8V6tTh86fjHOueggR4YdX8ySTC8dBS-oLYjh1iQKr1vY6dR0u0hng/exec';
 
   /* ---------- tema claro / escuro ---------- */
   var themeBtn = document.getElementById('themeBtn');
@@ -1285,8 +1283,7 @@
       lead.email = email;
       lead.whatsapp = whatsapp;
       lead.consent = consent;
-      submitLead();
-      renderResult();
+      renderResult(submitLead());
     });
   }
 
@@ -1309,14 +1306,21 @@
   }
 
   function submitLead(){
-    if (!LEAD_ENDPOINT) return;
+    if (!LEAD_ENDPOINT) return null;
     try {
-      fetch(LEAD_ENDPOINT, {
+      /* text/plain evita a verificação prévia (preflight) que o Apps Script
+         não responde; o corpo continua sendo o mesmo JSON. O modo no-cors
+         entrega a requisição sem expor a resposta, por isso o resultado
+         confirma o envio, sem afirmar que a linha foi gravada. */
+      return fetch(LEAD_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(leadPayload(recommend(answers)))
-      }).catch(function(){});
-    } catch (e) {}
+      });
+    } catch (e) {
+      return null;
+    }
   }
 
   function summaryText(plan){
@@ -1338,7 +1342,7 @@
     return lines.join('\n');
   }
 
-  function renderResult(){
+  function renderResult(sendPromise){
     showingResult = true;
     setChrome();
     var plan = recommend(answers);
@@ -1368,7 +1372,7 @@
             '<span class="sb-label">Suas respostas</span>' +
             '<ul>' + summaryItems + '</ul>' +
           '</div>' +
-          '<p class="send-note"><b>Suas respostas estão prontas para envio.</b> O envio será confirmado em seguida pelo contato que você deixou. Se preferir adiantar, copie o resumo e envie agora pelo LinkedIn.</p>' +
+          '<p class="send-note" id="sendNote"><b>Enviando suas respostas.</b> Se preferir adiantar, copie o resumo e envie agora pelo LinkedIn.</p>' +
           '<div class="result-actions" style="margin-top:0">' +
             '<button class="btn btn-ghost" type="button" id="copySummary">Copiar resumo</button>' +
             '<a class="btn btn-ghost" href="' + LINKEDIN + '" target="_blank" rel="noopener">Enviar pelo LinkedIn</a>' +
@@ -1389,6 +1393,20 @@
         '</div>' +
       '</div></div>';
     renderChips();
+
+    var sendNote = document.getElementById('sendNote');
+    function setSendNote(html){
+      if (sendNote && document.body.contains(sendNote)) sendNote.innerHTML = html;
+    }
+    if (sendPromise && sendPromise.then) {
+      sendPromise.then(function(){
+        setSendNote('<b>Suas respostas foram enviadas.</b> Mauricio vai responder pelo contato que você deixou. Se preferir adiantar, copie o resumo e envie agora pelo LinkedIn.');
+      }, function(){
+        setSendNote('<b>Não foi possível confirmar o envio agora.</b> Copie o resumo e envie pelo LinkedIn para não perder o contato.');
+      });
+    } else {
+      setSendNote('<b>Não foi possível confirmar o envio agora.</b> Copie o resumo e envie pelo LinkedIn para não perder o contato.');
+    }
 
     document.getElementById('copySummary').addEventListener('click', function(){
       copyText(summaryText(plan), function(){
