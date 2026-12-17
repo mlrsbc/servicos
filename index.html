@@ -258,6 +258,17 @@
   .result-actions .btn{min-height:52px;padding:0 22px;font-size:.96rem}
   .copy-feedback{font-size:.92rem;font-weight:600;color:var(--ink);margin:14px 0 0;display:flex;align-items:center;gap:8px}
   .copy-feedback::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);flex:none}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none !important;box-shadow:none}
+  .btn-whats{background:var(--signal);color:var(--signal-ink);box-shadow:inset 0 -4px 0 var(--ink)}
+  .btn-whats:hover{transform:translateY(-3px)}
+  .locked-note{font-size:.92rem;color:var(--muted);margin:12px 0 0;display:flex;gap:8px;align-items:center}
+  .locked-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+  .unlock-wrap{max-width:42em}
+  .plan-summary{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 22px}
+  .plan-summary .sb-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:6px}
+  .plan-summary b{font-size:1.08rem;letter-spacing:-.01em}
+  .plan-summary span{color:var(--muted)}
+  .cta p a{color:#ffffff;font-weight:700;text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:4px}
 
   /* ---------- aba de planos ---------- */
   .tabs{
@@ -340,6 +351,13 @@
   .cta .btn-outline:hover{border-color:#ffffff;background:#1a1a1a}
   .cta .copy-feedback{color:#ffffff;position:relative;z-index:1}
 
+  .contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1;margin:26px 0 32px}
+  @media(max-width:760px){.contact-links{grid-template-columns:1fr}}
+  .contact-link{display:block;text-decoration:none;background:#1a1a1a;border:1px solid #333331;border-radius:12px;padding:16px 18px;transition:border-color .25s,transform .3s var(--ease)}
+  .contact-link:hover{border-color:var(--signal);transform:translateY(-3px)}
+  .contact-link small{display:block;color:#c6c6c0;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+  .contact-link b{color:#ffffff;font-size:1rem;overflow-wrap:anywhere}
+  .foot-contacts{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
   footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.9rem}
   .foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
   footer a,footer button.foot-link{
@@ -349,6 +367,136 @@
   }
   .foot-brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:700;line-height:1.3}
   .foot-brand small{display:block;color:var(--muted);font-weight:500}
+
+  /* ---------- questionário em uma tela ----------
+     Dimensões de referência: celular útil de cerca de 390x600-700px depois
+     das barras do navegador e computador a partir de 1024x700px. O cartão
+     usa a altura dinâmica da viewport (dvh) com respiro para o topo fixo;
+     em telas menores ou com texto ampliado ele cresce e a página rola,
+     sem cortar conteúdo. Alvos de toque de 44px ou mais, 8px ou mais
+     entre opções, campos de 52px com fonte de 16px. */
+  .hero{padding:clamp(36px,5.5vw,64px) 0 clamp(24px,3.5vw,40px)}
+  .nav nav button.theme-btn{border:2px solid var(--ink);background:var(--surface-2);padding:0}
+  #questionario{padding:12px 0 16px;scroll-margin-top:60px}
+  .flow{padding:0;display:flex;flex-direction:column;min-height:min(720px,calc(100dvh - 92px))}
+  .flow-layout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 304px;min-height:0}
+  .flow-main{padding:clamp(20px,3.2vw,38px);display:flex;flex-direction:column;min-width:0}
+  .flow-top{margin-bottom:2px;min-height:42px}
+  .flow-stage{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px 0}
+  .flow-q,.result{margin:auto 0;width:100%}
+  .flow-q h3{margin:6px 0}
+  .flow-q .hint{margin-bottom:20px}
+  .opts{gap:10px}
+  .opt{min-height:62px;padding:14px 16px;align-items:center}
+  .field input,.field textarea{font-size:16px;min-height:52px}
+  .flow .btn{min-height:52px}
+  .flow-side{
+    background:var(--surface-2);border-left:1px solid var(--line);
+    padding:26px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  }
+  .side-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem}
+  .side-count{
+    background:var(--brand);color:var(--brand-ink);border-radius:999px;min-width:28px;height:28px;
+    display:grid;place-items:center;font-size:.85rem;padding:0 8px;flex:none;
+  }
+  .side-hint{color:var(--muted);font-size:.9rem;line-height:1.45;margin:0}
+  .side-empty{
+    color:var(--muted);font-size:.92rem;line-height:1.5;margin:2px 0 0;
+    border:1px dashed var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);
+  }
+  .flow.has-answers .side-empty{display:none}
+  .flow-answers{margin-top:2px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;align-items:stretch}
+  .chip-answer{
+    background:var(--signal);color:var(--signal-ink);border:2px solid #111111;border-radius:12px;
+    font:inherit;text-align:left;cursor:pointer;width:100%;min-height:50px;padding:8px 12px;
+    display:flex;align-items:center;gap:10px;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+  }
+  .chip-answer:hover{transform:translateY(-1px);box-shadow:0 10px 20px -14px rgba(17,17,17,.55)}
+  .chip-answer:active{transform:translateY(0) scale(.99)}
+  .chip-answer.is-current{box-shadow:inset 0 0 0 2px #111111}
+  .chip-main{flex:1;min-width:0}
+  .chip-q{display:block;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;opacity:.62;line-height:1.3}
+  .chip-v{display:block;font-weight:700;line-height:1.28;font-size:.96rem;overflow-wrap:anywhere}
+  .chip-edit{flex:none;font-weight:800;font-size:.95rem}
+  .result h3{margin:6px 0 8px}
+  .result .where{margin-bottom:16px}
+  .plan-card{padding:clamp(20px,2.6vw,28px)}
+  .plan-card ul{margin-top:16px;padding-top:14px;gap:8px}
+  .limits{margin-top:14px}
+  .next-step{margin-top:14px;padding:13px 16px}
+  .result-actions{margin-top:18px}
+  .result-actions .btn{min-height:50px}
+
+  @media(max-width:900px){
+    .flow-layout{grid-template-columns:minmax(0,1fr) 262px}
+  }
+  @media(max-width:760px){
+    .nav{min-height:60px;gap:2px}
+    header .wrap{padding:0 10px}
+    .mr-logo{width:36px;height:36px;font-size:.95rem}
+    .brandmark{gap:0;padding:4px 0;min-height:44px}
+    .nav nav{gap:0}
+    .nav nav button{padding:10px 5px;font-size:.8rem;min-height:44px;white-space:nowrap}
+    .theme-btn{width:44px;height:44px;min-height:44px;margin-left:2px;flex:none}
+    .nav nav button[data-goto="inicio"]{display:none}
+    #questionario{padding:8px 0 12px;scroll-margin-top:60px}
+    #questionario .wrap{padding:0 12px}
+    .flow{border-radius:14px;min-height:calc(100dvh - 80px)}
+    .flow-layout{display:flex;flex-direction:column}
+    .flow-side{
+      order:-1;border-left:none;border-bottom:1px solid var(--line);
+      padding:8px 12px;flex-direction:row;align-items:center;gap:10px;
+    }
+    .flow:not(.has-answers) .flow-side{display:none}
+    .side-title,.side-hint,.side-empty{display:none}
+    .side-head{flex:none}
+    .flow-answers{
+      flex:1;min-width:0;flex-direction:row;overflow-x:auto;gap:8px;margin:0;padding:2px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .flow-answers::-webkit-scrollbar{display:none}
+    .chip-answer{width:auto;flex:none;min-height:44px;padding:6px 11px;border-radius:999px;gap:7px}
+    .chip-q{display:none}
+    .chip-v{font-size:.86rem;white-space:nowrap;overflow-wrap:normal}
+    .flow-main{padding:12px 16px 14px;flex:1}
+    .flow-top{min-height:44px}
+    .flow-step-label{font-size:.72rem}
+    .flow-back{min-height:44px;padding:8px 2px}
+    .flow-stage{padding:4px 0 0}
+    .flow-q h3{font-size:1.38rem;line-height:1.18}
+    .flow-q .hint{font-size:.92rem;margin-bottom:14px}
+    .opts{grid-template-columns:1fr;gap:8px}
+    .opt{min-height:54px;padding:10px 12px;gap:10px;border-radius:11px}
+    .opt .opt-ic{width:30px;height:30px}
+    .opt b{font-size:.98rem}
+    .opt span.desc{font-size:.84rem;line-height:1.35}
+    .opts-many .opt{min-height:44px;padding:6px 12px}
+    .opts-many .opt .opt-ic{width:26px;height:26px}
+    .opts-many .opt b{font-size:.94rem;line-height:1.25}
+    .opts-many .opt span.desc{display:none}
+    .field{margin-bottom:14px}
+    .field input,.field textarea{padding:12px 14px}
+    .consent{margin-bottom:16px;font-size:.92rem}
+    .result-grid{gap:20px}
+    .result h3{font-size:1.42rem}
+    .result .where{font-size:.96rem}
+    .plan-card{padding:18px}
+    .price{font-size:1.7rem}
+    .plan-card li{font-size:.92rem}
+    .result-actions .btn{flex:1 1 auto;padding:0 16px}
+  }
+  @media(max-width:760px) and (max-height:820px){
+    .flow-q.many .hint{display:none}
+    .flow-q.many h3{font-size:1.26rem;line-height:1.15;margin-bottom:10px}
+  }
+  @media(min-width:761px) and (max-height:720px){
+    .flow-main{padding:18px 28px}
+    .opt{min-height:56px;padding:11px 14px}
+    .flow-q .hint{margin-bottom:14px}
+    .flow-side{padding:20px 18px}
+    .chip-answer{min-height:46px}
+  }
 
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -368,6 +516,7 @@
     </button>
     <nav aria-label="Seções do site">
       <button type="button" data-goto="inicio" aria-current="page">Início</button>
+      <button type="button" data-goto="questionario">Questionário</button>
       <button type="button" data-goto="planos">Planos</button>
       <button type="button" class="nav-cta" data-goto="contato">Contato</button>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
@@ -400,23 +549,29 @@
       </div>
     </div>
 
-    <!-- QUESTIONÁRIO -->
-    <section id="questionario" style="padding-top:clamp(16px,3vw,32px)">
+    <!-- QUESTIONÁRIO: uma tela, pergunta e respostas sempre visíveis -->
+    <section id="questionario">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker">Questionário</span>
-          <h2>Vamos entender o seu momento.</h2>
-          <p>São perguntas simples, uma de cada vez. Você pode voltar e mudar qualquer resposta antes de terminar.</p>
-        </div>
-
-        <div class="flow reveal" id="flow">
+        <div class="flow" id="flow">
           <div class="flow-progress" id="flowProgress" aria-hidden="true"></div>
-          <div class="flow-top">
-            <span class="flow-step-label" id="flowStepLabel">Etapa 1 de 8</span>
-            <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
+          <div class="flow-layout">
+            <div class="flow-main">
+              <div class="flow-top">
+                <span class="flow-step-label" id="flowStepLabel">Etapa 1 de 8 · 0 respostas</span>
+                <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
+              </div>
+              <div class="flow-stage" id="flowStage" aria-live="polite"></div>
+            </div>
+            <aside class="flow-side" aria-label="Suas respostas até aqui">
+              <div class="side-head">
+                <span class="side-title">Suas respostas</span>
+                <span class="side-count" id="answersCount" aria-label="Quantidade de respostas feitas">0</span>
+              </div>
+              <p class="side-hint">Toque numa resposta amarela para voltar àquela pergunta e corrigir. As outras respostas ficam guardadas.</p>
+              <div class="flow-answers" id="flowAnswers"></div>
+              <p class="side-empty">Suas respostas aparecem aqui em amarelo, conforme você avança.</p>
+            </aside>
           </div>
-          <div class="flow-stage" id="flowStage" aria-live="polite"></div>
-          <div class="flow-answers" id="flowAnswers" aria-label="Suas respostas até aqui"></div>
         </div>
       </div>
     </section>
@@ -425,19 +580,13 @@
     <section id="contato" style="padding-top:0">
       <div class="wrap">
         <div class="cta reveal">
-          <h2>O que você precisa?</h2>
-          <p>Se preferir, conte aqui o que você precisa, com suas palavras. Depois copie a mensagem e envie pelo LinkedIn. O atendimento é feito diretamente por Mauricio Rodrigues.</p>
-          <div class="field">
-            <label for="contactNeed">O que você precisa para organizar suas vendas?</label>
-            <textarea id="contactNeed" placeholder="Ex.: já vendo no Mercado Livre, mas não sei a margem dos produtos e quero organizar a operação."></textarea>
-            <p class="field-hint">Pode escrever de forma simples. Não precisa saber o nome do serviço.</p>
-          </div>
-          <p class="form-error" id="contactError" hidden>Escreva o que você precisa para montar a mensagem.</p>
+          <h2>Quer conversar sobre o seu momento?</h2>
+          <p>Responda ao questionário: você vê o plano indicado para o seu momento, com preço e limite, e ao deixar seu e-mail e WhatsApp a mensagem para continuar a conversa com Mauricio fica liberada, já preenchida com o resumo.</p>
+          <p>Se preferir escrever direto, o e-mail é <a href="mailto:mlr.sbc@gmail.com">mlr.sbc@gmail.com</a>.</p>
           <div class="cta-actions">
-            <button class="btn btn-signal" type="button" id="contactCopy">Copiar mensagem</button>
-            <a class="btn btn-outline" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Falar no LinkedIn <span aria-hidden="true">→</span></a>
+            <button class="btn btn-signal" type="button" data-goto="questionario">Responder ao questionário <span aria-hidden="true">→</span></button>
+            <a class="btn btn-outline" href="mailto:mlr.sbc@gmail.com">Enviar e-mail</a>
           </div>
-          <p class="copy-feedback" id="contactFeedback" hidden>Mensagem copiada. É só colar no LinkedIn e enviar.</p>
         </div>
       </div>
     </section>
@@ -719,13 +868,13 @@
           </details>
           <details>
             <summary>Você atende quais canais?</summary>
-            <p>O foco principal é o Mercado Livre, com atuação também em Shopee e outros marketplaces conforme o momento da operação. A escolha do canal é definida junto com você.</p>
+            <p>Minha especialidade de operação é Mercado Livre e Shopee: nesses canais eu cuido da operação completa. Em outros canais, eu faço a análise, defino a estratégia e direciono a execução da sua equipe, sem assumir a operação daquele canal.</p>
           </details>
         </div>
 
         <div class="form-actions" style="margin-top:clamp(36px,5vw,56px)">
           <button class="btn btn-primary" type="button" data-goto="questionario">Responder ao questionário <span class="arr" aria-hidden="true">→</span></button>
-          <button class="btn btn-ghost" type="button" data-goto="contato">Falar com Mauricio</button>
+          <button class="btn btn-ghost" type="button" data-goto="contato">Como falar com Mauricio</button>
         </div>
 
       </div>
@@ -737,10 +886,14 @@
 <footer>
   <div class="wrap foot">
     <span class="foot-brand"><span class="mr-logo small" aria-hidden="true">MR<i>.</i></span><span>MR Consultoria de Marketplaces<small>São Bernardo do Campo/SP · Atendimento PJ remoto</small></span></span>
+    <span class="foot-contacts">
+      <a href="mailto:mlr.sbc@gmail.com">mlr.sbc@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
     <span>
       <button class="foot-link" type="button" data-goto="questionario">Questionário</button> ·
       <button class="foot-link" type="button" data-goto="planos">Planos</button> ·
-      <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="foot-link" type="button" data-goto="contato">Contato</button>
     </span>
   </div>
 </footer>
@@ -749,7 +902,7 @@
 (function(){
   "use strict";
 
-  var LINKEDIN = 'https://www.linkedin.com/in/mauricio-rodrigues-sbc/';
+  var WHATSAPP = 'https://wa.me/5511966483718';
 
   /* Destino do lead: planilha Google via Apps Script. Recebe o POST com
      nome, respostas, e-mail, WhatsApp, plano recomendado e consentimento. */
@@ -773,13 +926,15 @@
   var viewPlanos = document.getElementById('view-planos');
   var navButtons = Array.prototype.slice.call(document.querySelectorAll('.nav nav button[data-goto]'));
 
-  function showView(name, anchorId){
+  /* Trocar de página no topo não apaga o questionário: as respostas ficam
+     guardadas no estado e voltam como estavam ao retornar. */
+  function showView(name, anchorId, navKey){
     var planos = name === 'planos';
     viewPlanos.hidden = !planos;
     viewInicio.hidden = planos;
+    var current = navKey || name;
     navButtons.forEach(function(b){
-      var target = b.getAttribute('data-goto');
-      if (target === name || (name === 'inicio' && target === 'inicio')) {
+      if (b.getAttribute('data-goto') === current) {
         b.setAttribute('aria-current', 'page');
       } else {
         b.removeAttribute('aria-current');
@@ -799,16 +954,16 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(el){
     el.addEventListener('click', function(){
       var target = el.getAttribute('data-goto');
-      if (target === 'planos') showView('planos');
-      else if (target === 'contato') showView('inicio', 'contato');
-      else if (target === 'questionario') showView('inicio', 'questionario');
-      else showView('inicio');
+      if (target === 'planos') showView('planos', null, 'planos');
+      else if (target === 'contato') showView('inicio', 'contato', 'contato');
+      else if (target === 'questionario') showView('inicio', 'questionario', 'questionario');
+      else showView('inicio', null, 'inicio');
     });
   });
 
-  if (window.location.hash === '#planos') showView('planos');
-  else if (window.location.hash === '#contato') showView('inicio', 'contato');
-  else if (window.location.hash === '#questionario') showView('inicio', 'questionario');
+  if (window.location.hash === '#planos') showView('planos', null, 'planos');
+  else if (window.location.hash === '#contato') showView('inicio', 'contato', 'contato');
+  else if (window.location.hash === '#questionario') showView('inicio', 'questionario', 'questionario');
 
   /* ---------- abas dentro da página de planos ---------- */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
@@ -844,45 +999,6 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function copyText(text, done){
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      done();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  /* ---------- contato: campo aberto ---------- */
-  var contactNeed = document.getElementById('contactNeed');
-  var contactError = document.getElementById('contactError');
-  var contactFeedback = document.getElementById('contactFeedback');
-  document.getElementById('contactCopy').addEventListener('click', function(){
-    var need = contactNeed.value.trim();
-    if (!need) {
-      contactError.hidden = false;
-      contactFeedback.hidden = true;
-      contactNeed.setAttribute('aria-invalid', 'true');
-      contactNeed.focus();
-      return;
-    }
-    contactError.hidden = true;
-    contactNeed.removeAttribute('aria-invalid');
-    var message = 'Olá, Mauricio. Vim pelo site da MR Consultoria de Marketplaces.\n\nO que eu preciso: ' + need;
-    copyText(message, function(){ contactFeedback.hidden = false; });
-  });
-
   /* ---------- questionário ---------- */
   var QUESTIONS = [
     {
@@ -902,6 +1018,7 @@
       options: [
         { value:'mercado-livre', label:'Mercado Livre', desc:'É o meu canal principal, ou é onde quero começar.' },
         { value:'shopee',        label:'Shopee', desc:'É o meu canal principal, ou é onde quero começar.' },
+        { value:'mercado-livre-e-shopee', label:'Mercado Livre e Shopee', desc:'Vendo nos dois canais, ou quero começar pelos dois.' },
         { value:'outro',         label:'Outro canal', desc:'Amazon, Magalu, site próprio ou outro marketplace.' },
         { value:'nao-sei',       label:'Ainda não sei', desc:'Quero ajuda para escolher por onde começar.' }
       ]
@@ -1069,6 +1186,43 @@
     var quem = a['quem-cuida'], frequencia = a.frequencia;
     var delegar = quem === 'voce' || dificuldade === 'delegar';
 
+    function comWhy(plan, why){
+      var copia = {};
+      for (var k in plan) copia[k] = plan[k];
+      copia.why = why;
+      return copia;
+    }
+
+    /* Outro canal: nunca gestão de canal, implantação operada nem gestão de
+       Ads. A especialidade de operação é Mercado Livre e Shopee; em outros
+       canais o trabalho é análise, estratégia e direção da execução.
+       Mercado Livre, Shopee e os dois juntos seguem a lógica abaixo. */
+    if (a.canal === 'outro') {
+      if (dificuldade === 'duvida') return PLANS.sessao;
+      if (dificuldade === 'anuncio-ads' && vende !== 'ainda-nao') {
+        return (frequencia === 'mensal' || quem === 'equipe') ? PLANS.assessoria : PLANS.sessao;
+      }
+      if (delegar) {
+        return comWhy(PLANS.diagnostico,
+          'Você quer delegar a operação. Como minha especialidade de operação é Mercado Livre e Shopee, o primeiro passo neste canal é o diagnóstico: eu analiso a operação, defino a estratégia e avalio com você se faz sentido seguir aqui ou começar pelo Mercado Livre ou pela Shopee.');
+      }
+      if (vende === 'ainda-nao') {
+        if (produtos === 'ate100' || produtos === 'mais100' || dificuldade === 'equipe-direcao') {
+          return comWhy(PLANS.diagnostico,
+            'Você ainda não vende neste canal. Antes de investir na operação, o diagnóstico analisa catálogo, preço, margem e concorrência e entrega o plano de ação para começar do jeito certo.');
+        }
+        return comWhy(PLANS.sessao,
+          'Você ainda não vende neste canal. Uma sessão estratégica orienta por onde começar, o que priorizar e se este é o canal certo para o seu momento, antes de investir mais.');
+      }
+      if (frequencia === 'uma-vez') {
+        return dificuldade === 'sem-margem' ? PLANS.precificacao : PLANS.diagnostico;
+      }
+      if (frequencia === 'mensal') {
+        return (quem === 'equipe' || dificuldade === 'equipe-direcao') ? PLANS.assessoria : PLANS.acompanhamento;
+      }
+      return (quem === 'equipe' || dificuldade === 'equipe-direcao') ? PLANS.assessoria : PLANS.diagnostico;
+    }
+
     if (dificuldade === 'duvida') return PLANS.sessao;
     if (dificuldade === 'muitos-anuncios' && vende !== 'ainda-nao') return PLANS.pacoteAnuncios;
 
@@ -1102,18 +1256,35 @@
     return PLANS.acompanhamento;
   }
 
+  var flowBox = document.getElementById('flow');
   var stage = document.getElementById('flowStage');
   var progress = document.getElementById('flowProgress');
   var stepLabel = document.getElementById('flowStepLabel');
   var backBtn = document.getElementById('flowBack');
   var answersBox = document.getElementById('flowAnswers');
+  var answersCount = document.getElementById('answersCount');
 
-  /* etapas: 0 nome · 1..6 perguntas · 7 contato · resultado */
-  var TOTAL_STEPS = QUESTIONS.length + 2;
+  /* etapas: 0 nome · 1..6 perguntas · 7 plano indicado · 8 dados (e-mail e
+     WhatsApp) que liberam a mensagem. Antes da confirmação dos dados não há
+     botão de WhatsApp ativo em lugar nenhum da página.
+     furthestStep guarda o ponto mais avançado já alcançado: ao clicar numa
+     resposta amarela para corrigir, nenhuma outra resposta é apagada e,
+     ao responder de novo, o fluxo volta direto para esse ponto. */
+  var TOTAL_STEPS = QUESTIONS.length + 3;
   var answers = {};
   var lead = { nome:'', email:'', whatsapp:'', consent:false };
   var step = 0;
+  var furthestStep = 0;
+  var editing = false;
+  var returnToResult = false;
   var showingResult = false;
+  var showingUnlocked = false;
+  var leadConfirmed = false;
+
+  var SHORT_LABELS = {
+    vende:'Já vende', canal:'Canal', produtos:'Produtos',
+    dificuldade:'Maior dificuldade', 'quem-cuida':'Quem cuida', frequencia:'Frequência'
+  };
 
   function optionLabel(questionId, value){
     for (var i = 0; i < QUESTIONS.length; i++) {
@@ -1127,24 +1298,92 @@
     return value || '';
   }
 
+  function answersMade(){
+    var count = lead.nome ? 1 : 0;
+    QUESTIONS.forEach(function(q){ if (answers[q.id]) count++; });
+    return count;
+  }
+
+  function chipHtml(targetStep, questionLabel, value){
+    var current = !showingResult && targetStep === step;
+    return '<button type="button" class="chip-answer' + (current ? ' is-current' : '') + '"' +
+      ' data-step="' + targetStep + '"' + (current ? ' aria-current="step"' : '') +
+      ' aria-label="Voltar para ' + esc(questionLabel) + ': ' + esc(value) + '. Toque para corrigir esta resposta.">' +
+      '<span class="chip-main"><span class="chip-q">' + esc(questionLabel) + '</span>' +
+      '<span class="chip-v">' + esc(value) + '</span></span>' +
+      '<span class="chip-edit" aria-hidden="true">✎</span></button>';
+  }
+
   function renderChips(){
     var html = '';
-    if (lead.nome) html += '<span class="chip-answer"><i>✓</i>' + esc(lead.nome) + '</span>';
-    QUESTIONS.forEach(function(q){
+    if (lead.nome) html += chipHtml(0, 'Nome', lead.nome);
+    QUESTIONS.forEach(function(q, i){
       if (answers[q.id]) {
-        html += '<span class="chip-answer"><i>✓</i>' + esc(optionLabel(q.id, answers[q.id])) + '</span>';
+        html += chipHtml(i + 1, SHORT_LABELS[q.id] || q.title, optionLabel(q.id, answers[q.id]));
       }
     });
+    if (lead.email || lead.whatsapp) {
+      html += chipHtml(TOTAL_STEPS - 1, 'Contato', lead.whatsapp || lead.email);
+    }
     answersBox.innerHTML = html;
+    var count = answersMade();
+    answersCount.textContent = count;
+    flowBox.classList.toggle('has-answers', count > 0 || !!(lead.email || lead.whatsapp));
+    Array.prototype.forEach.call(answersBox.querySelectorAll('.chip-answer'), function(chip){
+      chip.addEventListener('click', function(){
+        var target = parseInt(chip.getAttribute('data-step'), 10);
+        if (target === step && !showingResult) return;
+        if (target <= QUESTIONS.length) leadConfirmed = false;
+        editing = true;
+        returnToResult = showingResult;
+        goToStep(target, 'back');
+      });
+    });
+    /* no celular a faixa é compacta: mostra a resposta mais recente */
+    answersBox.scrollLeft = answersBox.scrollWidth;
   }
 
   function setChrome(){
-    progress.style.width = (showingResult ? 100 : (step / TOTAL_STEPS * 100)) + '%';
-    stepLabel.textContent = showingResult
-      ? 'Plano indicado para você'
-      : 'Etapa ' + (step + 1) + ' de ' + TOTAL_STEPS;
+    progress.style.width = (showingUnlocked ? 100 : (step / TOTAL_STEPS * 100)) + '%';
+    var count = answersMade();
+    var countText = count + (count === 1 ? ' resposta' : ' respostas');
+    stepLabel.textContent = showingUnlocked
+      ? 'Dados confirmados · ' + countText
+      : showingResult
+        ? 'Plano indicado para você · ' + countText
+        : 'Etapa ' + (step + 1) + ' de ' + TOTAL_STEPS + ' · ' + countText;
     backBtn.hidden = step === 0 && !showingResult;
-    backBtn.textContent = showingResult ? '← Voltar e ajustar respostas' : '← Voltar';
+    backBtn.textContent = showingUnlocked ? '← Voltar e ajustar dados' : '← Voltar';
+  }
+
+  function goToStep(target, direction){
+    step = target;
+    if (target === 0) renderName(direction);
+    else if (target <= QUESTIONS.length) renderQuestion(direction);
+    else if (target === QUESTIONS.length + 1) renderPlan(direction);
+    else renderContact(direction);
+  }
+
+  /* depois de responder a etapa atual: se era uma correção, volta ao ponto
+     mais avançado (ou ao resultado, reenviando o lead atualizado); senão,
+     avança uma etapa. Nenhuma resposta é apagada no caminho. */
+  function advanceFrom(currentStep){
+    if (editing) {
+      editing = false;
+      if (returnToResult) {
+        returnToResult = false;
+        step = QUESTIONS.length + 1;
+        renderPlan('fwd');
+        return;
+      }
+      if (furthestStep > currentStep) {
+        goToStep(furthestStep, 'fwd');
+        return;
+      }
+    }
+    step = currentStep + 1;
+    if (step > furthestStep) furthestStep = step;
+    goToStep(step, 'fwd');
   }
 
   function focusTitle(){
@@ -1154,11 +1393,12 @@
 
   function renderName(direction){
     showingResult = false;
+    showingUnlocked = false;
     setChrome();
     stage.innerHTML =
       '<div class="flow-q' + (direction === 'back' ? ' back' : '') + '">' +
         '<h3 tabindex="-1" id="flowTitle">Para começar, qual é o seu nome?</h3>' +
-        '<p class="hint">Só o nome por enquanto. O contato fica para o final do questionário.</p>' +
+        '<p class="hint">Só o nome por enquanto. O contato fica para o final. Suas respostas ficam em amarelo e você pode tocar nelas para voltar e corrigir.</p>' +
         '<form id="nameForm" novalidate>' +
           '<div class="field">' +
             '<label for="leadName">Seu nome</label>' +
@@ -1182,14 +1422,14 @@
         return;
       }
       lead.nome = name;
-      step = 1;
-      renderQuestion('fwd');
+      advanceFrom(0);
     });
     if (direction !== 'init') input.focus({ preventScroll: true });
   }
 
   function renderQuestion(direction){
     showingResult = false;
+    showingUnlocked = false;
     setChrome();
     var q = QUESTIONS[step - 1];
     var firstName = lead.nome ? lead.nome.split(' ')[0] : '';
@@ -1204,36 +1444,120 @@
         '<span><b>' + o.label + '</b><span class="desc">' + o.desc + '</span></span></button>';
     }).join('');
 
+    var many = q.options.length > 4;
     stage.innerHTML =
-      '<div class="flow-q' + (direction === 'back' ? ' back' : '') + '">' +
+      '<div class="flow-q' + (direction === 'back' ? ' back' : '') + (many ? ' many' : '') + '">' +
         '<h3 tabindex="-1" id="flowTitle">' + esc(title) + '</h3>' +
         '<p class="hint">' + q.hint + '</p>' +
-        '<div class="opts" role="group" aria-label="' + esc(q.title) + '">' + opts + '</div>' +
+        '<div class="opts' + (many ? ' opts-many' : '') + '" role="group" aria-label="' + esc(q.title) + '">' + opts + '</div>' +
       '</div>';
     renderChips();
 
     Array.prototype.forEach.call(stage.querySelectorAll('.opt'), function(btn){
       btn.addEventListener('click', function(){
         answers[q.id] = btn.getAttribute('data-value');
+        Array.prototype.forEach.call(stage.querySelectorAll('.opt'), function(o){ o.classList.remove('picked'); });
         btn.classList.add('picked');
-        window.setTimeout(function(){
-          step++;
-          if (step <= QUESTIONS.length) renderQuestion('fwd');
-          else renderContact('fwd');
-        }, 240);
+        var answeredStep = step;
+        window.setTimeout(function(){ advanceFrom(answeredStep); }, 140);
       });
     });
     focusTitle();
   }
 
+  function planCardHtml(plan, actionsHtml){
+    var items = plan.items.map(function(t){ return '<li>' + t + '</li>'; }).join('');
+    var limits = plan.limits.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+    return '<div class="plan-card">' +
+      '<span class="plan-tag">' + plan.tag + '</span>' +
+      '<h4>' + plan.name + '</h4>' +
+      '<div class="price">' + plan.price + ' <small>' + plan.priceNote + '</small></div>' +
+      '<ul>' + items + '</ul>' +
+      '<div class="limits">' + limits + '</div>' +
+      '<div class="next-step"><span class="ns-label">Quando você crescer</span>' + plan.next + '</div>' +
+      actionsHtml +
+    '</div>';
+  }
+
+  function canalNoteHtml(plan){
+    if (answers.canal === 'outro') {
+      return '<p class="where"><b>Minha especialidade de operação é Mercado Livre e Shopee.</b> ' +
+        'Em outros canais, eu faço a análise, defino a estratégia e direciono a execução, sem assumir a operação daquele canal.</p>';
+    }
+    if (answers.canal === 'nao-sei' && (plan === PLANS.implantacao || plan === PLANS.implantacaoCompleta)) {
+      return '<p class="where"><b>A implantação começa por Mercado Livre ou Shopee</b>, onde está minha especialidade de operação. A escolha entre os dois é definida com você, pelo seu produto e pelo seu momento.</p>';
+    }
+    return '';
+  }
+
+  /* primeiro o plano: preço e limite à vista, sem nenhum botão de mensagem.
+     O contato só aparece na etapa seguinte. */
+  function renderPlan(direction){
+    showingResult = true;
+    showingUnlocked = false;
+    step = QUESTIONS.length + 1;
+    setChrome();
+    var plan = recommend(answers);
+    var firstName = lead.nome ? lead.nome.split(' ')[0] : '';
+
+    stage.innerHTML =
+      '<div class="result"><div class="result-grid">' +
+        '<div>' +
+          '<span class="flow-step-label">Resultado do questionário</span>' +
+          '<h3 tabindex="-1" id="flowTitle">' + (firstName ? 'Obrigado, ' + esc(firstName) + '. ' : '') + 'Este é o plano indicado para você.</h3>' +
+          '<p class="where">' + plan.why + '</p>' +
+          canalNoteHtml(plan) +
+          '<p class="send-note">Confira o plano, com preço e limite. Para continuar a conversa, deixe seu <b>e-mail e WhatsApp</b> na próxima etapa: ao confirmar os dados, a mensagem de WhatsApp fica liberada, já preenchida com o resumo das suas respostas.</p>' +
+          '<div class="result-actions" style="margin-top:0">' +
+            '<button class="btn btn-primary" type="button" id="goContact">Continuar e deixar meus dados <span class="arr" aria-hidden="true">→</span></button>' +
+          '</div>' +
+        '</div>' +
+        planCardHtml(plan,
+          '<div class="result-actions">' +
+            '<button class="btn btn-ghost" type="button" id="seeInPlans">Ver este plano na aba de planos <span class="arr" aria-hidden="true">→</span></button>' +
+            '<button class="btn btn-ghost" type="button" id="restartFlow">Refazer</button>' +
+          '</div>') +
+      '</div></div>';
+    renderChips();
+
+    document.getElementById('goContact').addEventListener('click', function(){
+      step = TOTAL_STEPS - 1;
+      if (step > furthestStep) furthestStep = step;
+      renderContact('fwd');
+    });
+    document.getElementById('seeInPlans').addEventListener('click', function(){
+      openPlanTab(plan.tab);
+    });
+    document.getElementById('restartFlow').addEventListener('click', restartFlow);
+    focusTitle();
+  }
+
+  function restartFlow(){
+    answers = {};
+    lead = { nome:'', email:'', whatsapp:'', consent:false };
+    step = 0;
+    furthestStep = 0;
+    editing = false;
+    returnToResult = false;
+    leadConfirmed = false;
+    renderName('back');
+  }
+
+  /* depois os dados: e-mail e WhatsApp, os dois, com consentimento.
+     O botão de WhatsApp aparece bloqueado e só é liberado na confirmação. */
   function renderContact(direction){
     showingResult = false;
+    showingUnlocked = false;
+    step = TOTAL_STEPS - 1;
     setChrome();
+    var plan = recommend(answers);
     var firstName = lead.nome ? lead.nome.split(' ')[0] : '';
     stage.innerHTML =
-      '<div class="flow-q' + (direction === 'back' ? ' back' : '') + '">' +
-        '<h3 tabindex="-1" id="flowTitle">' + (firstName ? esc(firstName) + ', para onde envio o resultado?' : 'Para onde envio o resultado?') + '</h3>' +
-        '<p class="hint">Deixe seu e-mail e WhatsApp para receber o plano indicado e conversar sobre o próximo passo. Preencha pelo menos um dos dois.</p>' +
+      '<div class="flow-q unlock-wrap' + (direction === 'back' ? ' back' : '') + '">' +
+        '<h3 tabindex="-1" id="flowTitle">' + (firstName ? esc(firstName) + ', deixe seus dados para continuar.' : 'Deixe seus dados para continuar.') + '</h3>' +
+        '<p class="hint">Preencha seu e-mail e WhatsApp e autorize o contato. Ao confirmar, suas respostas são salvas e o botão de WhatsApp é liberado com a mensagem pronta, resumida, para Mauricio continuar a conversa com você.</p>' +
+        '<div class="plan-summary"><span class="sb-label">Plano indicado</span>' +
+          '<b>' + plan.name + '</b> <span>— ' + plan.price + ' ' + plan.priceNote + '</span></div>' +
         '<form id="contactForm" novalidate>' +
           '<div class="field">' +
             '<label for="leadEmail">E-mail</label>' +
@@ -1249,8 +1573,10 @@
           '</label>' +
           '<p class="form-error" id="contactFormError" hidden></p>' +
           '<div class="form-actions">' +
-            '<button class="btn btn-primary" type="submit">Ver meu plano <span class="arr" aria-hidden="true">→</span></button>' +
+            '<button class="btn btn-primary" type="submit">Confirmar dados e liberar o WhatsApp <span class="arr" aria-hidden="true">→</span></button>' +
+            '<button class="btn btn-ghost" type="button" disabled aria-disabled="true">Enviar mensagem no WhatsApp</button>' +
           '</div>' +
+          '<p class="locked-note">O botão de WhatsApp é liberado depois da confirmação dos dados.</p>' +
         '</form>' +
       '</div>';
     renderChips();
@@ -1262,9 +1588,7 @@
       var whatsapp = document.getElementById('leadWhats').value.trim();
       var consent = document.getElementById('leadConsent').checked;
       var error = document.getElementById('contactFormError');
-      var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
       var whatsDigits = whatsapp.replace(/\D/g, '');
-      var whatsOk = !whatsapp || whatsDigits.length >= 10;
 
       function fail(message, fieldId){
         error.textContent = message;
@@ -1275,15 +1599,20 @@
       document.getElementById('leadEmail').removeAttribute('aria-invalid');
       document.getElementById('leadWhats').removeAttribute('aria-invalid');
 
-      if (!email && !whatsapp) return fail('Preencha seu e-mail ou seu WhatsApp para continuar.', 'leadEmail');
-      if (!emailOk) return fail('Confira o e-mail digitado.', 'leadEmail');
-      if (!whatsOk) return fail('Confira o WhatsApp digitado, com DDD.', 'leadWhats');
+      if (!email) return fail('Preencha seu e-mail para continuar.', 'leadEmail');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Confira o e-mail digitado.', 'leadEmail');
+      if (!whatsapp) return fail('Preencha seu WhatsApp, com DDD, para continuar.', 'leadWhats');
+      if (whatsDigits.length < 10) return fail('Confira o WhatsApp digitado, com DDD.', 'leadWhats');
       if (!consent) return fail('Marque a autorização de contato para continuar.', 'leadConsent');
 
       lead.email = email;
       lead.whatsapp = whatsapp;
       lead.consent = consent;
-      renderResult(submitLead());
+      editing = false;
+      returnToResult = false;
+      furthestStep = TOTAL_STEPS - 1;
+      leadConfirmed = true;
+      renderUnlocked(submitLead());
     });
   }
 
@@ -1328,70 +1657,43 @@
       'Olá, Mauricio. Vim pelo site da MR Consultoria de Marketplaces e respondi ao questionário.',
       '',
       'Nome: ' + lead.nome,
-      'Já vende em marketplace: ' + optionLabel('vende', answers.vende),
       'Canal: ' + optionLabel('canal', answers.canal),
       'Produtos: ' + optionLabel('produtos', answers.produtos),
       'Maior dificuldade: ' + optionLabel('dificuldade', answers.dificuldade),
       'Quem cuida da loja: ' + optionLabel('quem-cuida', answers['quem-cuida']),
       'Prefere: ' + optionLabel('frequencia', answers.frequencia),
-      'Plano indicado no site: ' + plan.name + ' — ' + plan.price + ' ' + plan.priceNote
+      'Plano indicado: ' + plan.name + ' — ' + plan.price + ' ' + plan.priceNote,
+      '',
+      'Quero conversar sobre o próximo passo.'
     ];
-    if (lead.email) lines.push('E-mail: ' + lead.email);
-    if (lead.whatsapp) lines.push('WhatsApp: ' + lead.whatsapp);
-    lines.push('', 'Quero conversar sobre o próximo passo.');
     return lines.join('\n');
   }
 
-  function renderResult(sendPromise){
+  /* dados confirmados: lead salvo na planilha e WhatsApp liberado com a
+     mensagem padrão já preenchida e resumida. */
+  function renderUnlocked(sendPromise){
     showingResult = true;
+    showingUnlocked = true;
+    step = TOTAL_STEPS - 1;
     setChrome();
     var plan = recommend(answers);
     var firstName = lead.nome ? lead.nome.split(' ')[0] : '';
 
-    var summaryItems = [
-      ['Já vende', optionLabel('vende', answers.vende)],
-      ['Canal', optionLabel('canal', answers.canal)],
-      ['Produtos', optionLabel('produtos', answers.produtos)],
-      ['Maior dificuldade', optionLabel('dificuldade', answers.dificuldade)],
-      ['Quem cuida da loja', optionLabel('quem-cuida', answers['quem-cuida'])],
-      ['Prefere', optionLabel('frequencia', answers.frequencia)]
-    ].map(function(pair){
-      return '<li><div><b>' + pair[0] + ':</b> <span>' + esc(pair[1]) + '</span></div></li>';
-    }).join('');
-
-    var items = plan.items.map(function(t){ return '<li>' + t + '</li>'; }).join('');
-    var limits = plan.limits.map(function(t){ return '<span>' + t + '</span>'; }).join('');
-
     stage.innerHTML =
-      '<div class="result"><div class="result-grid">' +
-        '<div>' +
-          '<span class="flow-step-label">Resultado do questionário</span>' +
-          '<h3 tabindex="-1" id="flowTitle">' + (firstName ? 'Obrigado, ' + esc(firstName) + '. ' : '') + 'Este é o plano indicado para você.</h3>' +
-          '<p class="where">' + plan.why + '</p>' +
-          '<div class="summary-box">' +
-            '<span class="sb-label">Suas respostas</span>' +
-            '<ul>' + summaryItems + '</ul>' +
-          '</div>' +
-          '<p class="send-note" id="sendNote"><b>Enviando suas respostas.</b> Se preferir adiantar, copie o resumo e envie agora pelo LinkedIn.</p>' +
-          '<div class="result-actions" style="margin-top:0">' +
-            '<button class="btn btn-ghost" type="button" id="copySummary">Copiar resumo</button>' +
-            '<a class="btn btn-ghost" href="' + LINKEDIN + '" target="_blank" rel="noopener">Enviar pelo LinkedIn</a>' +
-          '</div>' +
-          '<p class="copy-feedback" id="summaryFeedback" hidden>Resumo copiado. É só colar no LinkedIn e enviar.</p>' +
+      '<div class="result unlock-wrap">' +
+        '<span class="flow-step-label">Dados confirmados</span>' +
+        '<h3 tabindex="-1" id="flowTitle">' + (firstName ? 'Pronto, ' + esc(firstName) + '. ' : 'Pronto. ') + 'Agora é só enviar a mensagem.</h3>' +
+        '<p class="send-note" id="sendNote"><b>Salvando suas respostas.</b> O botão abaixo já leva a mensagem pronta e resumida para o WhatsApp de Mauricio, para ele continuar a conversa com você.</p>' +
+        '<div class="plan-summary"><span class="sb-label">Plano indicado</span>' +
+          '<b>' + plan.name + '</b> <span>— ' + plan.price + ' ' + plan.priceNote + '</span></div>' +
+        '<div class="result-actions" style="margin-top:0">' +
+          '<a class="btn btn-whats" href="' + WHATSAPP + '?text=' + encodeURIComponent(summaryText(plan)) + '" target="_blank" rel="noopener">Enviar mensagem no WhatsApp <span class="arr" aria-hidden="true">→</span></a>' +
         '</div>' +
-        '<div class="plan-card">' +
-          '<span class="plan-tag">' + plan.tag + '</span>' +
-          '<h4>' + plan.name + '</h4>' +
-          '<div class="price">' + plan.price + ' <small>' + plan.priceNote + '</small></div>' +
-          '<ul>' + items + '</ul>' +
-          '<div class="limits">' + limits + '</div>' +
-          '<div class="next-step"><span class="ns-label">Quando você crescer</span>' + plan.next + '</div>' +
-          '<div class="result-actions">' +
-            '<button class="btn btn-primary" type="button" id="seeInPlans">Ver este plano na aba de planos <span class="arr" aria-hidden="true">→</span></button>' +
-            '<button class="btn btn-ghost" type="button" id="restartFlow">Refazer</button>' +
-          '</div>' +
+        '<div class="result-actions">' +
+          '<button class="btn btn-ghost" type="button" id="seeInPlans">Ver este plano na aba de planos</button>' +
+          '<button class="btn btn-ghost" type="button" id="restartFlow">Refazer o questionário</button>' +
         '</div>' +
-      '</div></div>';
+      '</div>';
     renderChips();
 
     var sendNote = document.getElementById('sendNote');
@@ -1400,43 +1702,38 @@
     }
     if (sendPromise && sendPromise.then) {
       sendPromise.then(function(){
-        setSendNote('<b>Suas respostas foram enviadas.</b> Mauricio vai responder pelo contato que você deixou. Se preferir adiantar, copie o resumo e envie agora pelo LinkedIn.');
+        setSendNote('<b>Suas respostas foram salvas.</b> Agora é só enviar a mensagem abaixo: ela já vai pronta e resumida para o WhatsApp de Mauricio, para ele continuar a conversa com você.');
       }, function(){
-        setSendNote('<b>Não foi possível confirmar o envio agora.</b> Copie o resumo e envie pelo LinkedIn para não perder o contato.');
+        setSendNote('<b>Não foi possível confirmar o salvamento agora.</b> Envie a mensagem abaixo mesmo assim: ela leva o resumo das suas respostas para o WhatsApp de Mauricio.');
       });
     } else {
-      setSendNote('<b>Não foi possível confirmar o envio agora.</b> Copie o resumo e envie pelo LinkedIn para não perder o contato.');
+      setSendNote('<b>Não foi possível confirmar o salvamento agora.</b> Envie a mensagem abaixo mesmo assim: ela leva o resumo das suas respostas para o WhatsApp de Mauricio.');
     }
 
-    document.getElementById('copySummary').addEventListener('click', function(){
-      copyText(summaryText(plan), function(){
-        document.getElementById('summaryFeedback').hidden = false;
-      });
-    });
     document.getElementById('seeInPlans').addEventListener('click', function(){
       openPlanTab(plan.tab);
     });
-    document.getElementById('restartFlow').addEventListener('click', function(){
-      answers = {};
-      lead = { nome:'', email:'', whatsapp:'', consent:false };
-      step = 0;
-      renderName('back');
-    });
+    document.getElementById('restartFlow').addEventListener('click', restartFlow);
     focusTitle();
   }
 
   backBtn.addEventListener('click', function(){
-    if (showingResult) {
-      step = TOTAL_STEPS - 1;
+    editing = false;
+    returnToResult = false;
+    if (showingUnlocked) {
+      /* voltar para ajustar os dados bloqueia o WhatsApp até confirmar de novo */
+      leadConfirmed = false;
       renderContact('back');
+    } else if (showingResult) {
+      step = QUESTIONS.length;
+      renderQuestion('back');
+    } else if (step === TOTAL_STEPS - 1) {
+      renderPlan('back');
     } else if (step === 1) {
       step = 0;
       renderName('back');
     } else if (step > 1 && step <= QUESTIONS.length) {
       step--;
-      renderQuestion('back');
-    } else if (step === TOTAL_STEPS - 1) {
-      step = QUESTIONS.length;
       renderQuestion('back');
     }
   });
