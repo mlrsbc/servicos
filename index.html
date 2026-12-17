@@ -2381,7 +2381,7 @@
               <div class="plano-price">
                 <span class="pp-label">Entrada do plano</span>
                 <div class="price">R$ 890 <small>· pagamento único</small></div>
-                <span class="pp-note">Diagnóstico completo + plano de ação de 30 dias. A implantação vem em seguida, pelo nível abaixo.</span>
+                <span class="pp-note">Diagnóstico completo + plano de ação de 30 dias. A implantação vem em seguida, pelo nível abaixo — e, ao prosseguir para ela, <b>40% do diagnóstico (R$ 356) é abatido</b> do valor da implantação.</span>
                 <button class="btn btn-ghost svc-cta" type="button" data-want-plan="queroVender">Quero este plano <span class="arr" aria-hidden="true">→</span></button>
               </div>
             </div>
@@ -2422,7 +2422,7 @@
               <div class="plano-price">
                 <span class="pp-label">A partir de</span>
                 <div class="price">R$ 590<small>/mês</small></div>
-                <span class="pp-note">Acompanhamento mensal. A entrada é o diagnóstico completo, R$ 890 em pagamento único.</span>
+                <span class="pp-note">Acompanhamento mensal. A entrada é o diagnóstico completo, R$ 890 em pagamento único — ao prosseguir para o acompanhamento ou a assessoria, <b>40% do diagnóstico (R$ 356) é abatido</b> da primeira mensalidade.</span>
                 <button class="btn btn-ghost svc-cta" type="button" data-want-plan="poucasVendas">Quero este plano <span class="arr" aria-hidden="true">→</span></button>
               </div>
             </div>
@@ -2542,7 +2542,7 @@
           <button class="btn btn-ghost" type="button" data-want-plan="sessao">Quero a sessão <span class="arr" aria-hidden="true">→</span></button>
         </div>
 
-        <p class="planos-nota"><strong>Como contar o volume:</strong> produtos ativos para acompanhar, somados aos novos que você quer subir neste trabalho, sem variação de cor e tamanho. <strong>Entre 501 e 999 produtos</strong>, o enquadramento fica entre o nível 3 e o nível 4 e é fechado pelo volume real, na conversa. Nos níveis sob proposta, <strong>R$ 2.490/mês é o piso comum de entrada, não o preço final igual para todos</strong>: o valor fechado sobe com o nível e varia pelo escopo — volume de produtos, canais, pedidos, equipe e reuniões — e é definido antes de começar, por isso nível 3 e nível 4, e os níveis da Operação em escala, partem do mesmo piso sem custar o mesmo no fechamento. Verba de Ads, estoque, expedição, fiscal e SAC não entram nos valores acima. O questionário, no topo desta aba, cruza seu momento, canal, maior dificuldade, quem executa e o volume, e mostra sua situação atual, o diagnóstico e os próximos passos, sem proposta.</p>
+        <p class="planos-nota"><strong>Como contar o volume:</strong> produtos ativos para acompanhar, somados aos novos que você quer subir neste trabalho, sem variação de cor e tamanho. <strong>Entre 501 e 999 produtos</strong>, o enquadramento fica entre o nível 3 e o nível 4 e é fechado pelo volume real, na conversa. Nos níveis sob proposta, <strong>R$ 2.490/mês é o piso comum de entrada, não o preço final igual para todos</strong>: o valor fechado sobe com o nível e varia pelo escopo — volume de produtos, canais, pedidos, equipe e reuniões — e é definido antes de começar, por isso nível 3 e nível 4, e os níveis da Operação em escala, partem do mesmo piso sem custar o mesmo no fechamento. <strong>Abatimento do diagnóstico:</strong> o diagnóstico completo custa R$ 890, em pagamento único. Se você prosseguir para o serviço seguinte — implantação, acompanhamento, assessoria, gestão de canal ou projeto —, <strong>40% desse valor (R$ 356) é abatido</strong> do primeiro pagamento desse serviço. Verba de Ads, estoque, expedição, fiscal e SAC não entram nos valores acima. O questionário, no topo desta aba, cruza seu momento, canal, maior dificuldade, quem executa e o volume, e mostra sua situação atual, o diagnóstico e os próximos passos, sem proposta.</p>
 
         <!-- LIMITES -->
         <div class="sec-head" style="margin-top:clamp(48px,7vw,80px)">
@@ -2589,6 +2589,10 @@
           <details>
             <summary>Posso contratar só um plano pontual, sem mensalidade?</summary>
             <p>Pode. Sessão estratégica (R$ 290), diagnóstico (R$ 890), implantação e precificação são serviços fechados, com entrega e fim. A mensalidade só entra se fizer sentido para o seu momento.</p>
+          </details>
+          <details>
+            <summary>O valor do diagnóstico é abatido se eu continuar?</summary>
+            <p>Sim, em parte. O diagnóstico completo custa R$ 890, em pagamento único. Se você prosseguir para o serviço seguinte — implantação, acompanhamento, assessoria, gestão de canal ou projeto —, <b>40% do diagnóstico (R$ 356) é abatido</b> do primeiro pagamento desse serviço. Você não paga duas vezes pelo mesmo começo: o diagnóstico entra como parte do trabalho que vem depois.</p>
           </details>
           <details>
             <summary>Qual a diferença entre acompanhamento, assessoria e gestão?</summary>
@@ -3194,7 +3198,7 @@
   }
 
   var PLANS = {
-    queroVender: { tab:null, tag:'Plano 1 · Até R$ 3.000/mês', name:'Quero vender', price:'R$ 890', priceNote:'pagamento único · diagnóstico + plano de ação' },
+    queroVender: { tab:null, tag:'Plano 1 · Até R$ 3.000/mês', name:'Quero vender', price:'R$ 890', priceNote:'pagamento único · diagnóstico + plano de ação · 40% (R$ 356) abatido ao prosseguir para a implantação' },
     poucasVendas: { tab:null, tag:'Plano 2 · R$ 3.001 a R$ 15.000/mês', name:'Poucas vendas', price:'a partir de R$ 590', priceNote:'/mês' },
     semEstrutura: { tab:null, tag:'Plano 3 · R$ 15.001 a R$ 100.000/mês', name:'Vendas sem estrutura', price:'a partir de R$ 990', priceNote:'/mês' },
     acima100: { tab:null, tag:'Plano 4 · Acima de R$ 100.000/mês', name:'Operação em escala', price:'a partir de R$ 2.490', priceNote:'/mês · sob proposta' },
@@ -3229,10 +3233,10 @@
       tab:'tab-pontuais', tag:'Plano indicado · Entrada dos planos',
       name:'Diagnóstico completo + plano de ação',
       why:'Você já vende, mas sem margem clara e sem controle dos números. O diagnóstico mostra onde você perde venda e em que ordem corrigir, antes de gastar com mensalidade. Se o problema for só o preço, a precificação de catálogo (R$ 590) resolve essa parte.',
-      price:'R$ 890', priceNote:'pagamento único',
+      price:'R$ 890', priceNote:'pagamento único · 40% (R$ 356) abatido ao prosseguir para o serviço seguinte',
       items:['Catálogo analisado por prioridade: título e SEO, foto, descrição, atributos e categoria','Preço com margem completa: custo, comissão, frete, margem mínima e preço ideal por produto','Concorrência direta, reputação e leitura do Ads, se já anuncia','Plano de 30 dias com prioridade, responsável e prazo','Reunião de apresentação da entrega'],
       limits:['<b>1 canal</b>','Até <b>50 produtos</b> analisados','Catálogo maior: <b>50 prioritários</b>','<b>Sem</b> execução'],
-      next:'Com o plano de ação na mão, o próximo passo é a implantação da loja ou o acompanhamento mensal, conforme o seu momento.'
+      next:'Com o plano de ação na mão, o próximo passo é a implantação da loja ou o acompanhamento mensal, conforme o seu momento — com 40% do diagnóstico (R$ 356) abatido do primeiro pagamento desse serviço.'
     },
     precificacao: {
       tab:'tab-pontuais', tag:'Plano indicado · Nível 1 · Até 50',
