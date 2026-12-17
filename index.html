@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Consultoria de marketplaces de Mauricio Rodrigues: diagnóstico, análise executiva e especialista por canal, com foco em Mercado Livre." />
+<meta name="description" content="Consultoria de marketplaces de Mauricio Rodrigues: responda algumas perguntas e descubra em que ponto da jornada sua operação está e qual plano se encaixa — da loja inicial ao milhão em vendas." />
 <link rel="icon" href="data:," />
 <script>
   /* tema salvo pelo visitante: aplicado antes da pintura para nao piscar */
@@ -79,25 +79,24 @@
     display:grid;place-items:center;transition:transform .35s var(--ease),background .25s;
   }
   .theme-btn:hover{transform:rotate(24deg)}
-  @media(max-width:1040px){ .nav nav a:not(.nav-cta){display:none} }
+  @media(max-width:860px){ .nav nav a:not(.nav-cta){display:none} }
   @media(max-width:760px){ .brandmark small{display:none} }
 
   /* ---------- hero ---------- */
-  .hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
-  @media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  .hero{padding:clamp(44px,7vw,88px) 0 clamp(36px,5vw,60px);overflow:hidden}
   .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:600}
   .kicker::before{content:"";width:26px;height:2px;background:var(--signal)}
-  h1{font-size:clamp(2.25rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-.032em;font-weight:900;margin:18px 0 20px}
-  h1 .hl{position:relative}
+  h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.03;letter-spacing:-.032em;font-weight:900;margin:18px 0 20px;max-width:15em}
+  h1 .hl{position:relative;white-space:nowrap}
   h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;background:var(--signal);z-index:-1;border-radius:3px;transform:scaleX(0);transform-origin:left;animation:swipe .9s var(--ease) .55s forwards}
   @keyframes swipe{to{transform:scaleX(1)}}
-  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:34em;margin:0 0 30px}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:38em;margin:0 0 30px}
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .btn{
     display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;
     font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;
-    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s;
+    font-family:inherit;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s,border-color .25s;
   }
   .btn-primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--brand) 70%,transparent)}
   .btn-primary:hover{transform:translateY(-3px)}
@@ -109,226 +108,223 @@
   .hero-note .dot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none;animation:pulse 2.2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 45%,transparent)}55%{box-shadow:0 0 0 7px transparent}}
 
-  /* diagnostic panel — motion showing the work */
-  .panel{
-    background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
-    padding:22px;position:relative;
+  /* faixa da jornada no hero */
+  .journey-strip{margin-top:clamp(36px,5vw,56px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+  .journey-strip .js-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px}
+  .journey-strip .js-head strong{font-size:.98rem;letter-spacing:-.01em}
+  .journey-strip .js-head span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .js-track{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .js-step{position:relative;padding-top:16px}
+  .js-step::before{content:"";position:absolute;top:5px;left:0;right:0;height:3px;border-radius:3px;background:var(--surface-2)}
+  .js-step::after{content:"";position:absolute;top:1px;left:0;width:11px;height:11px;border-radius:50%;background:var(--surface);border:3px solid var(--brand)}
+  .js-step:last-child::after{background:var(--signal);border-color:var(--signal)}
+  .js-step b{display:block;font-size:.86rem;line-height:1.25;letter-spacing:-.01em}
+  .js-step span{display:block;color:var(--muted);font-size:.78rem;margin-top:3px;line-height:1.35}
+  @media(max-width:860px){
+    .js-track{grid-template-columns:1fr;gap:2px}
+    .js-step{padding:10px 0 10px 26px}
+    .js-step::before{top:0;bottom:0;left:5px;right:auto;width:3px;height:auto}
+    .js-step::after{top:14px;left:0}
+    .js-step b{display:inline;font-size:.95rem}
+    .js-step span{display:inline;margin-left:8px;font-size:.85rem}
   }
-  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px dashed var(--line)}
-  .panel-head strong{font-size:.95rem}
-  .panel-head .mono{font-size:.75rem;color:var(--muted)}
-  .listing{padding:16px 0 4px}
-  .listing .thumb{
-    height:86px;border-radius:14px;background:
-      linear-gradient(120deg,var(--brand-soft),var(--surface-2));
-    display:flex;align-items:center;justify-content:center;color:var(--brand);
-    font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;position:relative;overflow:hidden;text-align:center;padding:0 14px;
-  }
-  .listing .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--surface) 55%,transparent) 50%,transparent 70%);transform:translateX(-110%);animation:shine 3.6s var(--ease) infinite}
-  @keyframes shine{55%,100%{transform:translateX(110%)}}
-  .check{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
-  .check:last-child{border-bottom:0}
-  /* conteudo visivel desde o inicio: a animacao so realca, nunca esconde (sem vaos em branco) */
-  .panel.play .check{animation:rise .5s var(--ease) both}
-  .panel.play .check:nth-of-type(1){animation-delay:0s}
-  .panel.play .check:nth-of-type(2){animation-delay:.12s}
-  .panel.play .check:nth-of-type(3){animation-delay:.24s}
-  .panel.play .check:nth-of-type(4){animation-delay:.36s}
-  @keyframes rise{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .check .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
-  .check b{display:block;font-size:.95rem}
-  .check span{color:var(--muted);font-size:.88rem}
-  .check>div{min-width:0} .check .val{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;white-space:nowrap;padding-top:2px}
-  .panel-foot{margin-top:14px;background:var(--surface-2);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9rem}
-  .panel-foot .mono{font-weight:600;color:var(--brand)}
-
-  /* ticker */
-  .ticker{border-block:1px solid var(--line);overflow:hidden;padding:13px 0;background:var(--surface)}
-  .ticker-track{display:flex;gap:44px;width:max-content;animation:tick 30s linear infinite;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .ticker-track b{color:var(--brand);font-weight:600}
-  @keyframes tick{to{transform:translateX(-50%)}}
 
   /* ---------- sections ---------- */
-  section{padding:clamp(56px,8vw,104px) 0}
-  /* ancora nao fica escondida atras do cabecalho fixo */
-  section[id], main[id], .hero[id]{scroll-margin-top:88px}
+  section{padding:clamp(52px,7.5vw,96px) 0}
+  section[id], main[id]{scroll-margin-top:88px}
   @media(max-width:760px){ section[id], main[id]{scroll-margin-top:80px} }
-  .sec-head{max-width:46em;margin-bottom:clamp(30px,4.5vw,52px)}
+  .sec-head{max-width:46em;margin-bottom:clamp(28px,4.5vw,48px)}
   h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-.028em;font-weight:900;margin:14px 0 14px}
   .sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
+  .reveal{opacity:1}
   @supports (animation-timeline: view()){
     .reveal{animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
-    @keyframes revealUp{from{transform:translateY(30px)}to{transform:none}}
+    @keyframes revealUp{from{transform:translateY(28px)}to{transform:none}}
   }
 
-  /* pains */
-  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:920px){.pains{grid-template-columns:1fr}}
-  .pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .35s var(--ease),border-color .3s}
-  .pain:hover{transform:translateY(-5px);border-color:var(--brand)}
-  .pain .num{font-family:"IBM Plex Mono",monospace;color:var(--brand);font-weight:600;font-size:.85rem}
-  .pain h3{margin:12px 0 8px;font-size:1.18rem;letter-spacing:-.01em}
-  .pain p{margin:0;color:var(--muted);font-size:.96rem}
-  .pain .fix{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.92rem}
-  .pain .fix b{color:var(--good)}
+  /* ---------- fluxo interativo (quiz) ---------- */
+  .flow{
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:clamp(24px,4.5vw,48px);position:relative;overflow:hidden;
+  }
+  .flow::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--surface-2)}
+  .flow-progress{position:absolute;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--brand),var(--signal));width:0;transition:width .6s var(--ease);z-index:1}
+  .flow-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .flow-step-label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .flow-back{
+    background:none;border:none;font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);
+    cursor:pointer;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;gap:7px;
+    transition:color .25s,opacity .25s;
+  }
+  .flow-back:hover{color:var(--brand)}
+  .flow-back[hidden]{display:none}
+  .flow-stage{min-height:340px}
+  @media(max-width:640px){.flow-stage{min-height:0}}
+  .flow-q{animation:qIn .5s var(--ease) both}
+  .flow-q.back{animation:qInBack .5s var(--ease) both}
+  @keyframes qIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+  @keyframes qInBack{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+  .flow-q h3{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.024em;line-height:1.15;margin:10px 0 8px;max-width:22em}
+  .flow-q .hint{color:var(--muted);margin:0 0 26px;font-size:1rem}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:700px){.opts{grid-template-columns:1fr}}
+  .opt{
+    text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:18px 20px;
+    font:inherit;cursor:pointer;color:var(--ink);min-height:64px;width:100%;
+    display:flex;gap:14px;align-items:flex-start;
+    transition:border-color .25s,background .25s,transform .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .opt:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--brand) 65%,transparent)}
+  .opt:active{transform:translateY(-1px) scale(.995)}
+  .opt.picked{border-color:var(--brand);background:var(--brand-soft)}
+  .opt .opt-ic{
+    flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--brand);
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;margin-top:1px;
+    transition:background .25s,color .25s;
+  }
+  .opt:hover .opt-ic,.opt.picked .opt-ic{background:var(--brand);color:var(--brand-ink)}
+  .opt b{display:block;font-size:1.04rem;line-height:1.3;letter-spacing:-.01em}
+  .opt span.desc{color:var(--muted);font-size:.92rem;display:block;margin-top:3px;line-height:1.45}
+  .flow-answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .flow-answers:empty{display:none}
+  .chip-answer{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;animation:chipIn .4s var(--ease) both;
+  }
+  .chip-answer i{font-style:normal;color:var(--good);font-weight:800}
+  @keyframes chipIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
 
-  /* packages — the staircase */
-  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
-  @media(max-width:980px){.pkgs{grid-template-columns:1fr}}
-  .pkg{
-    background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px;position:relative;
+  /* resultado */
+  .result{animation:qIn .55s var(--ease) both}
+  .result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(26px,4.5vw,52px);align-items:start}
+  @media(max-width:880px){.result-grid{grid-template-columns:1fr}}
+  .result h3{font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.026em;line-height:1.12;margin:10px 0 10px}
+  .result .where{color:var(--muted);margin:0 0 22px;font-size:1.02rem}
+  .result .where b{color:var(--ink)}
+  .mini-track{display:grid;gap:0;margin:0 0 8px}
+  .mini-step{display:flex;gap:14px;position:relative;padding:9px 0;align-items:flex-start}
+  .mini-step::before{content:"";position:absolute;left:13px;top:36px;bottom:-8px;width:3px;background:var(--surface-2);border-radius:3px}
+  .mini-step:last-child::before{display:none}
+  .mini-step .ball{
+    flex:none;width:29px;height:29px;border-radius:50%;border:3px solid var(--line);background:var(--surface);
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--muted);
+    position:relative;z-index:1;transition:all .4s var(--ease);
+  }
+  .mini-step.done .ball{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
+  .mini-step.now .ball{border-color:var(--signal);background:var(--signal);color:var(--signal-ink);transform:scale(1.18);box-shadow:0 0 0 6px color-mix(in srgb,var(--signal) 28%,transparent)}
+  .mini-step .ms-txt{padding-top:3px;min-width:0}
+  .mini-step b{font-size:.97rem;letter-spacing:-.01em}
+  .mini-step span{display:block;color:var(--muted);font-size:.86rem}
+  .mini-step.now b{font-size:1.05rem}
+  .mini-step .you{
+    display:inline-block;margin-left:9px;background:var(--signal);color:var(--signal-ink);
+    font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;vertical-align:2px;
+  }
+  .plan-card{
+    border:2px solid var(--brand);border-radius:24px;padding:clamp(22px,3.5vw,32px);background:var(--bg);
+    position:relative;overflow:hidden;
+  }
+  .plan-card::after{content:"";position:absolute;width:220px;height:220px;border:2px solid color-mix(in srgb,var(--brand) 18%,transparent);border-radius:50%;right:-90px;top:-110px;pointer-events:none}
+  .plan-card .plan-tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .plan-card h4{font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-.024em;line-height:1.15;margin:9px 0 6px}
+  .plan-card .plan-for{color:var(--muted);margin:0 0 18px;font-size:.98rem}
+  .price{font-size:2.15rem;font-weight:900;letter-spacing:-.032em;line-height:1.05}
+  .price small{font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .price-note{font-size:.9rem;color:var(--good);font-weight:600;margin:7px 0 0}
+  .plan-card ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;position:relative;z-index:1}
+  .plan-card li{display:flex;gap:10px;font-size:.96rem}
+  .plan-card li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
+  .limits{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+  .limits span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:.84rem;font-weight:600}
+  .limits span b{color:var(--brand)}
+  .next-step{
+    margin-top:18px;background:var(--surface-2);border-radius:16px;padding:16px 18px;font-size:.95rem;position:relative;z-index:1;
+  }
+  .next-step .ns-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600;display:block;margin-bottom:5px}
+  .result-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .result-actions .btn{min-height:52px}
+</style>
+</head>
+<body>
+<style>
+  /* ---------- abas de serviços ---------- */
+  .tabs{
+    display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px;width:max-content;max-width:100%;margin-bottom:clamp(26px,4vw,40px);position:relative;
+  }
+  .tab-btn{
+    border:none;background:transparent;font:inherit;font-weight:700;font-size:.98rem;color:var(--muted);
+    padding:12px 22px;border-radius:999px;cursor:pointer;min-height:48px;white-space:nowrap;
+    transition:color .25s,background .35s var(--ease);
+  }
+  .tab-btn:hover{color:var(--ink)}
+  .tab-btn[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--brand) 75%,transparent)}
+  @media(max-width:640px){
+    .tabs{width:100%}
+    .tab-btn{flex:1;padding:12px 8px;font-size:.9rem}
+  }
+  .tab-panel[hidden]{display:none}
+  .tab-panel{animation:panelIn .5s var(--ease) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .tab-intro{color:var(--muted);max-width:44em;margin:-8px 0 28px;font-size:1.02rem}
+  .tab-intro b{color:var(--ink)}
+
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  @media(max-width:1020px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:680px){.svc-grid{grid-template-columns:1fr}}
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 26px;
+    display:flex;flex-direction:column;position:relative;
     transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
   }
-  .pkg:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-  @media(min-width:981px){
-    .pkg:nth-child(2){margin-top:44px}
-    .pkg:nth-child(3){margin-top:88px}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+  .svc .svc-tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .svc h3{font-size:1.32rem;letter-spacing:-.02em;line-height:1.18;margin:10px 0 6px}
+  .svc .svc-for{color:var(--muted);font-size:.94rem;margin:0 0 18px}
+  .svc .price{font-size:1.85rem}
+  .svc ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+  .svc li{display:flex;gap:10px;font-size:.94rem}
+  .svc li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
+  .svc .limits{margin-top:auto;padding-top:20px}
+  .svc.highlight{border:2px solid var(--brand)}
+  .svc .badge{position:absolute;top:-14px;left:22px;background:var(--signal);color:var(--signal-ink);font-weight:800;font-size:.76rem;padding:6px 14px;border-radius:999px;letter-spacing:.02em;z-index:1}
+
+  /* jornada evolutiva (aba) */
+  .journey{display:grid;gap:0}
+  .stage{
+    display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3.5vw,40px);
+    padding:clamp(22px,3.5vw,34px) 0;border-bottom:1px solid var(--line);position:relative;
   }
-  .pkg .step{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
-  .pkg h3{font-size:1.5rem;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.15}
-  .pkg .for{color:var(--muted);font-size:.96rem;margin:0 0 20px}
-  .price{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;line-height:1}
-  .price small{font-size:.92rem;font-weight:600;color:var(--muted);letter-spacing:0}
-  .price-note{font-size:.88rem;color:var(--good);font-weight:600;margin:8px 0 0}
-  .pkg ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
-  .pkg li{display:flex;gap:10px;font-size:.95rem}
-  .pkg li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
-  .pkg .not{margin-top:18px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--muted)}
-  .pkg .not b{color:var(--ink)}
-  .pkg.featured{border:2px solid var(--brand)}
-  .pkg .badge{position:absolute;top:-14px;left:24px;background:var(--signal);color:var(--signal-ink);font-weight:800;font-size:.78rem;padding:6px 14px;border-radius:999px;letter-spacing:.02em}
-
-  /* calculator */
-  .calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4.5vw,52px);box-shadow:var(--shadow)}
-  @media(max-width:860px){.calc{grid-template-columns:1fr}}
-  .calc h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;margin:0 0 10px;line-height:1.15}
-  .calc p{color:var(--muted);margin:0}
-  .calc-out{text-align:left}
-  .calc-out .label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .calc-fee{font-size:clamp(2.6rem,5vw,3.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.05;color:var(--brand)}
-  .calc-fee small{font-size:1rem;color:var(--muted);font-weight:600}
-  .calc-rule{font-size:.94rem;color:var(--muted);margin-top:6px;min-height:1.5em}
-  input[type=range]{width:100%;height:44px;accent-color:var(--brand);cursor:pointer;background:transparent}
-  .range-scale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted)}
-  .sales-read{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem}
-
-  /* quiz */
-  .quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
-  @media(max-width:860px){.quiz{grid-template-columns:1fr}}
-  .opts{display:grid;gap:12px}
-  .opt{
-    text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:18px 20px;
-    font:inherit;cursor:pointer;color:var(--ink);min-height:56px;width:100%;
-    transition:border-color .25s,background .25s,transform .3s var(--ease);
+  .stage:last-child{border-bottom:0}
+  .stage-num{
+    width:58px;height:58px;border-radius:18px;background:var(--surface);border:2px solid var(--line);
+    display:grid;place-items:center;font-size:1.45rem;font-weight:900;letter-spacing:-.03em;color:var(--brand);
+    transition:transform .35s var(--ease),border-color .3s,background .3s,color .3s;
   }
-  .opt:hover{transform:translateX(5px);border-color:var(--brand)}
-  .opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
-  .opt b{display:block;font-size:1.02rem}
-  .opt span{color:var(--muted);font-size:.92rem}
-  .quiz-result{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:220px}
-  .quiz-result .step{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
-  .quiz-result h3{margin:10px 0 8px;font-size:1.45rem;letter-spacing:-.02em}
-  .quiz-result p{color:var(--muted);margin:0 0 18px}
-  .quiz-result .swap{animation:swap .5s var(--ease)}
-  @keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-  /* market */
-  .market{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:920px){.market{grid-template-columns:1fr}}
-  .mkt{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface)}
-  .mkt.mine{border:2px solid var(--signal);background:color-mix(in srgb,var(--signal) 8%,var(--surface))}
-  .mkt .who{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .mkt.mine .who{color:var(--brand)}
-  .mkt .big{font-size:1.55rem;font-weight:900;letter-spacing:-.02em;margin:12px 0 8px;line-height:1.15}
-  .mkt p{margin:0;color:var(--muted);font-size:.95rem}
-
-
-  /* comparison (competitor-level structure, specialist price) */
-  .compare{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface)}
-  .cmp-row{display:grid;grid-template-columns:.85fr 1.25fr 1.15fr}
-  .cmp-row + .cmp-row{border-top:1px solid var(--line)}
-  .cmp-cell{padding:22px 24px;min-width:0}
-  .cmp-cell + .cmp-cell{border-left:1px solid var(--line)}
-  .cmp-head .cmp-cell{padding:16px 24px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface-2)}
-  .cmp-head .cmp-mine{color:var(--brand)}
-  .cmp-what{font-weight:800;letter-spacing:-.01em;font-size:1.05rem}
-  .cmp-what span{display:block;font-weight:500;color:var(--muted);font-size:.9rem;margin-top:4px;letter-spacing:0}
-  .cmp-cell ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.95rem;color:var(--muted)}
-  .cmp-cell li{display:flex;gap:9px}
-  .cmp-cell li::before{content:"—";color:var(--brand);font-weight:700;flex:none}
-  .cmp-cell b{color:var(--ink)}
-  .cmp-mine{background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
-  .cmp-mine .price-line{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.15;margin-bottom:8px}
-  .cmp-mine .price-line small{font-size:.9rem;color:var(--muted);font-weight:600}
-  @media(max-width:860px){
-    .cmp-row{grid-template-columns:1fr}
-    .cmp-head{display:none}
-    .cmp-cell{padding:18px 20px}
-    .cmp-cell + .cmp-cell{border-left:0;border-top:1px dashed var(--line)}
-    .cmp-cell::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
-    .cmp-what::before{content:"";margin:0}
-    .cmp-mine::before{color:var(--brand)}
+  .stage:hover .stage-num{transform:rotate(-5deg) scale(1.06);border-color:var(--brand)}
+  .stage.final .stage-num{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+  .stage h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2;margin:4px 0 4px}
+  .stage .stage-range{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--brand);letter-spacing:.04em}
+  .stage .pain{color:var(--muted);margin:10px 0 0;font-size:.97rem}
+  .stage .pain b{color:var(--ink)}
+  .stage-detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;align-self:start}
+  .stage-detail .sd-label{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:8px}
+  .stage-detail .sd-svcs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .stage-detail .sd-svcs span{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700}
+  :root[data-theme="dark"] .stage-detail .sd-svcs span{color:var(--ink)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .stage-detail .sd-svcs span{color:var(--ink)}
   }
-  .structure{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-  .structure span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:600}
-  .structure span b{color:var(--good)}
-  .method-note{margin-top:20px;background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:18px 20px;color:var(--muted);font-size:.94rem;max-width:none}
-  .method-note b{color:var(--ink)}
-
-  /* scenario examples (labelled, no invented clients/metrics) */
-  .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:920px){.examples{grid-template-columns:1fr}}
-  .example{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:0}
-  .ex-tag{align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--signal-ink);background:var(--signal);border-radius:999px;padding:5px 12px}
-  .example h3{margin:16px 0 8px;font-size:1.2rem;letter-spacing:-.01em;line-height:1.25}
-  .example .scenario{margin:0;color:var(--muted);font-size:.96rem}
-  .example .delivery{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
-  .example .delivery b{display:block;font-size:.85rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:9px}
-  .example ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.94rem}
-  .example li{display:flex;gap:9px}
-  .example li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
-  .example .ex-price{margin-top:auto;padding-top:20px;font-weight:800}
-  .example .ex-price span{display:block;font-weight:500;color:var(--muted);font-size:.9rem;margin-top:2px}
-
-  .source-note{margin-top:18px;font-size:.86rem;color:var(--muted);max-width:62em}
-  .source-note a{color:var(--brand);font-weight:600}
-  .calc-note{margin-top:14px;font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
-
-  /* pacotes escalaveis por nivel e momento da empresa */
-  .scale{margin-top:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface)}
-  .scale-head,.scale-row{display:grid;grid-template-columns:1fr 1.15fr 1fr .85fr}
-  .scale-head{background:var(--surface-2);font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .scale-head>div,.scale-cell{padding:20px 22px;min-width:0}
-  .scale-row + .scale-row{border-top:1px solid var(--line)}
-  .scale-cell + .scale-cell{border-left:1px solid var(--line)}
-  .level{display:flex;align-items:flex-end;gap:2.5px;height:18px;margin-bottom:10px}
-  .level i{display:block;width:7px;border-radius:2px;background:var(--line)}
-  .level i.on{background:var(--brand)}
-  .level i:nth-child(1){height:6px}.level i:nth-child(2){height:10px}.level i:nth-child(3){height:14px}.level i:nth-child(4){height:18px}
-  .scale-cell .moment{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;line-height:1.25}
-  .scale-cell .desc{color:var(--muted);font-size:.92rem;margin-top:5px}
-  .scale-cell .pack{font-weight:800;line-height:1.3}
-  .scale-cell .scope{color:var(--muted);font-size:.92rem;margin-top:5px}
-  .scale-cell .gain{font-weight:800;font-size:1rem;color:var(--brand);line-height:1.3}
-  .scale-cell .gain-note{color:var(--muted);font-size:.86rem;margin-top:5px}
-  .scale-cell .invest{font-weight:900;font-size:1.18rem;letter-spacing:-.02em;line-height:1.2}
-  .scale-cell .vs{color:var(--good);font-size:.88rem;font-weight:600;margin-top:6px}
-  @media(max-width:860px){
-    .scale-head{display:none}
-    .scale-row{grid-template-columns:1fr}
-    .scale-cell{padding:16px 20px}
-    .scale-cell + .scale-cell{border-left:0;border-top:1px dashed var(--line)}
-    .scale-cell::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:9px}
-    .scale-cell.moment-cell::before{content:"";margin:0}
+  .stage-detail p{margin:0;font-size:.95rem;color:var(--muted)}
+  .stage-detail p b{color:var(--ink)}
+  .stage-detail .sd-next{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem}
+  .stage-detail .sd-next b{color:var(--good)}
+  @media(max-width:820px){
+    .stage{grid-template-columns:58px minmax(0,1fr)}
+    .stage-detail{grid-column:1 / -1}
   }
-  .scale-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-  @media(max-width:920px){.scale-rules{grid-template-columns:1fr}}
-  .scale-rule{border:1px dashed var(--line);border-radius:var(--radius);padding:22px;background:var(--surface)}
-  .scale-rule b{display:block;margin-bottom:7px;letter-spacing:-.01em}
-  .scale-rule p{margin:0;color:var(--muted);font-size:.94rem}
-  .scale-rule .mono{color:var(--brand);font-weight:600}
 
-  /* limits + process */
+  /* limites e regras */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:860px){.split{grid-template-columns:1fr}}
   .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
@@ -340,7 +336,7 @@
   .box li span{color:var(--muted)}
   .box li b{font-weight:700}
 
-  .faq h3{font-size:1.45rem;letter-spacing:-.02em;margin:10px 0 8px}
+  /* faq */
   .faq details{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
   .faq summary::-webkit-details-marker{display:none}
@@ -349,12 +345,12 @@
   .faq details p{margin:0 4px 22px;color:var(--muted);max-width:46em}
 
   /* CTA */
-  .cta{background:var(--brand);color:var(--brand-ink);border-radius:32px;padding:clamp(36px,6vw,72px);text-align:left;position:relative;overflow:hidden}
+  .cta{background:var(--brand);color:var(--brand-ink);border-radius:32px;padding:clamp(36px,6vw,72px);position:relative;overflow:hidden}
   .cta::before,.cta::after{content:"";position:absolute;border:2px solid color-mix(in srgb,var(--brand-ink) 22%,transparent);border-radius:50%}
   .cta::before{width:340px;height:340px;right:-110px;top:-150px}
   .cta::after{width:200px;height:200px;right:60px;bottom:-130px}
   .cta h2{color:var(--brand-ink);margin-top:0;max-width:16em;position:relative;z-index:1}
-  .cta p{color:color-mix(in srgb,var(--brand-ink) 82%,transparent);max-width:38em;font-size:1.06rem;position:relative;z-index:1}
+  .cta p{color:color-mix(in srgb,var(--brand-ink) 84%,transparent);max-width:38em;font-size:1.06rem;position:relative;z-index:1}
   .cta .btn{background:var(--signal);color:var(--signal-ink);position:relative;z-index:1;margin-top:12px}
   .cta .btn:hover{transform:translateY(-3px)}
 
@@ -365,7 +361,7 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
     html{scroll-behavior:auto}
-    .reveal,.check{opacity:1;transform:none}
+    .reveal{transform:none}
     h1 .hl::after{transform:scaleX(1)}
   }
 </style>
@@ -379,12 +375,10 @@
       <span>Mauricio Rodrigues<small>CONSULTORIA DE MARKETPLACES</small></span>
     </a>
     <nav aria-label="Seções">
-      <a href="#dores">O problema</a>
-      <a href="#pacotes">Pacotes</a>
-      <a href="#momento">Seu momento</a>
-      <a href="#mercado">Mercado</a>
-      <a href="#niveis">Níveis</a>
-      <a href="#exemplos">Exemplos</a>
+      <a href="#descobrir">Descobrir meu plano</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#jornada">Jornada</a>
+      <a href="#duvidas">Dúvidas</a>
       <a class="nav-cta" href="#contato">Contato</a>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
     </nav>
@@ -393,582 +387,479 @@
 
 <main id="topo">
 
-  <!-- HERO: uma frase, uma ação -->
+  <!-- HERO -->
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker">Mercado Livre · Shopee · Marketplaces</span>
-        <h1>Sua loja no marketplace, <span class="hl">organizada para vender.</span></h1>
-        <p class="lead">Consultoria em degraus para quem está começando no online ou já vende de forma desorganizada: primeiro o diagnóstico, depois a direção, depois a operação do canal — cada passo com entrega e preço fechados.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#pacotes">Ver os pacotes <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ, direto com o especialista — sem camada de agência no meio.</p>
+    <div class="wrap">
+      <span class="kicker">Mercado Livre · Shopee · Marketplaces</span>
+      <h1>Em que ponto da jornada <span class="hl">sua loja está?</span></h1>
+      <p class="lead">Responda algumas perguntas só clicando nas opções. Você descobre sua posição na jornada — da operação inicial ao milhão em vendas — e o plano que se encaixa no seu momento, com escopo, limites e preço fechados.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#descobrir">Descobrir meu plano <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#servicos">Ver todos os serviços</a>
       </div>
+      <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ, direto com o especialista — sem camada de agência no meio.</p>
 
-      <div class="panel" id="panel" aria-label="Exemplo ilustrativo de um diagnóstico de anúncio">
-        <div class="panel-head">
-          <strong>Diagnóstico de anúncio</strong>
-          <span class="mono">EXEMPLO ILUSTRATIVO</span>
+      <div class="journey-strip" aria-label="Etapas da jornada da operação">
+        <div class="js-head">
+          <strong>A jornada da operação</strong>
+          <span>Da loja inicial ao milhão / mês</span>
         </div>
-        <div class="listing">
-          <div class="thumb">FOTO PRINCIPAL</div>
-        </div>
-        <div class="check">
-          <span class="tick" aria-hidden="true">✓</span>
-          <div><b>Título e busca</b><span>Palavras que o cliente digita, na ordem certa</span></div>
-          <span class="val">SEO</span>
-        </div>
-        <div class="check">
-          <span class="tick" aria-hidden="true">✓</span>
-          <div><b>Preço com margem</b><span>Comissão, frete e custo dentro da conta</span></div>
-          <span class="val">R$ / un.</span>
-        </div>
-        <div class="check">
-          <span class="tick" aria-hidden="true">✓</span>
-          <div><b>Catálogo completo</b><span>Produtos que faltam e anúncios duplicados</span></div>
-          <span class="val">SKUs</span>
-        </div>
-        <div class="check">
-          <span class="tick" aria-hidden="true">✓</span>
-          <div><b>Reputação e concorrência</b><span>Onde você perde para quem vende o mesmo</span></div>
-          <span class="val">Posição</span>
-        </div>
-        <div class="panel-foot">
-          <span>Entrega: documento + reunião</span>
-          <span class="mono">PLANO PRIORIZADO</span>
+        <div class="js-track">
+          <div class="js-step"><b>Ainda não vende</b><span>conta e primeiros produtos no ar</span></div>
+          <div class="js-step"><b>Primeiras vendas</b><span>até R$ 10 mil/mês</span></div>
+          <div class="js-step"><b>Vendendo desorganizado</b><span>R$ 10 mil a R$ 30 mil/mês</span></div>
+          <div class="js-step"><b>Com equipe, sem direção</b><span>R$ 30 mil a R$ 100 mil/mês</span></div>
+          <div class="js-step"><b>Delegando um canal</b><span>R$ 100 mil a R$ 300 mil/mês</span></div>
+          <div class="js-step"><b>Multicanal</b><span>R$ 300 mil a R$ 1 milhão/mês</span></div>
+          <div class="js-step"><b>Acima do milhão</b><span>escala com margem e processo</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker">
-      <span>Catálogo</span><b>·</b><span>Precificação com margem</span><b>·</b><span>Ads</span><b>·</b><span>Reputação</span><b>·</b><span>Conversão</span><b>·</b><span>ACOS / ROAS</span><b>·</b><span>Estoque e expedição</span><b>·</b><span>KPIs</span><b>·</b>
-    </div>
-  </div>
-
-  <!-- DORES -->
-  <section id="dores">
+  <!-- FLUXO INTERATIVO -->
+  <section id="descobrir" style="padding-top:clamp(20px,3vw,36px)">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">O problema</span>
-        <h2>Vender no marketplace não é postar produto e esperar.</h2>
-        <p>Três situações aparecem em quase toda loja que me procura. Se você reconhece alguma, já sabe por onde começar.</p>
+        <span class="kicker">Descubra seu plano</span>
+        <h2>Seis perguntas. Só clicar.</h2>
+        <p>Sem formulário, sem cadastro. Cada resposta aproxima a recomendação do seu momento real — e você pode voltar e mudar qualquer uma.</p>
       </div>
-      <div class="pains">
-        <article class="pain reveal">
-          <span class="num">01</span>
-          <h3>“Tenho produto bom, mas ninguém acha meu anúncio.”</h3>
-          <p>Catálogo incompleto, título sem as palavras da busca, foto que não explica o produto e loja sem estrutura. O cliente compra do concorrente que apareceu primeiro.</p>
-          <p class="fix"><b>Resposta:</b> diagnóstico completo do catálogo, títulos, fotos e concorrência direta.</p>
-        </article>
-        <article class="pain reveal">
-          <span class="num">02</span>
-          <h3>“Vendo, mas não sei se sobra margem.”</h3>
-          <p>Preço copiado do concorrente sem contar comissão, frete, taxa e custo. A venda entra, o caixa não fecha — e ninguém sabe qual produto dá lucro de verdade.</p>
-          <p class="fix"><b>Resposta:</b> precificação produto a produto, com a conta aberta na planilha.</p>
-        </article>
-        <article class="pain reveal">
-          <span class="num">03</span>
-          <h3>“A operação consome o dia e nada evolui.”</h3>
-          <p>Perguntas, estoque, expedição e Ads disputando atenção sem prioridade nem indicador. Sem leitura de métrica, cada semana repete o mesmo esforço.</p>
-          <p class="fix"><b>Resposta:</b> direção executiva com métricas — ou um especialista cuidando do canal.</p>
-        </article>
+
+      <div class="flow reveal" id="flow">
+        <div class="flow-progress" id="flowProgress" aria-hidden="true"></div>
+        <div class="flow-top">
+          <span class="flow-step-label" id="flowStepLabel">Pergunta 1 de 6</span>
+          <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
+        </div>
+        <div class="flow-stage" id="flowStage" aria-live="polite"></div>
+        <div class="flow-answers" id="flowAnswers" aria-label="Suas respostas até aqui"></div>
       </div>
     </div>
   </section>
 
-  <!-- PACOTES -->
-  <section id="pacotes" style="padding-top:0">
+  <!-- ABAS COM TODOS OS SERVIÇOS -->
+  <section id="servicos" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Pacotes de serviços</span>
-        <h2>Três degraus. Você sobe só quando fizer sentido.</h2>
-        <p>Cada pacote tem escopo, entrega e preço fechados antes de começar. Pedido fora do degrau contratado vira próximo degrau ou aditivo — nunca favor no mesmo valor, para nenhum dos dois lados sair perdendo.</p>
+        <span class="kicker">Todos os serviços</span>
+        <h2>Planos com escopo, limite e preço fechados.</h2>
+        <p>Cada serviço é limitado por canais, produtos, reuniões e quem executa. Pedido fora do pacote vira aditivo fechado ou o próximo serviço — nunca favor no mesmo valor, para nenhum dos dois lados sair perdendo.</p>
       </div>
 
-      <div class="pkgs">
-        <article class="pkg reveal">
-          <span class="step">Degrau 1 · Entender</span>
-          <h3>Diagnóstico completo + plano de ação</h3>
-          <p class="for">Para quem quer saber exatamente onde está perdendo venda — antes de gastar com execução.</p>
-          <div class="price">R$ 800 <small>· pagamento único</small></div>
-          <ul>
-            <li>Loja e página no Mercado Livre analisadas por fora, sem mexer na sua conta</li>
-            <li>Catálogo completo × produtos faltantes</li>
-            <li>Títulos, SEO, fotos e descrições</li>
-            <li>Preço, frete, comissão e margem por produto</li>
-            <li>Concorrência direta e reputação</li>
-            <li>Plano de ação com prioridade, responsável e prazo</li>
-            <li>Entrega em documento + reunião de apresentação</li>
-          </ul>
-          <p class="not"><b>Não inclui execução.</b> Você sai sabendo o que fazer, em que ordem — e pode executar com sua equipe ou seguir para o próximo degrau.</p>
-        </article>
-
-        <article class="pkg featured reveal">
-          <span class="badge">Direção sem operar</span>
-          <span class="step">Degrau 2 · Direcionar</span>
-          <h3>Análise executiva e acompanhamento</h3>
-          <p class="for">Para quem já tem equipe ou operação rodando e precisa de leitura de métrica e estratégia, não de mais um operador.</p>
-          <div class="price">R$ 1.500<small>/mês</small> <small>· ciclo mensal</small></div>
-          <p class="price-note">50% do diagnóstico abatido para quem fez o Degrau 1.</p>
-          <ul>
-            <li>Ciclo mensal de acompanhamento e análise das métricas do canal</li>
-            <li>Estratégia executiva para a sua equipe executar</li>
-            <li>Prioridades da semana com critério, não achismo</li>
-            <li>Leitura de conversão, Ads, reputação e margem</li>
-            <li>Reuniões de direção com decisões registradas</li>
-          </ul>
-          <p class="not"><b>Sem operar a conta.</b> Eu direciono e cobro o indicador; a execução fica com a sua equipe.</p>
-        </article>
-
-        <article class="pkg reveal">
-          <span class="step">Degrau 3 · Operar o canal</span>
-          <h3>Especialista por canal</h3>
-          <p class="for">Para quem quer o canal cuidado por um especialista, com remuneração ligada ao que o canal vende.</p>
-          <div class="price">R$ 800<small>/mês</small> <small>ou 10% das vendas</small></div>
-          <p class="price-note">Faixa inicial, começando em R$ 800 ou 10% — vale o maior dos dois, com virada em R$ 8.000 de vendas gerenciadas. Com volume maior, o percentual cai na revisão trimestral.</p>
-          <ul>
-            <li>Implantação e gestão no Mercado Livre e Shopee</li>
-            <li>Criação e otimização de anúncios e loja oficial</li>
-            <li>Precificação com margem e campanhas de Ads</li>
-            <li>Reputação, perguntas e atendimento acompanhados</li>
-            <li>Estoque e expedição acompanhados por indicador</li>
-            <li>Relatório mensal: vendas, conversão, ACOS, ROAS e margem</li>
-          </ul>
-          <p class="not"><b>Revisão a cada 3 meses</b>, com contrato mínimo de 3 meses. Percentual só sobre canais gerenciados, pedidos pagos e não cancelados.</p>
-        </article>
+      <div class="tabs reveal" role="tablist" aria-label="Categorias de serviços">
+        <button class="tab-btn" role="tab" id="tab-pontuais" aria-controls="panel-pontuais" aria-selected="true" type="button">Pontuais</button>
+        <button class="tab-btn" role="tab" id="tab-recorrentes" aria-controls="panel-recorrentes" aria-selected="false" type="button" tabindex="-1">Recorrentes</button>
+        <button class="tab-btn" role="tab" id="tab-jornada" aria-controls="panel-jornada" aria-selected="false" type="button" tabindex="-1">Jornada evolutiva</button>
       </div>
+
+      <!-- PONTUAIS -->
+      <div class="tab-panel" role="tabpanel" id="panel-pontuais" aria-labelledby="tab-pontuais">
+        <p class="tab-intro"><b>Serviços pontuais</b> resolvem um problema específico, com começo, entrega e fim. São a porta de entrada natural: você contrata um, vê o resultado e decide o próximo passo.</p>
+        <div class="svc-grid">
+
+          <article class="svc">
+            <span class="svc-tag">Pontual · Clareza rápida</span>
+            <h3>Sessão estratégica</h3>
+            <p class="svc-for">Para destravar uma dúvida específica antes de investir mais.</p>
+            <div class="price">R$ 290 <small>· sessão única</small></div>
+            <ul>
+              <li>1 reunião de até 2 horas</li>
+              <li>Revisão de até 5 anúncios ou de 1 tema: preço, Ads, reputação ou catálogo</li>
+              <li>Lista de correções em ordem de prioridade</li>
+            </ul>
+            <div class="limits">
+              <span>Até <b>5 anúncios</b></span><span><b>Sem</b> execução</span><span>Você executa</span>
+            </div>
+          </article>
+
+          <article class="svc highlight">
+            <span class="badge">Porta de entrada</span>
+            <span class="svc-tag">Pontual · Entender</span>
+            <h3>Diagnóstico completo + plano de ação</h3>
+            <p class="svc-for">Para saber exatamente onde você perde venda — antes de gastar com execução.</p>
+            <div class="price">R$ 890 <small>· pagamento único</small></div>
+            <ul>
+              <li>Catálogo, títulos, fotos, descrição e categoria analisados</li>
+              <li>Preço, comissão, frete, margem mínima e preço ideal por produto</li>
+              <li>Concorrência direta e reputação, perguntas e avaliações</li>
+              <li>Plano de 30 dias com prioridade, responsável e prazo</li>
+              <li>Reunião de apresentação da entrega</li>
+            </ul>
+            <div class="limits">
+              <span><b>1 canal</b></span><span>Até <b>30 produtos</b></span><span>Concorrência de até <b>5 produtos</b></span><span><b>Sem</b> execução</span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Pontual · Começar</span>
+            <h3>Implantação de loja</h3>
+            <p class="svc-for">Para colocar a loja de pé no canal, do jeito certo desde o primeiro anúncio.</p>
+            <div class="price">R$ 790 <small>· pagamento único</small></div>
+            <ul>
+              <li>Conta e página da loja organizadas</li>
+              <li>Título, foto principal, descrição e categoria padronizados</li>
+              <li>Planilha de cadastro e precificação entregue</li>
+              <li>Prazo de 10 dias úteis após receber fotos e dados</li>
+            </ul>
+            <div class="limits">
+              <span><b>1 canal</b></span><span>Até <b>10 produtos</b> publicados</span><span>Prazo <b>10 dias úteis</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Pontual · Começar forte</span>
+            <h3>Implantação completa</h3>
+            <p class="svc-for">Para entrar no canal com catálogo maior e rotina documentada.</p>
+            <div class="price">R$ 1.490 <small>· pagamento único</small></div>
+            <ul>
+              <li>Tudo da implantação de loja</li>
+              <li>Até 3 versões de anúncio por produto nos 10 produtos prioritários</li>
+              <li>Processo de rotina documentado para a operação seguir</li>
+              <li>Prazo de 30 dias</li>
+            </ul>
+            <div class="limits">
+              <span><b>1 canal</b></span><span>Até <b>30 produtos</b> publicados</span><span>Prazo <b>30 dias</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Pontual · Catálogo</span>
+            <h3>Pacote de anúncios</h3>
+            <p class="svc-for">Para criar ou corrigir anúncios em lote, com padrão de título e descrição.</p>
+            <div class="price">R$ 490 <small>· por lote</small></div>
+            <ul>
+              <li>Anúncios criados ou otimizados em lote</li>
+              <li>Título, atributos, foto principal orientada e descrição</li>
+              <li>Você fornece fotos, medidas e estoque</li>
+            </ul>
+            <div class="limits">
+              <span>Até <b>20 anúncios</b> por lote</span><span>Fotos e dados <b>do cliente</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Pontual · Margem</span>
+            <h3>Precificação de catálogo</h3>
+            <p class="svc-for">Para parar de copiar preço do concorrente e saber o que cada produto realmente rende.</p>
+            <div class="price">R$ 590 <small>· pagamento único</small></div>
+            <ul>
+              <li>Custo, embalagem, comissão, frete, imposto informado e margem na conta</li>
+              <li>Preço mínimo e preço ideal por produto, em planilha</li>
+              <li>A conta aberta, para você conferir cada número</li>
+            </ul>
+            <div class="limits">
+              <span>Até <b>30 produtos</b></span><span>Entrega em <b>planilha</b></span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- RECORRENTES -->
+      <div class="tab-panel" role="tabpanel" id="panel-recorrentes" aria-labelledby="tab-recorrentes" hidden>
+        <p class="tab-intro"><b>Serviços recorrentes</b> acompanham a operação mês a mês. A diferença entre eles é quem executa: você, sua equipe com direção, ou eu operando o canal.</p>
+        <div class="svc-grid">
+
+          <article class="svc">
+            <span class="svc-tag">Recorrente · Você executa</span>
+            <h3>Acompanhamento</h3>
+            <p class="svc-for">Para quem opera a própria loja e quer orientação com critério, sem andar no escuro.</p>
+            <div class="price">R$ 590<small>/mês</small></div>
+            <ul>
+              <li>Revisão de indicadores: vendas, conversão, visitas e reputação</li>
+              <li>Lista de prioridades da quinzena</li>
+              <li>Suporte por mensagem em horário comercial</li>
+            </ul>
+            <div class="limits">
+              <span><b>2 reuniões</b>/mês</span><span>Você executa, <b>eu oriento</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Recorrente · Sua equipe executa</span>
+            <h3>Assessoria executiva</h3>
+            <p class="svc-for">Para quem tem equipe rodando e precisa de direção, prioridade e leitura de margem.</p>
+            <div class="price">R$ 1.190<small>/mês</small></div>
+            <ul>
+              <li>Painel de indicadores e margem por produto</li>
+              <li>Prioridades semanais com responsável e prazo</li>
+              <li>Revisão de Ads e promoções</li>
+              <li>Relatório mensal curto, com decisões registradas</li>
+            </ul>
+            <div class="limits">
+              <span><b>4 reuniões</b>/mês</span><span>Equipe executa, <b>eu direciono</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Recorrente · Mídia</span>
+            <h3>Gestão de Ads</h3>
+            <p class="svc-for">Para anunciar com critério, sabendo quanto cada campanha devolve.</p>
+            <div class="price">R$ 690<small>/mês</small></div>
+            <ul>
+              <li>Criação e gestão de campanhas</li>
+              <li>Orçamento, palavras-chave e leitura de ACOS/ROAS</li>
+              <li>Relatório mensal de mídia</li>
+            </ul>
+            <div class="limits">
+              <span><b>1 canal</b></span><span>Verba de mídia <b>fora do valor</b></span>
+            </div>
+          </article>
+
+          <article class="svc highlight">
+            <span class="badge">Delegar o canal</span>
+            <span class="svc-tag">Recorrente · Eu opero</span>
+            <h3>Gestão de canal</h3>
+            <p class="svc-for">Para quem quer o canal cuidado por um especialista, sem virar operador da própria loja.</p>
+            <div class="price">a partir de R$ 990<small>/mês</small></div>
+            <ul>
+              <li>Anúncios, preço, promoções, Ads e reputação acompanhados</li>
+              <li>Relatório mensal com vendas, conversão e margem</li>
+              <li>Período inicial de 90 dias, com revisão de faixa ao final</li>
+            </ul>
+            <div class="limits">
+              <span><b>1 canal</b></span><span>Até <b>30 produtos ativos</b></span><span><b>2 reuniões</b>/mês</span><span>Estoque, expedição, fiscal e SAC <b>com você</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Recorrente · Crescimento</span>
+            <h3>Gestão de canal em crescimento</h3>
+            <p class="svc-for">Para canal que já vende volume e precisa de teste, leitura semanal e remuneração ligada ao resultado.</p>
+            <div class="price">R$ 1.490<small>/mês</small> <small>ou 5% das vendas do canal</small></div>
+            <p class="price-note">Vale o maior dos dois. Revisão de faixa a cada 3 meses.</p>
+            <ul>
+              <li>Tudo da gestão de canal</li>
+              <li>Testes de anúncio e leitura semanal</li>
+              <li>Prioridades ajustadas conforme o canal responde</li>
+            </ul>
+            <div class="limits">
+              <span><b>1 canal</b></span><span>Até <b>100 produtos ativos</b></span><span>Revisão <b>a cada 3 meses</b></span>
+            </div>
+          </article>
+
+          <article class="svc">
+            <span class="svc-tag">Recorrente · Escala</span>
+            <h3>Gestão multicanal</h3>
+            <p class="svc-for">Para operação em dois ou mais canais, com preço e margem enxergados de forma única.</p>
+            <div class="price">a partir de R$ 2.490<small>/mês</small> <small>· sob proposta</small></div>
+            <ul>
+              <li>Escopo definido por produtos, pedidos e reuniões</li>
+              <li>Preço e margem por canal, sem um canal sabotar o outro</li>
+              <li>Percentual menor conforme o volume cresce</li>
+            </ul>
+            <div class="limits">
+              <span><b>2 ou mais canais</b></span><span>Escopo <b>sob proposta</b></span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- JORNADA EVOLUTIVA -->
+      <div class="tab-panel" role="tabpanel" id="panel-jornada" aria-labelledby="tab-jornada" hidden>
+        <p class="tab-intro"><b>A jornada evolutiva</b> mostra como os serviços se encadeiam: cada etapa resolve a dor do momento e prepara a seguinte. Você não precisa contratar tudo de uma vez — sobe conforme a operação cresce.</p>
+        <div class="journey">
+
+          <div class="stage">
+            <div class="stage-num" aria-hidden="true">0</div>
+            <div>
+              <span class="stage-range">ATÉ R$ 0/MÊS</span>
+              <h3>Ainda não vende</h3>
+              <p class="pain"><b>Dor:</b> não sabe por onde começar — produto existe, loja não.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Sessão estratégica · R$ 290</span><span>Implantação de loja · R$ 790</span></div>
+              <p><b>Entrega:</b> conta no ar, primeiros produtos publicados, preço com margem.</p>
+              <p class="sd-next">Próximo passo natural: <b>diagnóstico após 30 dias de dados</b>.</p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num" aria-hidden="true">1</div>
+            <div>
+              <span class="stage-range">ATÉ R$ 10 MIL/MÊS</span>
+              <h3>Primeiras vendas</h3>
+              <p class="pain"><b>Dor:</b> vende pouco, anúncio fraco, preço sem margem.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Diagnóstico completo · R$ 890</span><span>Pacote de anúncios · R$ 490</span><span>Precificação · R$ 590</span></div>
+              <p><b>Entrega:</b> catálogo corrigido, preço mínimo e ideal, plano de 30 dias.</p>
+              <p class="sd-next">Próximo passo natural: <b>acompanhamento mensal</b>.</p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num" aria-hidden="true">2</div>
+            <div>
+              <span class="stage-range">R$ 10 MIL A R$ 30 MIL/MÊS</span>
+              <h3>Vendendo desorganizado</h3>
+              <p class="pain"><b>Dor:</b> cresce sem controle, Ads sem leitura, reputação oscilando.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Acompanhamento · R$ 590/mês</span><span>Gestão de Ads · R$ 690/mês</span></div>
+              <p><b>Entrega:</b> rotina semanal, indicadores acompanhados, campanha com critério.</p>
+              <p class="sd-next">Próximo passo natural: <b>assessoria executiva ou gestão de canal</b>.</p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num" aria-hidden="true">3</div>
+            <div>
+              <span class="stage-range">R$ 30 MIL A R$ 100 MIL/MÊS</span>
+              <h3>Com equipe, sem direção</h3>
+              <p class="pain"><b>Dor:</b> equipe executa sem prioridade, margem some na promoção.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Assessoria executiva · R$ 1.190/mês</span></div>
+              <p><b>Entrega:</b> prioridades semanais, margem por produto, reunião de decisão.</p>
+              <p class="sd-next">Próximo passo natural: <b>gestão de canal ou segundo canal</b>.</p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num" aria-hidden="true">4</div>
+            <div>
+              <span class="stage-range">R$ 100 MIL A R$ 300 MIL/MÊS</span>
+              <h3>Delegando um canal</h3>
+              <p class="pain"><b>Dor:</b> dono virou operador, o canal depende dele para tudo.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Gestão em crescimento · R$ 1.490/mês ou 5%</span></div>
+              <p><b>Entrega:</b> canal operado com relatório e testes de anúncio, dono fora da rotina.</p>
+              <p class="sd-next">Próximo passo natural: <b>gestão multicanal</b>.</p>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-num" aria-hidden="true">5</div>
+            <div>
+              <span class="stage-range">R$ 300 MIL A R$ 1 MILHÃO/MÊS</span>
+              <h3>Multicanal</h3>
+              <p class="pain"><b>Dor:</b> canais brigam por preço e estoque, falta visão única da operação.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Gestão multicanal · a partir de R$ 2.490/mês</span><span>Precificação por canal</span></div>
+              <p><b>Entrega:</b> preço e margem por canal, prioridades entre canais, painel único.</p>
+              <p class="sd-next">Próximo passo natural: <b>operação completa sob proposta</b>.</p>
+            </div>
+          </div>
+
+          <div class="stage final">
+            <div class="stage-num" aria-hidden="true">6</div>
+            <div>
+              <span class="stage-range">ACIMA DE R$ 1 MILHÃO/MÊS</span>
+              <h3>Acima do milhão</h3>
+              <p class="pain"><b>Dor:</b> escalar mantendo margem, equipe e processo sob controle.</p>
+            </div>
+            <div class="stage-detail">
+              <span class="sd-label">Serviços desta etapa</span>
+              <div class="sd-svcs"><span>Operação completa · sob proposta</span><span>Direção executiva · sob proposta</span></div>
+              <p><b>Entrega:</b> governança de canais, metas e revisão trimestral, com percentual menor sobre volume maior.</p>
+              <p class="sd-next">Próximo passo natural: <b>revisão trimestral de metas e faixa</b>.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- CALCULADORA -->
-  <section style="padding-top:0" aria-labelledby="calc-title">
-    <div class="wrap">
-      <div class="calc reveal">
-        <div>
-          <span class="kicker">Transparência de preço</span>
-          <h3 id="calc-title">Quanto custa o Degrau 3 na sua loja?</h3>
-          <p>Arraste para o volume de vendas mensais do canal. Esta é a <strong>faixa inicial</strong>, começando em R$ 800/mês ou 10% das vendas gerenciadas — vale o maior dos dois. Conforme o volume sobe, o percentual cai: a faixa é revista a cada 3 meses e renegociada para baixo, sem tabela fixa prometida aqui.</p>
-          <p style="margin-top:22px">Vendas do canal: <span class="sales-read" id="salesRead">R$ 5.000/mês</span></p>
-          <input type="range" id="salesRange" min="0" max="40000" step="500" value="5000" aria-label="Vendas mensais do canal em reais">
-          <div class="range-scale"><span>R$ 0</span><span>R$ 8.000 · virada</span><span>R$ 40.000</span></div>
-        </div>
-        <div class="calc-out" aria-live="polite">
-          <span class="label">Investimento mensal</span>
-          <div class="calc-fee" id="feeOut">R$ 800<small>/mês</small></div>
-          <p class="calc-rule" id="feeRule">Vale o mínimo da faixa inicial: 10% de R$ 5.000 seriam R$ 500.</p>
-          <p class="calc-note">Simulação da faixa inicial. Em volumes maiores, o valor mostrado é o teto dessa faixa — o percentual efetivo é renegociado para baixo na revisão trimestral, conforme o volume real do canal.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MOMENTO -->
-  <section id="momento" style="padding-top:0">
-    <div class="wrap">
-      <div class="quiz">
-        <div class="sec-head reveal" style="margin-bottom:0">
-          <span class="kicker">Seu momento</span>
-          <h2>Em que ponto a sua loja está?</h2>
-          <p>Escolha a situação mais parecida com a sua. A recomendação é o degrau certo para começar — sem empurrar pacote maior do que você precisa.</p>
-        </div>
-        <div class="reveal">
-          <div class="opts" role="group" aria-label="Situação da sua loja">
-            <button class="opt" type="button" data-rec="0" aria-pressed="true">
-              <b>Estou começando ou quase não vendo</b>
-              <span>Produto existe, loja não está estruturada, anúncio não aparece.</span>
-            </button>
-            <button class="opt" type="button" data-rec="1" aria-pressed="false">
-              <b>Vendo, mas de forma desorganizada</b>
-              <span>Margem incerta, catálogo bagunçado, ninguém lê os números.</span>
-            </button>
-            <button class="opt" type="button" data-rec="2" aria-pressed="false">
-              <b>Tenho equipe, falta direção</b>
-              <span>A operação roda, mas sem estratégia nem prioridade clara.</span>
-            </button>
-            <button class="opt" type="button" data-rec="3" aria-pressed="false">
-              <b>Quero alguém cuidando do canal</b>
-              <span>Não tenho quem opere o marketplace com critério.</span>
-            </button>
-          </div>
-          <div class="quiz-result" id="quizResult" style="margin-top:16px" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MERCADO: comparacao profissional com evidencia publica -->
-  <section id="mercado" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Mercado e concorrência</span>
-        <h2>Mesmo nível de estrutura. Preço de especialista, não de agência.</h2>
-        <p>Comparação com propostas públicas reais do mercado, com fonte e data no fim da seção. Os valores daqui não baixaram para acompanhar ninguém: diagnóstico R$ 800, análise executiva R$ 1.500/mês e especialista R$ 800/mês ou 10% — escopo fechado, direto com quem executa, sem virar funcionário operacional da sua loja.</p>
-      </div>
-
-      <div class="compare reveal" role="table" aria-label="Comparação entre propostas de mercado e os pacotes de Mauricio Rodrigues">
-        <div class="cmp-row cmp-head" role="row">
-          <div class="cmp-cell" role="columnheader">O que você compara</div>
-          <div class="cmp-cell" role="columnheader">Mercado — propostas públicas</div>
-          <div class="cmp-cell cmp-mine" role="columnheader">Aqui — Mauricio Rodrigues</div>
-        </div>
-
-        <div class="cmp-row" role="row">
-          <div class="cmp-cell cmp-what" role="cell">Diagnóstico / estudo<span>Entender antes de gastar com execução</span></div>
-          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
-            <ul>
-              <li><div><b>Agrega, estudo de canal por módulos: R$ 1.200 a R$ 3.000</b> — Prateleira R$ 1.200 por site de venda, Concorrência mais R$ 800 por site, Dinheiro na mesa R$ 2.500 e Plano R$ 3.000.</div></li>
-              <li><div>Diagnóstico gratuito de consultoria de entrada, geralmente raso e feito para vender o contrato seguinte.</div></li>
-            </ul>
-          </div>
-          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
-            <div class="price-line">R$ 800 <small>· pagamento único</small></div>
-            <ul>
-              <li><div>Diagnóstico completo em um documento só: catálogo, títulos e SEO, fotos, preço com margem, concorrência e reputação.</div></li>
-              <li><div>Plano de ação priorizado, com responsável e prazo — seu, execute comigo ou não.</div></li>
-              <li><div>50% abatido na análise executiva para quem sobe de degrau.</div></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="cmp-row" role="row">
-          <div class="cmp-cell cmp-what" role="cell">Implantação / setup<span>Colocar a loja de pé no canal</span></div>
-          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
-            <ul>
-              <li><div><b>Goodds: setup a partir de R$ 2.997 por canal</b>, antes da gestão mensal começar.</div></li>
-            </ul>
-          </div>
-          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
-            <div class="price-line">Sem setup de R$ 2.997</div>
-            <ul>
-              <li><div>Implantação e gestão no Mercado Livre e Shopee dentro do Degrau 3, na faixa inicial de R$ 800/mês ou 10% das vendas gerenciadas.</div></li>
-              <li><div>Escopo fechado antes de começar: pedido fora do degrau vira próximo degrau ou aditivo, nunca favor.</div></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="cmp-row" role="row">
-          <div class="cmp-cell cmp-what" role="cell">Gestão mensal do canal<span>Quem cuida da loja todo mês</span></div>
-          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
-            <ul>
-              <li><div><b>Goodds: gestão a partir de R$ 2.997/mês</b>; operação completa (fullcommerce) a <b>R$ 7.997/mês</b>.</div></li>
-              <li><div><b>Faixas de agência de R$ 1.500 a R$ 20.000/mês</b>, conforme o volume de vendas, mais comissão em parte das propostas.</div></li>
-              <li><div><b>Agrega: loja oficial operada a partir de 5%</b> das vendas nos sites de venda, com implantação e prazo definidos em proposta.</div></li>
-              <li><div>Proposta pública de gestão encontrada na pesquisa: <b>1 loja por R$ 1.299/mês</b> ou modelo híbrido de <b>R$ 899/mês + 5%</b> de comissão.</div></li>
-            </ul>
-          </div>
-          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
-            <div class="price-line">R$ 800/mês <small>ou 10% · faixa inicial</small></div>
-            <ul>
-              <li><div>Especialista por canal abaixo da entrada das agências e da proposta de 1 loja — e sem setup.</div></li>
-              <li><div>Conforme o volume sobe, o percentual cai na revisão trimestral; a simulação da faixa inicial está na calculadora acima.</div></li>
-              <li><div>Quem já tem equipe pode ficar no Degrau 2: <b>análise executiva por R$ 1.500/mês</b>, direção e métrica sem operar a conta.</div></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="cmp-row" role="row">
-          <div class="cmp-cell cmp-what" role="cell">Estrutura e limites<span>O que sustenta a entrega</span></div>
-          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
-            <ul>
-              <li><div>Estrutura de agência: account manager e fila de atendimento entre você e quem executa.</div></li>
-              <li><div>Escopo genérico de “gestão completa”, que pode virar operação integral sem limite escrito.</div></li>
-            </ul>
-          </div>
-          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
-            <div class="price-line">Direto com o especialista</div>
-            <ul>
-              <li><div>Mesma estrutura de trabalho — catálogo, margem, Ads, reputação e relatório — sem camada no meio.</div></li>
-              <li><div>Limites escritos antes de assinar: especialista de canal, não funcionário operacional. O que entra e o que não entra está na próxima seção.</div></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="structure reveal" aria-label="Estrutura de trabalho incluída">
-        <span><b>✓</b> Catálogo e SEO</span>
-        <span><b>✓</b> Precificação com margem</span>
-        <span><b>✓</b> Ads com ACOS e ROAS</span>
-        <span><b>✓</b> Reputação acompanhada</span>
-        <span><b>✓</b> Relatório mensal</span>
-        <span><b>✓</b> Plano priorizado</span>
-        <span><b>✓</b> Escopo e preço fechados</span>
-      </div>
-
-      <p class="method-note reveal"><b>Como esta comparação foi montada:</b> investiguei propostas públicas de concorrentes com evidência (preço, escopo e fonte), entendi como cada modelo funciona e construí a versão adaptada ao modelo em degraus — sem copiar texto, marca ou código de ninguém. Onde o mercado cobra setup e mensalidade de agência, aqui a entrada é o diagnóstico de R$ 800 e a gestão começa em R$ 800/mês ou 10%.</p>
-
-      <p class="source-note">Fontes, consultadas em 16/12/2026 — valores de mercado mudam, confira na fonte antes de comparar: <a href="https://www.goodds.com.br/guias/assistente-ou-agencia-de-mercado-livre" target="_blank" rel="noopener">Goodds — setup a partir de R$ 2.997 por canal e gestão a partir de R$ 2.997/mês</a> (página atualizada em 15/12/2026); <a href="https://www.goodds.com.br/fullcommerce" target="_blank" rel="noopener">Goodds Fullcommerce — R$ 7.997/mês</a>; <a href="https://www.agrega.com.br/precos" target="_blank" rel="noopener">Agrega — estudo de canal por módulos de R$ 1.200 a R$ 3.000 e loja operada a partir de 5% das vendas</a> (página atualizada em 17/11/2026; detalhes dos módulos em <a href="https://www.agrega.com.br/estudo-de-canal" target="_blank" rel="noopener">Estudo de canal</a>); faixa de agência de R$ 1.500 a R$ 20.000 conforme o volume: levantamento da Mais Resultado citado pela Agrega (artigo original atualizado em 24/03/2026); <a href="https://copy-of-copy-of-transfor-pub8yq4.gamma.site/" target="_blank" rel="noopener">proposta pública de gestão — 1 loja por R$ 1.299/mês ou híbrido de R$ 899/mês + 5%</a> (sem data de atualização publicada na página).</p>
-    </div>
-  </section>
-
-  <!-- NIVEIS: pacotes escalaveis por nivel e momento da empresa -->
-  <section id="niveis" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Para cada momento da empresa</span>
-        <h2>Comece pelo que a loja precisa. Escale quando ela crescer.</h2>
-        <p>Você não precisa contratar o pacote maior para começar — nem trocar de fornecedor quando a operação evoluir. Cada nível resolve o problema daquele momento, com escopo e investimento fechados antes de começar, e o próximo passo já fica visível desde a primeira conversa.</p>
-      </div>
-
-      <div class="scale reveal" role="table" aria-label="Pacotes escaláveis por nível da empresa e momento da loja">
-        <div class="scale-head" role="row">
-          <div role="columnheader">Nível e momento da empresa</div>
-          <div role="columnheader">Pacote recomendado</div>
-          <div role="columnheader">O que muda para você</div>
-          <div role="columnheader">Investimento</div>
-        </div>
-
-        <div class="scale-row" role="row">
-          <div class="scale-cell moment-cell" role="cell">
-            <span class="level" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-            <div class="moment">Nível 1 · Começando</div>
-            <p class="desc">Empresa sem canal estruturado, ou com anúncio que não aparece na busca.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Pacote">
-            <div class="pack">Degrau 1 — Diagnóstico completo + plano de ação</div>
-            <p class="scope">Um canal em foco, documento e reunião de apresentação.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="O que muda para você">
-            <div class="gain">Clareza antes de gastar</div>
-            <p class="gain-note">Você descobre onde perde venda e em que ordem corrigir — e decide o próximo passo com número na mesa, sem compromisso de seguir.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Investimento">
-            <div class="invest">R$ 800 <small>único</small></div>
-            <p class="vs">Abaixo do estudo de canal de R$ 1.200 a R$ 3.000 da comparação acima.</p>
-          </div>
-        </div>
-
-        <div class="scale-row" role="row">
-          <div class="scale-cell moment-cell" role="cell">
-            <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
-            <div class="moment">Nível 2 · Vendendo desorganizado</div>
-            <p class="desc">Operação ativa, mas margem incerta, catálogo bagunçado e ninguém lendo os números.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Pacote">
-            <div class="pack">Diagnóstico → direção mensal, se fizer sentido</div>
-            <p class="scope">Primeiro o diagnóstico abre a conta produto a produto; depois, acompanhamento mensal das prioridades.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="O que muda para você">
-            <div class="gain">Margem sob controle</div>
-            <p class="gain-note">Você passa a saber qual produto dá lucro, qual preço sustenta a operação e o que corrigir primeiro a cada mês.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Investimento">
-            <div class="invest">R$ 800, depois R$ 1.500<small>/mês</small></div>
-            <p class="vs">50% do diagnóstico abatido na análise executiva — e sem setup de R$ 2.997 para começar.</p>
-          </div>
-        </div>
-
-        <div class="scale-row" role="row">
-          <div class="scale-cell moment-cell" role="cell">
-            <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
-            <div class="moment">Nível 3 · Com equipe, sem direção</div>
-            <p class="desc">Operação estruturada que roda, mas sem estratégia, prioridade nem leitura de indicador.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Pacote">
-            <div class="pack">Degrau 2 — Análise executiva e acompanhamento</div>
-            <p class="scope">Direção e cobrança do indicador, sem operar a conta. Sua equipe executa com critério.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="O que muda para você">
-            <div class="gain">Equipe com direção</div>
-            <p class="gain-note">Prioridades claras toda semana, decisões registradas e métricas acompanhadas — sem contratar um gestor em tempo integral.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Investimento">
-            <div class="invest">R$ 1.500<small>/mês</small></div>
-            <p class="vs">Abaixo dos R$ 2.997/mês de gestão de agência — aqui, direção executiva direta com o especialista.</p>
-          </div>
-        </div>
-
-        <div class="scale-row" role="row">
-          <div class="scale-cell moment-cell" role="cell">
-            <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
-            <div class="moment">Nível 4 · Delegando o canal</div>
-            <p class="desc">Empresa que quer um especialista dono do canal, sem contratar funcionário operacional.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Pacote">
-            <div class="pack">Degrau 3 — Especialista por canal</div>
-            <p class="scope">Implantação e gestão do canal, com relatório mensal e revisão de faixa a cada 3 meses.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="O que muda para você">
-            <div class="gain">Canal cuidado, custo ligado à venda</div>
-            <p class="gain-note">O marketplace sai da sua lista de preocupações e o investimento acompanha o que o canal vende — sem setup de agência.</p>
-          </div>
-          <div class="scale-cell" role="cell" data-label="Investimento">
-            <div class="invest">R$ 800<small>/mês</small> ou 10%</div>
-            <p class="vs">Abaixo da proposta de 1 loja por R$ 1.299/mês e da gestão de agência a partir de R$ 2.997/mês, sem setup.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="scale-rules">
-        <div class="scale-rule reveal">
-          <b>Sobe de degrau, não de contrato</b>
-          <p>Cada nível tem escopo e investimento fechados antes de começar. Você só avança quando o momento da empresa pedir — sem pacote maior do que precisa hoje.</p>
-        </div>
-        <div class="scale-rule reveal">
-          <b>Expansão sem surpresa</b>
-          <p>Canal adicional, catálogo maior ou frente nova entram como aditivo de escopo e valor fechados, aprovados por você antes de qualquer execução. Nada muda na fatura sem o seu aval.</p>
-        </div>
-        <div class="scale-rule reveal">
-          <b>Volume maior, percentual menor</b>
-          <p>No Degrau 3, conforme as vendas gerenciadas sobem, o percentual cai na revisão trimestral. A empresa cresce sem o custo do especialista crescer na mesma proporção.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXEMPLOS: cenarios e entregas, sem cliente ou metrica inventados -->
-  <section id="exemplos" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Exemplos de cenário e entrega</span>
-        <h2>Como o trabalho aparece na prática.</h2>
-        <p>Os três quadros abaixo são <strong>exemplos de cenário e de entrega</strong> — não são depoimentos, clientes reais nem resultados prometidos. Servem para você reconhecer a sua situação e saber exatamente o que recebe em cada degrau.</p>
-      </div>
-      <div class="examples">
-        <article class="example reveal">
-          <span class="ex-tag">Exemplo · cenário ilustrativo</span>
-          <h3>Loja começando no Mercado Livre</h3>
-          <p class="scenario">Produto existe, mas a loja não está estruturada: catálogo incompleto, anúncio que não aparece na busca e preço definido sem a conta da margem.</p>
-          <div class="delivery">
-            <b>Entrega do exemplo</b>
-            <ul>
-              <li>Documento de diagnóstico: catálogo × faltantes, títulos e SEO, fotos e concorrência direta</li>
-              <li>Preço, frete, comissão e margem abertos produto a produto</li>
-              <li>Plano de ação priorizado, com responsável e prazo, apresentado em reunião</li>
-            </ul>
-          </div>
-          <p class="ex-price">Degrau 1 — R$ 800 <span>pagamento único, sem execução incluída</span></p>
-        </article>
-
-        <article class="example reveal">
-          <span class="ex-tag">Exemplo · cenário ilustrativo</span>
-          <h3>Vendendo, mas sem saber a margem</h3>
-          <p class="scenario">A loja vende de forma desorganizada: preço copiado do concorrente, Ads sem leitura de ACOS e ROAS e ninguém sabe qual produto dá lucro.</p>
-          <div class="delivery">
-            <b>Entrega do exemplo</b>
-            <ul>
-              <li>Diagnóstico que abre a conta de cada produto e ordena as correções por impacto</li>
-              <li>Na sequência, ciclo mensal de direção: métricas lidas, prioridades da semana e decisões registradas</li>
-              <li>Sua equipe executa; a direção e a cobrança do indicador ficam com o especialista</li>
-            </ul>
-          </div>
-          <p class="ex-price">Degrau 1 → Degrau 2 — R$ 800, depois R$ 1.500/mês <span>com 50% do diagnóstico abatido na análise executiva</span></p>
-        </article>
-
-        <article class="example reveal">
-          <span class="ex-tag">Exemplo · cenário ilustrativo</span>
-          <h3>Canal sem dono na operação</h3>
-          <p class="scenario">Não há quem cuide do marketplace com critério: anúncios parados, reputação sem acompanhamento e campanhas rodando sem leitura.</p>
-          <div class="delivery">
-            <b>Entrega do exemplo</b>
-            <ul>
-              <li>Implantação e gestão do canal: anúncios, loja, precificação com margem e Ads</li>
-              <li>Reputação, perguntas, estoque e expedição acompanhados por indicador</li>
-              <li>Relatório mensal de vendas, conversão, ACOS, ROAS e margem</li>
-            </ul>
-          </div>
-          <p class="ex-price">Degrau 3 — R$ 800/mês ou 10% <span>faixa inicial, vale o maior dos dois; revisão a cada 3 meses</span></p>
-        </article>
-      </div>
-      <p class="source-note">Exemplos montados a partir dos escopos fechados dos pacotes acima. Nenhum nome, depoimento ou número de resultado foi inventado: quando houver cases reais autorizados, eles entram aqui com a fonte.</p>
-    </div>
-  </section>
-
-  <!-- LIMITES -->
-  <section style="padding-top:0">
+  <!-- LIMITES CLAROS -->
+  <section id="limites" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">Limites claros</span>
-        <h2>O que entra — e o que não entra.</h2>
-        <p>Especialista de canal não é funcionário operacional. Limite escrito antes protege a sua operação e a qualidade da entrega.</p>
+        <h2>Especialista de canal, não funcionário operacional.</h2>
+        <p>O que entra e o que não entra fica escrito antes de assinar. É isso que mantém o preço justo e a entrega sob controle — para os dois lados.</p>
       </div>
       <div class="split">
         <div class="box reveal">
-          <h3>Entra no trabalho</h3>
+          <h3>O que está dentro</h3>
           <ul class="yes">
-            <li><span class="ic" aria-hidden="true">✓</span><div><b>Catálogo e anúncios</b> <span>— estrutura, título, foto, descrição e SEO.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✓</span><div><b>Precificação com margem</b> <span>— comissão, frete e custo na conta.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✓</span><div><b>Ads e campanhas</b> <span>— com leitura de ACOS e ROAS.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✓</span><div><b>Indicadores</b> <span>— vendas, conversão, reputação e margem em relatório.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✓</span><div><b>Processo e controle</b> <span>— planilhas e rotina para a operação não depender de memória.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Catálogo, anúncios e SEO</b> <span>— títulos, fotos orientadas, descrição e categoria.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Precificação com margem</b> <span>— comissão, frete e custo dentro da conta, produto a produto.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Ads com leitura</b> <span>— campanhas acompanhadas por ACOS e ROAS, não por achismo.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Reputação e indicadores</b> <span>— vendas, conversão, visitas e avaliações acompanhados.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Relatório e prioridade</b> <span>— você sabe o que foi feito, o que mudou e o que vem depois.</span></div></li>
           </ul>
         </div>
         <div class="box reveal">
-          <h3>Não entra</h3>
+          <h3>O que fica fora</h3>
           <ul class="no">
-            <li><span class="ic" aria-hidden="true">✕</span><div><b>Embalar e postar pedidos</b> <span>— expedição física é da sua operação.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✕</span><div><b>Emitir nota fiscal</b> <span>— responsabilidade fiscal da sua empresa.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✕</span><div><b>Estoque físico</b> <span>— acompanho o indicador, não conto caixa.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✕</span><div><b>SAC integral</b> <span>— perguntas e reputação acompanhadas, atendimento completo é outro escopo.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✕</span><div><b>Garantia de vendas</b> <span>— ninguém sério garante. O que eu garanto é método, entrega e número na mesa.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Verba de Ads</b> <span>— o investimento em mídia é sempre seu, fora da mensalidade.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Estoque e expedição</b> <span>— acompanhados por indicador, operados pela sua estrutura.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Fiscal e SAC</b> <span>— emissão, impostos e atendimento ao cliente final ficam com você, salvo contrato específico.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Demanda fora do pacote</b> <span>— produto, canal ou tarefa além do limite vira aditivo fechado ou o próximo serviço.</span></div></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SOBRE + FAQ -->
-  <section style="padding-top:0">
+  <!-- DÚVIDAS -->
+  <section id="duvidas" style="padding-top:0">
     <div class="wrap">
-      <div class="split">
-        <div class="reveal">
-          <span class="kicker">Quem faz</span>
-          <h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Mauricio Rodrigues, analista de e-commerce e marketplaces.</h2>
-          <p style="color:var(--muted);max-width:36em">Baseado em São Bernardo do Campo/SP, com atuação prática em Mercado Livre: catálogo, Ads, estoque, expedição, SAC e KPIs, com Google Sheets, Drive e Notion como ferramentas de controle. A consultoria PJ nasce dessa operação real — não de teoria de curso.</p>
-          <p style="color:var(--muted);max-width:36em">O modelo em degraus existe por um motivo: cliente que está começando não precisa de contrato grande, precisa da próxima decisão certa, com preço conhecido antes de assinar.</p>
-        </div>
-        <div class="faq reveal">
-          <span class="kicker">Dúvidas</span>
-          <h3>Perguntas frequentes</h3>
-          <details>
-            <summary>Preciso dar acesso à minha conta no diagnóstico?</summary>
-            <p>Não. O diagnóstico é feito por fora, analisando loja, catálogo, anúncios e concorrência públicos. Acesso à operação só entra nos degraus seguintes, se você decidir seguir.</p>
-          </details>
-          <details>
-            <summary>E se eu fizer só o diagnóstico e executar sozinho?</summary>
-            <p>É um caminho válido e previsto. O documento e o plano são seus, com prioridade, responsável e prazo. Se depois quiser direção ou operação, 50% do diagnóstico é abatido na análise executiva.</p>
-          </details>
-          <details>
-            <summary>Como funciona o percentual do especialista?</summary>
-            <p>É a faixa inicial, começando em R$ 800/mês ou 10% das vendas gerenciadas — vale o maior dos dois, com virada em R$ 8.000. Conforme o volume sobe, o percentual cai na revisão de faixa a cada 3 meses, sem tabela fixa prometida. O percentual incide só sobre canais gerenciados, pedidos pagos e não cancelados, com contrato mínimo de 3 meses.</p>
-          </details>
-          <details>
-            <summary>Por que o preço fica abaixo do de agência?</summary>
-            <p>Porque você contrata direto o especialista, sem setup, sem account manager e sem estrutura de agência embutida na mensalidade. O escopo de cada degrau é fechado antes de começar — e a comparação com propostas públicas do mercado, com fontes, está na seção <a href="#mercado" style="color:var(--brand);font-weight:600">Mercado</a>.</p>
-          </details>
-          <details>
-            <summary>Você atende quais canais?</summary>
-            <p>O foco principal é Mercado Livre, com implantação também em Shopee no Degrau 3. Começar por um canal bem feito rende mais do que espalhar esforço em todos ao mesmo tempo.</p>
-          </details>
-          <details>
-            <summary>Existe garantia de resultado?</summary>
-            <p>Não existe garantia de vendas — quem promete isso está vendendo ilusão. O compromisso aqui é escopo fechado, entrega documentada e indicador acompanhado para você decidir com número, não com esperança.</p>
-          </details>
-        </div>
+      <div class="sec-head reveal">
+        <span class="kicker">Dúvidas frequentes</span>
+        <h2>Antes de chamar, o essencial.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Não sei em que etapa estou. Por onde começo?</summary>
+          <p>Use o fluxo “Descubra seu plano” no topo da página: seis perguntas clicáveis mostram sua posição na jornada e o plano que se encaixa. Na dúvida entre dois serviços, o diagnóstico completo é a porta de entrada — ele qualifica o próximo passo com dados da sua operação, sem compromisso de seguir.</p>
+        </details>
+        <details>
+          <summary>Posso contratar só um serviço pontual, sem mensalidade?</summary>
+          <p>Pode. Sessão estratégica, diagnóstico, implantação, pacote de anúncios e precificação são serviços fechados, com entrega e fim. A mensalidade só entra se fizer sentido para o seu momento — e a implantação é sempre separada dela.</p>
+        </details>
+        <details>
+          <summary>Qual a diferença entre acompanhamento, assessoria e gestão?</summary>
+          <p>Quem executa. No acompanhamento (R$ 590/mês), você opera a loja e eu oriento. Na assessoria executiva (R$ 1.190/mês), sua equipe executa e eu direciono com indicadores e prioridades. Na gestão de canal (a partir de R$ 990/mês), eu opero o canal e entrego relatório mensal.</p>
+        </details>
+        <details>
+          <summary>Quando entra o percentual sobre vendas?</summary>
+          <p>Só quando eu opero o canal e consigo medir as vendas dele — hoje, na gestão de canal em crescimento: R$ 1.490/mês ou 5% das vendas do canal, o que for maior, com revisão de faixa a cada 3 meses. Conforme o volume sobe, o percentual cai.</p>
+        </details>
+        <details>
+          <summary>E se minha operação crescer além do limite do plano?</summary>
+          <p>Você sobe de etapa. Os planos são limitados por canais, produtos ativos, reuniões e quem executa; quando a operação passa do limite, o próximo serviço já está desenhado na jornada evolutiva — sem trocar de fornecedor nem renegociar do zero.</p>
+        </details>
+        <details>
+          <summary>Você atende quais canais?</summary>
+          <p>Foco principal em Mercado Livre, com atuação também em Shopee e outros marketplaces conforme a etapa da operação. O canal certo para o seu momento aparece no diagnóstico — não empurro canal que sua operação ainda não sustenta.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
+  <!-- CONTATO -->
   <section id="contato" style="padding-top:0">
     <div class="wrap">
       <div class="cta reveal">
-        <h2>Comece pelo degrau que a sua loja precisa hoje.</h2>
-        <p>Me chame no LinkedIn contando em que ponto a loja está: começando, vendendo desorganizado ou com equipe sem direção. A resposta já indica o degrau certo — sem empurrar pacote.</p>
+        <h2>Descobriu sua etapa? Vamos conversar sobre o próximo passo.</h2>
+        <p>Me chame no LinkedIn contando em que ponto sua operação está — ou só diga o plano que o fluxo recomendou. Respondo direto, sem robô e sem camada de agência no meio.</p>
         <a class="btn" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Falar com Mauricio no LinkedIn <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
+
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span><strong style="color:var(--ink)">Mauricio Rodrigues</strong> · Consultoria de marketplaces · São Bernardo do Campo/SP</span>
+    <span>Mauricio Rodrigues — Consultoria de Marketplaces · São Bernardo do Campo/SP · Atendimento PJ remoto</span>
     <span>
-      <a href="#pacotes">Pacotes</a> &nbsp;·&nbsp;
-      <a href="#niveis">Níveis</a> &nbsp;·&nbsp;
+      <a href="#descobrir">Descobrir meu plano</a> ·
+      <a href="#servicos">Serviços</a> ·
       <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
     </span>
   </div>
@@ -977,88 +868,380 @@
 <script>
 (function(){
   "use strict";
-  var root = document.documentElement;
 
-  /* theme toggle: default follows system, choice persists across reloads */
-  var btn = document.getElementById('themeBtn');
-  function systemDark(){ return window.matchMedia('(prefers-color-scheme: dark)').matches; }
-  btn.addEventListener('click', function(){
-    var current = root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
-    var next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+  /* ---------- tema claro / escuro ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  function currentTheme(){
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr) return attr;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('mr-theme', next); } catch (e) {}
   });
 
-  /* hero panel plays its checks when visible */
-  var panel = document.getElementById('panel');
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ panel.classList.add('play'); io.disconnect(); }
-      });
-    }, {threshold:.15});
-    io.observe(panel);
-
-    /* fallback: mesmo se o observador falhar, o card nunca fica parado */
-    setTimeout(function(){ panel.classList.add('play'); }, 900);
-  } else {
-    panel.classList.add('play');
+  /* ---------- abas de serviços ---------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function selectTab(btn, focus){
+    tabBtns.forEach(function(b){
+      var selected = b === btn;
+      b.setAttribute('aria-selected', selected ? 'true' : 'false');
+      b.tabIndex = selected ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !selected;
+    });
+    if (focus) btn.focus();
   }
-
-  /* ticker: duplicate content for a seamless loop */
-  var ticker = document.getElementById('ticker');
-  ticker.innerHTML += ticker.innerHTML;
-
-  /* fee calculator */
-  var range = document.getElementById('salesRange');
-  var salesRead = document.getElementById('salesRead');
-  var feeOut = document.getElementById('feeOut');
-  var feeRule = document.getElementById('feeRule');
-  function brl(n){ return 'R$ ' + n.toLocaleString('pt-BR'); }
-  function updateFee(){
-    var sales = Number(range.value);
-    var pct = Math.round(sales * 0.10);
-    var fee = Math.max(800, pct);
-    salesRead.textContent = brl(sales) + '/mês';
-    feeOut.innerHTML = brl(fee) + '<small>/mês</small>';
-    if (sales < 8000){
-      feeRule.textContent = 'Vale o mínimo da faixa inicial: 10% de ' + brl(sales) + ' seriam ' + brl(pct) + '.';
-    } else if (sales === 8000){
-      feeRule.textContent = 'Ponto de virada da faixa inicial: 10% de R$ 8.000 igualam o mínimo de R$ 800.';
-    } else {
-      feeRule.textContent = 'Na faixa inicial, 10% de ' + brl(sales) + ' seriam ' + brl(pct) + ' — teto da simulação. Com esse volume, o percentual cai na revisão trimestral.';
-    }
-  }
-  range.addEventListener('input', updateFee);
-  updateFee();
-
-  /* moment quiz */
-  var recs = [
-    { step:'Comece pelo Degrau 1', title:'Diagnóstico completo + plano de ação — R$ 800',
-      text:'Antes de investir em execução, você precisa saber o que falta no catálogo, onde o anúncio perde busca e qual preço sustenta margem. O diagnóstico entrega isso em documento, com plano priorizado.' },
-    { step:'Comece pelo Degrau 1', title:'Diagnóstico completo + plano de ação — R$ 800',
-      text:'Vender desorganizado costuma esconder margem negativa em parte do catálogo. O diagnóstico abre a conta produto a produto e ordena as correções por impacto.' },
-    { step:'Degrau 2 é o seu caso', title:'Análise executiva e acompanhamento — R$ 1.500/mês',
-      text:'Sua equipe executa; falta quem leia métrica, defina prioridade e cobre o indicador. Ciclo mensal de direção executiva, sem operar a conta — e com 50% do diagnóstico abatido se você passar por ele antes.' },
-    { step:'Degrau 3 é o seu caso', title:'Especialista por canal — R$ 800/mês ou 10%',
-      text:'O canal passa a ser cuidado por especialista, com remuneração ligada às vendas gerenciadas e relatório mensal de conversão, ACOS, ROAS e margem. Revisão de faixa a cada 3 meses.' }
-  ];
-  var result = document.getElementById('quizResult');
-  var opts = document.querySelectorAll('.opt');
-  function showRec(i){
-    var r = recs[i];
-    result.innerHTML = '<div class="swap"><span class="step">' + r.step + '</span>' +
-      '<h3>' + r.title + '</h3><p>' + r.text + '</p>' +
-      '<a class="btn btn-primary" href="#pacotes" style="min-height:48px">Ver o pacote <span class="arr" aria-hidden="true">→</span></a></div>';
-  }
-  opts.forEach(function(opt){
-    opt.addEventListener('click', function(){
-      opts.forEach(function(o){ o.setAttribute('aria-pressed','false'); });
-      opt.setAttribute('aria-pressed','true');
-      showRec(Number(opt.getAttribute('data-rec')));
+  tabBtns.forEach(function(btn, i){
+    btn.addEventListener('click', function(){ selectTab(btn, false); });
+    btn.addEventListener('keydown', function(ev){
+      var j = null;
+      if (ev.key === 'ArrowRight') j = (i + 1) % tabBtns.length;
+      if (ev.key === 'ArrowLeft') j = (i - 1 + tabBtns.length) % tabBtns.length;
+      if (ev.key === 'Home') j = 0;
+      if (ev.key === 'End') j = tabBtns.length - 1;
+      if (j !== null){ ev.preventDefault(); selectTab(tabBtns[j], true); }
     });
   });
-  showRec(0);
+  function openTab(id){
+    var btn = document.getElementById(id);
+    if (btn) selectTab(btn, false);
+  }
+
+  /* ---------- fluxo interativo ---------- */
+  var QUESTIONS = [
+    {
+      id: 'momento',
+      title: 'Como está sua operação hoje?',
+      hint: 'Escolha a frase mais parecida com a sua realidade agora.',
+      options: [
+        { value:'nao-vendo',   label:'Ainda não vendo online',        desc:'Tenho produto ou empresa, mas a loja no marketplace não existe ou não vende.' },
+        { value:'primeiras',   label:'Comecei a vender há pouco',     desc:'As primeiras vendas entraram, mas ainda é tudo muito inicial.' },
+        { value:'desorganizado', label:'Vendo, mas de forma desorganizada', desc:'Margem incerta, catálogo bagunçado, ninguém lê os números.' },
+        { value:'equipe',      label:'Tenho equipe, falta direção',   desc:'A operação roda, mas sem estratégia nem prioridade clara.' },
+        { value:'delegar',     label:'Quero delegar o canal',         desc:'Não tenho quem cuide do marketplace com critério — ou virei o operador.' },
+        { value:'multicanal',  label:'Já vendo em vários canais',     desc:'A operação cresceu e os canais precisam de visão única.' }
+      ]
+    },
+    {
+      id: 'faturamento',
+      title: 'Quanto a operação vende por mês, mais ou menos?',
+      hint: 'Valor aproximado dos canais online. Sem compromisso — é só para localizar sua etapa.',
+      options: [
+        { value:'0',        label:'Ainda não vende',              desc:'R$ 0/mês no online.' },
+        { value:'ate10',    label:'Até R$ 10 mil/mês',            desc:'Primeiras vendas acontecendo.' },
+        { value:'10a30',    label:'R$ 10 mil a R$ 30 mil/mês',    desc:'Vende todo mês, querendo organizar.' },
+        { value:'30a100',   label:'R$ 30 mil a R$ 100 mil/mês',   desc:'Operação com estrutura e equipe.' },
+        { value:'100a300',  label:'R$ 100 mil a R$ 300 mil/mês',  desc:'Canal relevante para a empresa.' },
+        { value:'300a1m',   label:'R$ 300 mil a R$ 1 milhão/mês', desc:'Operação multicanal em escala.' },
+        { value:'acima1m',  label:'Acima de R$ 1 milhão/mês',     desc:'Escala com margem e processo.' }
+      ]
+    },
+    {
+      id: 'canais',
+      title: 'Em quantos canais você vende hoje?',
+      hint: 'Mercado Livre, Shopee, Amazon, site próprio… conte os que estão ativos.',
+      options: [
+        { value:'nenhum',    label:'Nenhum ainda',              desc:'Vou começar do zero no online.' },
+        { value:'um',        label:'Um canal',                  desc:'Concentrado em um marketplace.' },
+        { value:'dois-mais', label:'Dois ou mais canais',       desc:'Já estou em mais de um lugar.' },
+        { value:'expandir',  label:'Um hoje, quero expandir',   desc:'O próximo passo é abrir outro canal.' }
+      ]
+    },
+    {
+      id: 'produtos',
+      title: 'Quantos produtos você tem (ou quer ter) anunciados?',
+      hint: 'Produtos ativos no catálogo, não variações de cor e tamanho.',
+      options: [
+        { value:'ate10',   label:'Até 10 produtos',    desc:'Catálogo enxuto, foco nos principais.' },
+        { value:'ate30',   label:'Até 30 produtos',    desc:'Linha principal completa.' },
+        { value:'ate100',  label:'Até 100 produtos',   desc:'Catálogo amplo, várias linhas.' },
+        { value:'mais100', label:'Mais de 100 produtos', desc:'Catálogo extenso, operação maior.' }
+      ]
+    },
+    {
+      id: 'equipe',
+      title: 'Quem toca a operação no dia a dia?',
+      hint: 'Isso define se você precisa de orientação, direção ou delegação.',
+      options: [
+        { value:'so-eu',  label:'Só eu',                       desc:'Faço tudo: anúncio, pergunta, expedição.' },
+        { value:'ajuda',  label:'Eu, com alguma ajuda',        desc:'Alguém ajuda nas tarefas, mas a decisão é minha.' },
+        { value:'equipe', label:'Tenho equipe que executa',    desc:'Pessoas dedicadas à operação online.' }
+      ]
+    },
+    {
+      id: 'executa',
+      title: 'E como você quer trabalhar comigo?',
+      hint: 'A última: quem deve executar o trabalho do canal?',
+      options: [
+        { value:'eu',      label:'Eu executo, você me orienta',        desc:'Quero aprender e manter a mão na operação.' },
+        { value:'equipe',  label:'Minha equipe executa, você direciona', desc:'Preciso de estratégia, prioridade e cobrança de indicador.' },
+        { value:'delegar', label:'Você opera o canal por mim',          desc:'Quero delegar e acompanhar por relatório.' }
+      ]
+    }
+  ];
+
+  var STAGES = [
+    { name:'Ainda não vende',        range:'até R$ 0/mês',                 next:'Diagnóstico completo, após 30 dias de dados da loja no ar.' },
+    { name:'Primeiras vendas',       range:'até R$ 10 mil/mês',            next:'Acompanhamento mensal (R$ 590/mês), para corrigir a rota todo mês.' },
+    { name:'Vendendo desorganizado', range:'R$ 10 mil a R$ 30 mil/mês',    next:'Assessoria executiva ou gestão de canal, conforme quem executa.' },
+    { name:'Com equipe, sem direção',range:'R$ 30 mil a R$ 100 mil/mês',   next:'Gestão de canal ou abertura do segundo canal.' },
+    { name:'Delegando um canal',     range:'R$ 100 mil a R$ 300 mil/mês',  next:'Gestão multicanal, quando o segundo canal entrar.' },
+    { name:'Multicanal',             range:'R$ 300 mil a R$ 1 milhão/mês', next:'Operação completa sob proposta, com governança de canais.' },
+    { name:'Acima do milhão',        range:'acima de R$ 1 milhão/mês',     next:'Revisão trimestral de metas, margem e faixa.' }
+  ];
+
+  var PLANS = {
+    sessao: {
+      tab:'tab-pontuais', tag:'Plano recomendado · Pontual',
+      name:'Sessão estratégica',
+      why:'Você está começando e quer executar por conta própria: uma sessão para sair com a lista de correções priorizada, sem contratar nada maior antes da hora.',
+      price:'R$ 290', priceNote:'sessão única',
+      items:['1 reunião de até 2 horas','Revisão de até 5 anúncios ou de 1 tema: preço, Ads, reputação ou catálogo','Lista de correções em ordem de prioridade'],
+      limits:['Até <b>5 anúncios</b>','<b>Sem</b> execução','Você executa']
+    },
+    implantacao: {
+      tab:'tab-pontuais', tag:'Plano recomendado · Pontual',
+      name:'Implantação de loja',
+      why:'Sua loja ainda não está no ar e o catálogo é enxuto: o passo certo é nascer organizada, com preço com margem desde o primeiro anúncio.',
+      price:'R$ 790', priceNote:'pagamento único',
+      items:['Conta e página da loja organizadas','Título, foto principal, descrição e categoria padronizados','Planilha de cadastro e precificação entregue','Prazo de 10 dias úteis após receber fotos e dados'],
+      limits:['<b>1 canal</b>','Até <b>10 produtos</b> publicados','Prazo <b>10 dias úteis</b>']
+    },
+    implantacaoCompleta: {
+      tab:'tab-pontuais', tag:'Plano recomendado · Pontual',
+      name:'Implantação completa',
+      why:'Você vai começar com um catálogo maior: entrar com até 30 produtos, versões de anúncio nos prioritários e rotina documentada evita retrabalho depois.',
+      price:'R$ 1.490', priceNote:'pagamento único',
+      items:['Tudo da implantação de loja','Até 3 versões de anúncio por produto nos 10 produtos prioritários','Processo de rotina documentado','Prazo de 30 dias'],
+      limits:['<b>1 canal</b>','Até <b>30 produtos</b> publicados','Prazo <b>30 dias</b>']
+    },
+    diagnostico: {
+      tab:'tab-pontuais', tag:'Plano recomendado · Pontual',
+      name:'Diagnóstico completo + plano de ação',
+      why:'Você já vende, mas ainda sem leitura clara de margem, catálogo e concorrência. O diagnóstico mostra onde perde venda e em que ordem corrigir — antes de gastar com mensalidade.',
+      price:'R$ 890', priceNote:'pagamento único',
+      items:['Catálogo, títulos, fotos, descrição e categoria analisados','Preço, comissão, frete, margem mínima e preço ideal por produto','Concorrência direta e reputação analisadas','Plano de 30 dias com prioridade, responsável e prazo','Reunião de apresentação da entrega'],
+      limits:['<b>1 canal</b>','Até <b>30 produtos</b>','<b>Sem</b> execução']
+    },
+    acompanhamento: {
+      tab:'tab-recorrentes', tag:'Plano recomendado · Recorrente',
+      name:'Acompanhamento',
+      why:'Você opera a loja e quer critério sem delegar: orientação quinzenal com indicadores e prioridades claras. Se Ads estiver sem leitura, a gestão de Ads (R$ 690/mês) entra como complemento.',
+      price:'R$ 590', priceNote:'/mês',
+      items:['Revisão de indicadores: vendas, conversão, visitas e reputação','Lista de prioridades da quinzena','Suporte por mensagem em horário comercial'],
+      limits:['<b>2 reuniões</b>/mês','Você executa, <b>eu oriento</b>']
+    },
+    assessoria: {
+      tab:'tab-recorrentes', tag:'Plano recomendado · Recorrente',
+      name:'Assessoria executiva',
+      why:'Sua operação já tem quem execute — o que falta é direção: prioridade semanal, margem por produto e decisão com indicador, sem eu operar a conta.',
+      price:'R$ 1.190', priceNote:'/mês',
+      items:['Painel de indicadores e margem por produto','Prioridades semanais com responsável e prazo','Revisão de Ads e promoções','Relatório mensal curto, com decisões registradas'],
+      limits:['<b>4 reuniões</b>/mês','Equipe executa, <b>eu direciono</b>']
+    },
+    gestaoCanal: {
+      tab:'tab-recorrentes', tag:'Plano recomendado · Recorrente',
+      name:'Gestão de canal',
+      why:'Você quer delegar: eu opero o canal — anúncios, preço, promoções, Ads e reputação — e você acompanha por relatório mensal.',
+      price:'a partir de R$ 990', priceNote:'/mês',
+      items:['Anúncios, preço, promoções, Ads e reputação acompanhados','Relatório mensal com vendas, conversão e margem','Período inicial de 90 dias, com revisão de faixa ao final'],
+      limits:['<b>1 canal</b>','Até <b>30 produtos ativos</b>','<b>2 reuniões</b>/mês','Estoque, expedição, fiscal e SAC <b>com você</b>']
+    },
+    gestaoCrescimento: {
+      tab:'tab-recorrentes', tag:'Plano recomendado · Recorrente',
+      name:'Gestão de canal em crescimento',
+      why:'Seu canal já vende volume e pede operação com teste e leitura semanal — com remuneração ligada ao que o canal vende.',
+      price:'R$ 1.490', priceNote:'/mês ou 5% das vendas do canal, o maior dos dois',
+      items:['Tudo da gestão de canal','Testes de anúncio e leitura semanal','Revisão de faixa a cada 3 meses'],
+      limits:['<b>1 canal</b>','Até <b>100 produtos ativos</b>','Revisão <b>a cada 3 meses</b>']
+    },
+    multicanal: {
+      tab:'tab-recorrentes', tag:'Plano recomendado · Recorrente',
+      name:'Gestão multicanal',
+      why:'Com mais de um canal ativo, o risco é um canal sabotar o outro em preço e estoque. A gestão multicanal enxerga preço e margem de forma única.',
+      price:'a partir de R$ 2.490', priceNote:'/mês · sob proposta',
+      items:['Escopo definido por produtos, pedidos e reuniões','Preço e margem por canal, com prioridades entre canais','Percentual menor conforme o volume cresce'],
+      limits:['<b>2 ou mais canais</b>','Escopo <b>sob proposta</b>']
+    },
+    operacaoCompleta: {
+      tab:'tab-jornada', tag:'Plano recomendado · Sob proposta',
+      name:'Operação completa / direção executiva',
+      why:'Acima de R$ 1 milhão/mês, o trabalho é governança: metas, margem, equipe e processo. O escopo é desenhado sob proposta, com percentual menor sobre volume maior.',
+      price:'Sob proposta', priceNote:'escopo e faixa definidos com você',
+      items:['Governança de canais e metas','Revisão trimestral de margem e faixa','Direção executiva ou operação completa, conforme sua estrutura'],
+      limits:['Escopo <b>sob proposta</b>','Revisão <b>trimestral</b>']
+    }
+  };
+
+  function recommend(a){
+    var fatIndex = { '0':0, 'ate10':1, '10a30':2, '30a100':3, '100a300':4, '300a1m':5, 'acima1m':6 }[a.faturamento];
+    var etapa = fatIndex;
+    if (a.momento === 'nao-vendo' && etapa > 1) etapa = 1;
+    if (a.momento === 'multicanal' && a.canais === 'dois-mais' && etapa >= 3 && etapa < 5) etapa = 5;
+
+    var plan;
+    if (etapa === 0){
+      if (a.executa === 'eu') plan = PLANS.sessao;
+      else if (a.produtos === 'ate10') plan = PLANS.implantacao;
+      else plan = PLANS.implantacaoCompleta;
+    } else if (etapa === 1){
+      plan = PLANS.diagnostico;
+    } else if (etapa === 2){
+      if (a.executa === 'delegar') plan = (a.produtos === 'ate100' || a.produtos === 'mais100') ? PLANS.gestaoCrescimento : PLANS.gestaoCanal;
+      else if (a.executa === 'equipe') plan = PLANS.assessoria;
+      else plan = PLANS.acompanhamento;
+    } else if (etapa === 3){
+      if (a.executa === 'delegar'){
+        if (a.canais === 'dois-mais') plan = PLANS.multicanal;
+        else plan = (a.produtos === 'ate10' || a.produtos === 'ate30') ? PLANS.gestaoCanal : PLANS.gestaoCrescimento;
+      } else plan = PLANS.assessoria;
+    } else if (etapa === 4){
+      if (a.executa === 'equipe') plan = PLANS.assessoria;
+      else if (a.canais === 'dois-mais' && a.executa === 'delegar') plan = PLANS.multicanal;
+      else plan = PLANS.gestaoCrescimento;
+    } else if (etapa === 5){
+      plan = PLANS.multicanal;
+    } else {
+      plan = PLANS.operacaoCompleta;
+    }
+    return { etapa: etapa, plan: plan };
+  }
+
+  var stage = document.getElementById('flowStage');
+  var progress = document.getElementById('flowProgress');
+  var stepLabel = document.getElementById('flowStepLabel');
+  var backBtn = document.getElementById('flowBack');
+  var answersBox = document.getElementById('flowAnswers');
+  var answers = {};
+  var step = 0;
+  var showingResult = false;
+  var TOTAL = QUESTIONS.length;
+
+  function renderChips(){
+    var html = '';
+    QUESTIONS.forEach(function(q){
+      if (answers[q.id]){
+        var opt = q.options.filter(function(o){ return o.value === answers[q.id]; })[0];
+        if (opt) html += '<span class="chip-answer"><i>✓</i>' + opt.label + '</span>';
+      }
+    });
+    answersBox.innerHTML = html;
+  }
+
+  function renderQuestion(direction, focusIt){
+    showingResult = false;
+    var q = QUESTIONS[step];
+    progress.style.width = ((step) / TOTAL * 100) + '%';
+    stepLabel.textContent = 'Pergunta ' + (step + 1) + ' de ' + TOTAL;
+    backBtn.hidden = step === 0;
+    backBtn.textContent = '← Voltar';
+
+    var letters = ['A','B','C','D','E','F','G'];
+    var opts = q.options.map(function(o, i){
+      var picked = answers[q.id] === o.value ? ' picked' : '';
+      return '<button type="button" class="opt' + picked + '" data-value="' + o.value + '">' +
+        '<span class="opt-ic" aria-hidden="true">' + letters[i] + '</span>' +
+        '<span><b>' + o.label + '</b><span class="desc">' + o.desc + '</span></span></button>';
+    }).join('');
+
+    stage.innerHTML =
+      '<div class="flow-q' + (direction === 'back' ? ' back' : '') + '">' +
+        '<h3 tabindex="-1" id="flowTitle">' + q.title + '</h3>' +
+        '<p class="hint">' + q.hint + '</p>' +
+        '<div class="opts" role="group" aria-label="' + q.title + '">' + opts + '</div>' +
+      '</div>';
+    renderChips();
+
+    Array.prototype.forEach.call(stage.querySelectorAll('.opt'), function(btn){
+      btn.addEventListener('click', function(){
+        answers[q.id] = btn.getAttribute('data-value');
+        btn.classList.add('picked');
+        window.setTimeout(function(){
+          if (step < TOTAL - 1){ step++; renderQuestion('fwd', true); }
+          else renderResult();
+        }, 240);
+      });
+    });
+
+    if (focusIt){
+      var title = document.getElementById('flowTitle');
+      if (title) title.focus({ preventScroll: true });
+    }
+  }
+
+  function renderResult(){
+    showingResult = true;
+    progress.style.width = '100%';
+    stepLabel.textContent = 'Sua posição na jornada';
+    backBtn.hidden = false;
+    backBtn.textContent = '← Voltar e ajustar respostas';
+
+    var rec = recommend(answers);
+    var st = STAGES[rec.etapa];
+    var plan = rec.plan;
+
+    var track = STAGES.map(function(s, i){
+      var cls = i < rec.etapa ? 'done' : (i === rec.etapa ? 'now' : '');
+      var you = i === rec.etapa ? '<span class="you">VOCÊ ESTÁ AQUI</span>' : '';
+      return '<div class="mini-step ' + cls + '">' +
+        '<span class="ball" aria-hidden="true">' + (i < rec.etapa ? '✓' : i) + '</span>' +
+        '<span class="ms-txt"><b>' + s.name + '</b>' + you + '<span>' + s.range + '</span></span></div>';
+    }).join('');
+
+    var items = plan.items.map(function(t){ return '<li>' + t + '</li>'; }).join('');
+    var limits = plan.limits.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+
+    stage.innerHTML =
+      '<div class="result"><div class="result-grid">' +
+        '<div>' +
+          '<span class="flow-step-label">Etapa ' + rec.etapa + ' de 6 · ' + st.range + '</span>' +
+          '<h3 tabindex="-1" id="flowTitle">Você está na etapa “' + st.name + '”.</h3>' +
+          '<p class="where">' + plan.why + '</p>' +
+          '<div class="mini-track" aria-label="Sua posição na jornada da operação">' + track + '</div>' +
+        '</div>' +
+        '<div class="plan-card">' +
+          '<span class="plan-tag">' + plan.tag + '</span>' +
+          '<h4>' + plan.name + '</h4>' +
+          '<div class="price">' + plan.price + ' <small>' + plan.priceNote + '</small></div>' +
+          '<ul>' + items + '</ul>' +
+          '<div class="limits">' + limits + '</div>' +
+          '<div class="next-step"><span class="ns-label">Próximo passo natural</span>' + st.next + '</div>' +
+          '<div class="result-actions">' +
+            '<a class="btn btn-primary" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Quero este plano <span class="arr" aria-hidden="true">→</span></a>' +
+            '<button class="btn btn-ghost" type="button" id="seeInTabs">Ver nas abas de serviços</button>' +
+            '<button class="btn btn-ghost" type="button" id="restartFlow">Refazer</button>' +
+          '</div>' +
+        '</div>' +
+      '</div></div>';
+    renderChips();
+
+    document.getElementById('seeInTabs').addEventListener('click', function(){
+      openTab(plan.tab);
+      document.getElementById('servicos').scrollIntoView({ behavior:'smooth' });
+    });
+    document.getElementById('restartFlow').addEventListener('click', function(){
+      answers = {};
+      step = 0;
+      renderQuestion('back', true);
+    });
+
+    var title = document.getElementById('flowTitle');
+    if (title) title.focus({ preventScroll: true });
+  }
+
+  backBtn.addEventListener('click', function(){
+    if (showingResult){
+      step = TOTAL - 1;
+      renderQuestion('back', true);
+    } else if (step > 0){
+      step--;
+      renderQuestion('back', true);
+    }
+  });
+
+  renderQuestion('fwd', false);
 })();
 </script>
 </body>
