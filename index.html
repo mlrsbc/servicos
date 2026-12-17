@@ -157,7 +157,6 @@
   }
   .flow::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--surface-2)}
   .flow-progress{position:absolute;top:0;left:0;height:5px;background:var(--signal);width:0;transition:width .6s var(--ease);z-index:1}
-  .flow-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
   .flow-step-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700}
   .flow-back{
     background:none;border:none;font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);
@@ -332,6 +331,148 @@
   .faq details[open] summary::after{transform:rotate(45deg);background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
   .faq details p{margin:0 4px 22px;color:var(--muted);max-width:46em}
 
+  /* ---------- case ---------- */
+  #experiencia .sec-head p b{color:var(--ink)}
+  .case-resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+  @media(max-width:860px){.case-resumo{grid-template-columns:1fr}}
+  .case-resumo .box{padding:24px}
+  .case-resumo .box h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+  .case-resumo .box h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none}
+  .case-resumo .box p{margin:0;color:var(--muted);font-size:.97rem}
+  .case-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:10px}
+  @media(max-width:860px){.case-kpis{grid-template-columns:repeat(2,1fr)}}
+  .case-kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}
+  .case-kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--signal)}
+  .case-kpi b{display:block;font-size:clamp(1.35rem,2.6vw,1.9rem);letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+  .case-kpi span{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
+  .case-note{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+  .case-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  @media(max-width:960px){.case-grid{grid-template-columns:1fr}}
+  .case-chart{background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:clamp(22px,3.5vw,34px);margin:0}
+  .case-chart h3,.case-rep h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
+  .case-chart .case-sub,.case-rep .case-sub{color:var(--muted);font-size:.95rem;margin:0 0 24px;max-width:38em}
+  .abc{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+  .abc-row{display:grid;grid-template-columns:150px minmax(0,1fr) 128px;gap:6px 16px;align-items:center}
+  .abc-label b{display:block;font-size:1rem;line-height:1.25}
+  .abc-label span{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:2px}
+  .abc-track{height:36px;border:2px solid var(--ink);border-radius:8px;background:var(--surface-2);overflow:hidden}
+  .abc-fill{height:100%;width:var(--w);min-width:14px;transform-origin:left center}
+  .abc-a{background:var(--signal)}
+  .abc-b{background:var(--ink)}
+  .abc-c{background:repeating-linear-gradient(45deg,var(--muted) 0 6px,transparent 6px 12px)}
+  @supports (animation-timeline: view()){
+    .abc-fill,.conc-fill{animation:barGrow linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+  .abc-value{text-align:right}
+  .abc-value b{display:block;font-size:1.3rem;letter-spacing:-.02em;line-height:1.1}
+  .abc-value span{display:block;color:var(--muted);font-size:.84rem;margin-top:2px;white-space:nowrap}
+  @media(max-width:640px){
+    .abc-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "bar bar";gap:8px 12px}
+    .abc-label{grid-area:label}
+    .abc-value{grid-area:value}
+    .abc-track{grid-area:bar;height:32px}
+    .case-kpi{padding:18px}
+    .case-kpi b{font-size:1.28rem}
+  }
+  .conc{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+  .conc h4{font-size:1.02rem;letter-spacing:-.01em;margin:0 0 6px}
+  .conc p{color:var(--muted);font-size:.94rem;margin:0 0 16px;max-width:38em}
+  .conc p b{color:var(--ink)}
+  .conc-bar{display:flex;height:46px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+  .conc-fill{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.98rem;transform-origin:left center;min-width:0}
+  .conc-top{width:33.27%;background:var(--signal);color:var(--signal-ink)}
+  .conc-rest{width:66.73%;background:var(--ink);color:var(--bg)}
+  .conc-legend{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:12px;font-size:.9rem;color:var(--muted)}
+  .conc-legend b{color:var(--ink)}
+  .conc-legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .conc-legend .sw-top{background:var(--signal)}
+  .conc-legend .sw-rest{background:var(--ink)}
+  .case-chart figcaption{color:var(--muted);font-size:.86rem;margin-top:20px}
+  .case-rep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3.5vw,34px);display:flex;flex-direction:column}
+  .rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:420px){.rep-grid{grid-template-columns:1fr}}
+  .rep{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .rep b{display:block;font-size:1.65rem;letter-spacing:-.03em;line-height:1.1}
+  .rep span{display:block;color:var(--muted);font-size:.9rem;margin:5px 0 12px}
+  .rep .rep-status{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+  .rep .ok{background:var(--signal);color:var(--signal-ink)}
+  .rep .warn{background:var(--brand);color:var(--brand-ink);box-shadow:inset 0 -3px 0 var(--signal)}
+  .case-rep .case-note{margin:18px 0 0}
+  .case-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.case-steps{grid-template-columns:1fr}}
+  .case-steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .case-steps .step-num{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--brand);color:var(--brand-ink);font-weight:800;box-shadow:inset 0 -4px 0 var(--signal);margin-bottom:16px}
+  .case-steps b{display:block;font-size:1.08rem;letter-spacing:-.01em;margin-bottom:6px}
+  .case-steps p{margin:0;color:var(--muted);font-size:.95rem}
+  .case-next{margin-top:18px;background:#111111;color:#ffffff;border:1px solid #2c2c2c;border-radius:16px;padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+  @media(max-width:860px){.case-next{grid-template-columns:1fr}}
+  .case-next h3{color:#ffffff;font-size:clamp(1.35rem,2.6vw,1.8rem);letter-spacing:-.024em;line-height:1.16;margin:0 0 10px}
+  .case-next h3::before{content:"";display:block;width:44px;height:6px;border-radius:3px;background:var(--signal);margin-bottom:18px}
+  .case-next p{color:#d8d8d2;margin:0;font-size:.98rem;max-width:42em}
+  .case-next .case-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .case-next .btn-signal{background:var(--signal);color:var(--signal-ink);box-shadow:inset 0 -4px 0 #ffffff}
+  .case-next .btn-signal:hover{transform:translateY(-3px)}
+  .case-next .btn-outline{background:transparent;border-color:#444440;color:#ffffff}
+  .case-next .btn-outline:hover{border-color:#ffffff;background:#1a1a1a}
+  
+
+
+  /* ---------- case: transformação de vendas ---------- */
+  .case-kpi small{display:block;color:var(--muted);font-size:.86rem;margin-top:8px;line-height:1.45}
+  .case-kpi small b{display:inline;font-size:inherit;letter-spacing:0;color:var(--ink)}
+  .transform-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:18px}
+  @media(max-width:960px){.transform-grid{grid-template-columns:1fr}}
+  .ba-group{margin-bottom:30px}
+  .ba-group:last-child{margin-bottom:4px}
+  .ba-group h4,.mix-group h4{font-size:1.02rem;letter-spacing:-.01em;margin:0 0 4px}
+  .ba-group>p,.mix-group>p{color:var(--muted);font-size:.93rem;margin:0 0 16px}
+  .ba-group>p b,.mix-group>p b{color:var(--ink)}
+  .ba-row{margin-bottom:14px}
+  .ba-row:last-child{margin-bottom:0}
+  .ba-meta{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:7px;font-size:.92rem}
+  .ba-meta span{color:var(--muted);font-weight:600}
+  .ba-meta b{font-size:1.08rem;letter-spacing:-.02em;white-space:nowrap}
+  .ba-track{height:30px;border:2px solid var(--ink);border-radius:8px;background:var(--surface-2);overflow:hidden}
+  .ba-fill{height:100%;width:var(--w);min-width:14px;transform-origin:left center}
+  .ba-before{background:repeating-linear-gradient(45deg,var(--muted) 0 6px,transparent 6px 12px)}
+  .ba-after{background:var(--signal)}
+  .ba-delta{display:inline-block;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:.82rem;border-radius:999px;padding:5px 12px;margin-top:14px;box-shadow:inset 0 -3px 0 var(--signal)}
+  .mix-group{margin-bottom:30px}
+  .mix-group:last-of-type{margin-bottom:8px}
+  .mix-row{display:grid;grid-template-columns:86px minmax(0,1fr) 58px;gap:12px;align-items:center;margin-bottom:12px}
+  .mix-row:last-child{margin-bottom:0}
+  .mix-row>span{color:var(--muted);font-size:.9rem;font-weight:600;white-space:nowrap}
+  .mix-row>b{text-align:right;font-size:1.08rem;letter-spacing:-.02em}
+  .mix-bar{display:flex;height:30px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--ink)}
+  .mix-fill{height:100%;width:var(--w);background:var(--signal);transform-origin:left center;flex:none}
+  .mix-fill.ads{background:#ffffff}
+  @media(max-width:480px){
+    .mix-row{grid-template-columns:74px minmax(0,1fr) 52px;gap:9px}
+    .mix-row>span{font-size:.82rem}
+  }
+  @supports (animation-timeline: view()){
+    .ba-fill,.mix-fill{animation:barGrow linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  }
+  .numbers{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3.5vw,34px);margin-bottom:18px}
+  .numbers h3{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 6px}
+  .numbers .case-sub{color:var(--muted);font-size:.95rem;margin:0 0 20px}
+  .numbers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}
+  @media(max-width:960px){.numbers-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.numbers-grid{grid-template-columns:1fr}}
+  .num-row{padding:15px 0;border-top:1px solid var(--line)}
+  .num-row span{display:block;color:var(--muted);font-size:.88rem;font-weight:600;margin-bottom:5px}
+  .num-row b{font-size:1.02rem;letter-spacing:-.01em;line-height:1.4}
+  .num-row b i{font-style:normal;color:var(--muted);font-weight:600}
+  .num-row .arr-y{display:inline-block;background:var(--signal);color:var(--signal-ink);border-radius:5px;padding:0 6px;font-weight:800;margin:0 2px}
+  .reading{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+  @media(max-width:860px){.reading{grid-template-columns:1fr}}
+  .reading .box{padding:24px}
+  .reading .box h3{font-size:1.08rem;margin:0 0 8px}
+  .reading .box h3::before{content:"";display:block;width:30px;height:5px;border-radius:3px;background:var(--signal);margin-bottom:14px}
+  .reading .box p{margin:0;color:var(--muted);font-size:.96rem}
+  .reading .box p b{color:var(--ink)}
+
   /* ---------- contato ---------- */
   .cta{background:#111111;color:#ffffff;border:1px solid #2c2c2c;border-radius:16px;padding:clamp(32px,5.5vw,64px);position:relative;overflow:hidden}
   .cta::before{content:"";position:absolute;width:16px;height:16px;background:var(--signal);border-radius:50%;right:clamp(24px,5vw,56px);top:clamp(24px,5vw,48px)}
@@ -368,57 +509,76 @@
   .foot-brand small{display:block;color:var(--muted);font-weight:500}
 
   /* ---------- questionário em uma tela ----------
-     Dimensões de referência: celular útil de cerca de 390x600-700px depois
-     das barras do navegador e computador a partir de 1024x700px. O cartão
-     usa a altura dinâmica da viewport (dvh) com respiro para o topo fixo;
-     em telas menores ou com texto ampliado ele cresce e a página rola,
-     sem cortar conteúdo. Alvos de toque de 44px ou mais, 8px ou mais
-     entre opções, campos de 52px com fonte de 16px. */
+     Ordem dentro do cartão: respostas amarelas compactas no topo, logo
+     abaixo a pergunta atual e as opções, e só no final uma faixa compacta
+     de rodapé com etapa, barra de progresso e Voltar. Assim respostas e
+     pergunta ficam sempre em vista, sem a linha de etapa empurrando o
+     conteúdo. O cartão usa a altura dinâmica da viewport (dvh) com respiro
+     para o topo fixo; em telas menores ou com texto ampliado ele cresce e
+     a página rola, sem cortar conteúdo. Alvos de toque de 44px ou mais,
+     8px ou mais entre opções, campos de 52px com fonte de 16px. */
   .hero{padding:clamp(36px,5.5vw,64px) 0 clamp(24px,3.5vw,40px)}
   .nav nav button.theme-btn{border:2px solid var(--ink);background:var(--surface-2);padding:0}
   #questionario{padding:12px 0 16px;scroll-margin-top:60px}
   .flow{padding:0;display:flex;flex-direction:column;min-height:min(720px,calc(100dvh - 92px))}
-  .flow-layout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 304px;min-height:0}
-  .flow-main{padding:clamp(20px,3.2vw,38px);display:flex;flex-direction:column;min-width:0}
-  .flow-top{margin-bottom:2px;min-height:42px}
-  .flow-stage{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px 0}
-  .flow-q,.result{margin:auto 0;width:100%}
-  .flow-q h3{margin:6px 0}
-  .flow-q .hint{margin-bottom:20px}
-  .opts{gap:10px}
-  .opt{min-height:62px;padding:14px 16px;align-items:center}
-  .field input,.field textarea{font-size:16px;min-height:52px}
-  .flow .btn{min-height:52px}
+  .flow::before{display:none}
+
+  /* respostas no topo: faixa compacta, some enquanto não há resposta */
   .flow-side{
-    background:var(--surface-2);border-left:1px solid var(--line);
-    padding:26px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;
+    background:var(--surface-2);border-bottom:1px solid var(--line);
+    padding:10px clamp(16px,3vw,28px);
+    display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0;
   }
-  .side-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem}
+  .flow:not(.has-answers) .flow-side{display:none}
+  .side-head{flex:none;display:flex;align-items:center}
   .side-count{
     background:var(--brand);color:var(--brand-ink);border-radius:999px;min-width:28px;height:28px;
-    display:grid;place-items:center;font-size:.85rem;padding:0 8px;flex:none;
+    display:grid;place-items:center;font-size:.85rem;font-weight:800;padding:0 8px;flex:none;
   }
-  .side-hint{color:var(--muted);font-size:.9rem;line-height:1.45;margin:0}
-  .side-empty{
-    color:var(--muted);font-size:.92rem;line-height:1.5;margin:2px 0 0;
-    border:1px dashed var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);
+  .side-title,.side-hint,.side-empty{display:none}
+  .flow-answers{
+    position:relative;flex:1;min-width:0;margin:0;
+    display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;
   }
-  .flow.has-answers .side-empty{display:none}
-  .flow-answers{margin-top:2px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;align-items:stretch}
   .chip-answer{
-    background:var(--signal);color:var(--signal-ink);border:2px solid #111111;border-radius:12px;
-    font:inherit;text-align:left;cursor:pointer;width:100%;min-height:50px;padding:8px 12px;
-    display:flex;align-items:center;gap:10px;
+    background:var(--signal);color:var(--signal-ink);border:2px solid #111111;border-radius:999px;
+    font:inherit;text-align:left;cursor:pointer;width:auto;max-width:100%;flex:none;min-height:44px;padding:6px 12px;
+    display:flex;align-items:center;gap:7px;
     transition:transform .25s var(--ease),box-shadow .25s var(--ease);
   }
   .chip-answer:hover{transform:translateY(-1px);box-shadow:0 10px 20px -14px rgba(17,17,17,.55)}
   .chip-answer:active{transform:translateY(0) scale(.99)}
   .chip-answer.is-current{box-shadow:inset 0 0 0 2px #111111}
-  .chip-main{flex:1;min-width:0}
-  .chip-q{display:block;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;opacity:.62;line-height:1.3}
-  .chip-v{display:block;font-weight:700;line-height:1.28;font-size:.96rem;overflow-wrap:anywhere}
-  .chip-edit{flex:none;font-weight:800;font-size:.95rem}
-  .result h3{margin:6px 0 8px}
+  .chip-main{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .chip-q{font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;opacity:.62;white-space:nowrap}
+  .chip-v{font-weight:700;line-height:1.25;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip-edit{flex:none;font-weight:800;font-size:.9rem}
+
+  /* pergunta e opções logo abaixo das respostas */
+  .flow-main{flex:1;padding:clamp(16px,2.6vw,28px) clamp(16px,3.2vw,38px);display:flex;flex-direction:column;min-width:0}
+  .flow-stage{flex:1;display:flex;flex-direction:column;min-height:0}
+  .flow-q,.result{margin:0;width:100%}
+  .flow-q h3{margin:2px 0 6px}
+  .flow-q .hint{margin-bottom:18px}
+  .opts{gap:10px}
+  .opt{min-height:62px;padding:14px 16px;align-items:center}
+  .field input,.field textarea{font-size:16px;min-height:52px}
+  .flow .btn{min-height:52px}
+
+  /* rodapé compacto: etapa, progresso e Voltar ao final das opções */
+  .flow-foot{
+    margin-top:auto;border-top:1px solid var(--line);
+    padding:4px clamp(16px,3vw,28px);
+    display:flex;align-items:center;gap:14px;min-height:52px;
+  }
+  .flow-step-label{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+  .flow-progress-track{
+    flex:1;min-width:32px;height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden;
+  }
+  .flow-progress{position:static;height:100%;background:var(--signal);width:0;border-radius:3px;transition:width .6s var(--ease)}
+  .flow-back{min-height:44px;padding:8px 2px;white-space:nowrap;flex:none}
+
+  .result h3{margin:2px 0 8px}
   .result .where{margin-bottom:16px}
   .plan-card{padding:clamp(20px,2.6vw,28px)}
   .plan-card ul{margin-top:16px;padding-top:14px;gap:8px}
@@ -427,9 +587,6 @@
   .result-actions{margin-top:18px}
   .result-actions .btn{min-height:50px}
 
-  @media(max-width:900px){
-    .flow-layout{grid-template-columns:minmax(0,1fr) 262px}
-  }
   @media(max-width:760px){
     .nav{min-height:60px;gap:2px}
     header .wrap{padding:0 10px}
@@ -442,27 +599,16 @@
     #questionario{padding:8px 0 12px;scroll-margin-top:60px}
     #questionario .wrap{padding:0 12px}
     .flow{border-radius:14px;min-height:calc(100dvh - 80px)}
-    .flow-layout{display:flex;flex-direction:column}
-    .flow-side{
-      order:-1;border-left:none;border-bottom:1px solid var(--line);
-      padding:8px 12px;flex-direction:row;align-items:center;gap:10px;
-    }
-    .flow:not(.has-answers) .flow-side{display:none}
-    .side-title,.side-hint,.side-empty{display:none}
-    .side-head{flex:none}
+    .flow-side{padding:8px 12px;gap:8px}
     .flow-answers{
-      flex:1;min-width:0;flex-direction:row;overflow-x:auto;gap:8px;margin:0;padding:2px;
+      flex-wrap:nowrap;overflow-x:auto;padding:2px;
       scrollbar-width:none;-webkit-overflow-scrolling:touch;
     }
     .flow-answers::-webkit-scrollbar{display:none}
-    .chip-answer{width:auto;flex:none;min-height:44px;padding:6px 11px;border-radius:999px;gap:7px}
+    .chip-answer{padding:6px 11px}
     .chip-q{display:none}
-    .chip-v{font-size:.86rem;white-space:nowrap;overflow-wrap:normal}
-    .flow-main{padding:12px 16px 14px;flex:1}
-    .flow-top{min-height:44px}
-    .flow-step-label{font-size:.72rem}
-    .flow-back{min-height:44px;padding:8px 2px}
-    .flow-stage{padding:4px 0 0}
+    .chip-v{font-size:.86rem}
+    .flow-main{padding:14px 16px 16px}
     .flow-q h3{font-size:1.38rem;line-height:1.18}
     .flow-q .hint{font-size:.92rem;margin-bottom:14px}
     .opts{grid-template-columns:1fr;gap:8px}
@@ -476,6 +622,8 @@
     .opts-many .opt span.desc{display:none}
     .field{margin-bottom:14px}
     .field input,.field textarea{padding:12px 14px}
+    .flow-foot{padding:2px 12px;gap:10px;min-height:50px}
+    .flow-step-label{font-size:.68rem}
     .result-grid{gap:20px}
     .result h3{font-size:1.42rem}
     .result .where{font-size:.96rem}
@@ -489,11 +637,88 @@
     .flow-q.many h3{font-size:1.26rem;line-height:1.15;margin-bottom:10px}
   }
   @media(min-width:761px) and (max-height:720px){
-    .flow-main{padding:18px 28px}
+    .flow-main{padding:14px 28px}
     .opt{min-height:56px;padding:11px 14px}
     .flow-q .hint{margin-bottom:14px}
-    .flow-side{padding:20px 18px}
-    .chip-answer{min-height:46px}
+    .flow-side{padding-top:8px;padding-bottom:8px}
+  }
+
+
+  /* ---------- divisão do site: quem atua + case 2 ---------- */
+  .quem-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:18px;align-items:stretch}
+  @media(max-width:860px){.quem-grid{grid-template-columns:1fr}}
+  .quem-card{background:#111111;color:#ffffff;border:1px solid #2c2c2c;border-radius:16px;padding:clamp(26px,4vw,40px);display:flex;flex-direction:column}
+  .quem-card .mr-logo{width:72px;height:72px;font-size:1.7rem;border-radius:12px;margin-bottom:24px}
+  .quem-card h3{color:#ffffff;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.024em;line-height:1.12;margin:0 0 8px}
+  .quem-card .quem-role{color:#d8d8d2;margin:0 0 24px;font-size:1rem}
+  .quem-meta{list-style:none;margin:auto 0 0;padding:20px 0 0;border-top:1px solid #333331;display:grid;gap:12px;font-size:.95rem;color:#d8d8d2}
+  .quem-meta b{color:#ffffff}
+  .quem-body{display:flex;flex-direction:column;gap:18px}
+  .quem-body>p{margin:0;color:var(--muted);font-size:1.04rem;max-width:44em}
+  .quem-body>p b{color:var(--ink)}
+  .specialty{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.specialty{grid-template-columns:1fr}}
+  .specialty .box{padding:24px}
+  .specialty .box h3{font-size:1.08rem;margin:0 0 8px}
+  .specialty .box h3::before{content:"";display:block;width:30px;height:5px;border-radius:3px;background:var(--signal);margin-bottom:14px}
+  .specialty .box p{margin:0;color:var(--muted);font-size:.96rem}
+  .specialty .box p b{color:var(--ink)}
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:640px){.work-grid{grid-template-columns:1fr}}
+  .work-grid .box{padding:24px}
+  .work-grid .box h3{font-size:1.02rem;margin:0 0 6px;display:flex;align-items:center;gap:9px}
+  .work-grid .box h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none}
+  .work-grid .box p{margin:0;color:var(--muted);font-size:.95rem}
+  .case-head{max-width:48em;margin:clamp(34px,5vw,54px) 0 clamp(24px,3.5vw,36px)}
+  .case-head:first-of-type{margin-top:0}
+  .case-title{font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.14;letter-spacing:-.024em;font-weight:800;margin:14px 0 12px}
+  .case-head p{color:var(--muted);font-size:1.03rem;margin:0}
+  .case-head p b{color:var(--ink)}
+  .case-divider{border:none;border-top:2px solid var(--ink);margin:clamp(44px,6vw,72px) 0 0;position:relative}
+  .count-chart{background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:clamp(22px,3.5vw,34px);margin-bottom:18px}
+  .count-chart h4{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 6px}
+  .count-chart .case-sub{color:var(--muted);font-size:.95rem;margin:0 0 24px;max-width:42em}
+  .count-row{display:grid;grid-template-columns:230px minmax(0,1fr) 56px;gap:6px 16px;align-items:center;margin-bottom:18px}
+  .count-row:last-of-type{margin-bottom:6px}
+  .count-label b{display:block;font-size:.98rem;line-height:1.3}
+  .count-label span{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:2px}
+  .count-track{height:34px;border:2px solid var(--ink);border-radius:8px;background:var(--surface-2);overflow:hidden}
+  .count-fill{height:100%;width:var(--w);min-width:14px;transform-origin:left center}
+  .count-shopee{background:var(--signal)}
+  .count-oficial{background:repeating-linear-gradient(45deg,var(--signal) 0 7px,#111111 7px 10px)}
+  .count-ml{background:var(--ink)}
+  .count-value{text-align:right;font-size:1.55rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .count-legend{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+  .count-legend b{color:var(--ink)}
+  .count-legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .count-legend .sw-shopee{background:var(--signal)}
+  .count-legend .sw-ml{background:var(--ink)}
+  @media(max-width:640px){
+    .count-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "bar bar";gap:8px 12px}
+    .count-label{grid-area:label}.count-value{grid-area:value}.count-track{grid-area:bar;height:30px}
+  }
+  @supports (animation-timeline: view()){
+    .count-fill{animation:barGrow linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  }
+  /* navegação com as seis áreas */
+  @media(max-width:980px){
+    .brandmark>span:last-child{display:none}
+    .nav nav button{padding:10px 8px;font-size:.88rem}
+  }
+  .case-kpi small b{white-space:normal}
+  @media(max-width:760px){
+    .nav{flex-wrap:wrap;min-height:0;padding:6px 0 4px;row-gap:2px}
+    .brandmark{order:1;min-height:40px;gap:10px}
+    .brandmark>span:last-child{display:block}
+    .nav nav{order:2;flex:1 1 100%;margin-left:0;width:100%;justify-content:space-between;gap:0}
+    .nav nav button[data-goto="inicio"]{display:block}
+    .nav nav button{flex:1 1 auto;padding:6px 3px;font-size:.72rem;line-height:1.15;white-space:normal;text-align:center;min-height:44px}
+    .nav nav button[data-goto="experiencia"]{flex:1.5 1 auto}
+    .nav nav button.nav-cta{padding:6px 8px;flex:none}
+    .nav nav button.theme-btn{flex:none;width:40px;height:40px;min-height:40px;padding:0}
+    section[id]{scroll-margin-top:118px}
+    #questionario{scroll-margin-top:106px}
+    .flow{min-height:calc(100dvh - 124px)}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -514,6 +739,8 @@
     </button>
     <nav aria-label="Seções do site">
       <button type="button" data-goto="inicio" aria-current="page">Início</button>
+      <button type="button" data-goto="quem-atua">Quem atua</button>
+      <button type="button" data-goto="experiencia">Experiência e cases</button>
       <button type="button" data-goto="questionario">Questionário</button>
       <button type="button" data-goto="planos">Planos</button>
       <button type="button" class="nav-cta" data-goto="contato">Contato</button>
@@ -528,47 +755,298 @@
   <div class="view" id="view-inicio">
 
     <!-- PRIMEIRA TELA -->
-    <div class="hero">
+    <div class="hero" id="inicio">
       <div class="wrap">
-        <span class="kicker">Consultoria de marketplaces</span>
-        <h1>Organizar a operação, estruturar os processos e <span class="hl">vender</span>.</h1>
-        <p class="lead">Você tem interesse em organizar as vendas no marketplace e estruturar os processos? Responda a algumas perguntas simples. No final, você vê o plano indicado para o seu momento, com preço e limite definidos.</p>
+        <span class="kicker">MR Consultoria de Marketplaces</span>
+        <h1>Organizar a operação para vender no Mercado Livre e na Shopee, com <span class="hl">margem</span> e controle.</h1>
+        <p class="lead">A MR Consultoria de Marketplaces atende empresas que estão começando a vender online e empresas que já vendem, mas sem saber quanto cada produto rende. O trabalho organiza catálogo, preço, Ads e rotina para a venda crescer com margem conhecida e processo sob controle.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#questionario">Começar o questionário <span class="arr" aria-hidden="true">→</span></a>
-          <button class="btn btn-ghost" type="button" data-goto="planos">Ver todos os planos</button>
+          <button class="btn btn-ghost" type="button" data-goto="quem-atua">Conhecer quem atua</button>
         </div>
         <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ remoto, direto com Mauricio Rodrigues.</p>
 
         <ul class="hero-points">
-          <li><b>Começar do jeito certo</b>Loja no ar com título, foto, descrição e categoria organizados desde o primeiro anúncio.</li>
-          <li><b>Preço com margem</b>Custo, comissão e frete na conta, para saber quanto cada produto realmente rende.</li>
-          <li><b>Rotina com controle</b>Indicadores acompanhados e prioridades claras, sem depender de achismo.</li>
+          <li><b>Para quem é</b>Empresa começando a vender online ou já vendendo em marketplace, que precisa de direção sem montar uma equipe interna para isso.</li>
+          <li><b>Problema que resolve</b>Vender sem margem clara, anúncio sem padrão, Ads sem leitura de retorno e rotina sem prioridade definida.</li>
+          <li><b>Próximo passo</b>Responder ao questionário: no final você vê o plano indicado para o seu momento, com preço e limite, antes de deixar seus dados.</li>
         </ul>
       </div>
     </div>
+
+    <!-- QUEM ATUA -->
+    <section id="quem-atua">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Quem atua</span>
+          <h2>Por trás da MR, Mauricio Rodrigues.</h2>
+          <p>Você fala direto com quem analisa, decide a prioridade e acompanha o resultado. Sem intermediário entre a recomendação e a execução combinada.</p>
+        </div>
+        <div class="quem-grid">
+          <div class="quem-card reveal">
+            <span class="mr-logo" aria-hidden="true">MR<i>.</i></span>
+            <h3>Mauricio Rodrigues</h3>
+            <p class="quem-role">Analista de e-commerce e marketplaces, responsável pela MR Consultoria de Marketplaces.</p>
+            <ul class="quem-meta">
+              <li><b>Base:</b> São Bernardo do Campo/SP</li>
+              <li><b>Atendimento:</b> PJ remoto, para empresas de todo o Brasil</li>
+              <li><b>Especialidade de operação:</b> Mercado Livre e Shopee</li>
+            </ul>
+          </div>
+          <div class="quem-body reveal">
+            <p>Minha experiência é de operação: catálogo, anúncio, preço, Ads, estoque acompanhado por indicador, reputação e rotina de loja. É esse trabalho que a MR organiza para a sua empresa, com <b>escopo, limite e preço definidos antes de começar</b> — o que fica fora do plano vira aditivo ou próximo passo, nunca favor sem combinado.</p>
+            <div class="specialty">
+              <div class="box">
+                <h3>Mercado Livre e Shopee: operação</h3>
+                <p>Nesses dois canais eu <b>cuido da operação completa</b> quando o plano é de gestão: anúncios, preço, promoções, Ads e reputação acompanhados, com relatório mensal.</p>
+              </div>
+              <div class="box">
+                <h3>Outros canais: análise e direção</h3>
+                <p>Em outros canais eu faço a <b>análise, defino a estratégia e direciono a execução</b> da sua equipe. Não assumo a operação de um canal fora da minha especialidade.</p>
+              </div>
+            </div>
+            <div class="work-grid" aria-label="Forma de trabalho">
+              <div class="box"><h3>Números antes de opinião</h3><p>Vendas, conversão, visitas, ticket e reputação lidos em conjunto, para a prioridade sair do indicador, não do achismo.</p></div>
+              <div class="box"><h3>Margem produto a produto</h3><p>Custo, embalagem, comissão e frete na conta, com preço mínimo e preço ideal abertos para você conferir.</p></div>
+              <div class="box"><h3>Catálogo com padrão</h3><p>Título, foto, descrição e categoria organizados, com testes em sequência nos produtos que sustentam a receita.</p></div>
+              <div class="box"><h3>Ads e controle</h3><p>Campanhas acompanhadas por ACOS e ROAS, prioridades registradas com responsável e prazo, e revisão do que mudou.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA E CASES -->
+    <section id="experiencia">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Experiência e cases</span>
+          <h2>Experiência de operação, mostrada em dois cases.</h2>
+          <p>Os nomes das empresas são <b>fictícios</b>, para não expor cliente nem operação. O primeiro case mostra <b>resultado de vendas medido</b>, comparando o mesmo período de dois anos. O segundo mostra <b>escala e nível de conta alcançados</b> em operação multicanal — sem número de vendas, porque o resultado dele é outro, e está dito no próprio case.</p>
+        </div>
+
+        <div class="case-head reveal">
+          <span class="kicker">Case 1 · nome fictício</span>
+          <h3 class="case-title">Menos volume, mais valor: receita subiu 16,2% com ticket 62,3% maior.</h3>
+          <p><b>EletroPrime Materiais</b> é um nome fictício. Por trás dele, uma operação real de material elétrico no Mercado Livre. A comparação é de <b>janeiro a julho de 2025</b> contra <b>janeiro a julho de 2026</b>: a venda saiu do volume barato e dependente de anúncio para uma venda de maior valor, concentrada no produto principal.</p>
+        </div>
+
+        <div class="case-kpis reveal" aria-label="Resultado da transformação, janeiro a julho de 2026 contra o mesmo período de 2025">
+          <div class="case-kpi"><b>+16,2%</b><span>Receita no período</span><small>R$ 327.856,33 <b>→</b> R$ 380.939,58</small></div>
+          <div class="case-kpi"><b>R$ 124,65</b><span>Ticket por pedido</span><small>Era R$ 76,82 · alta de <b>62,3%</b></small></div>
+          <div class="case-kpi"><b>+29,7%</b><span>Valor líquido depois das tarifas registradas</span><small>R$ 215.218,52 <b>→</b> R$ 279.062,55</small></div>
+          <div class="case-kpi"><b>49,0%</b><span>Da receita vinda dos quadros montados</span><small>Era <b>10,1%</b> em 2025</small></div>
+        </div>
+        <p class="case-note">Comparação de janeiro a julho de 2025 com janeiro a julho de 2026, na mesma operação.</p>
+
+        <div class="transform-grid">
+          <figure class="case-chart reveal">
+            <h3>Antes e depois: receita mensal e ticket</h3>
+            <p class="case-sub">A receita média por mês cresceu vendendo menos pedidos, porque cada pedido passou a valer bem mais.</p>
+
+            <div class="ba-group">
+              <h4>Receita média mensal</h4>
+              <p>De <b>R$ 46.836,62</b> para <b>R$ 54.419,94</b> por mês.</p>
+              <div class="ba-row">
+                <div class="ba-meta"><span>Jan–jul 2025</span><b>R$ 46.836,62</b></div>
+                <div class="ba-track" role="img" aria-label="Receita média mensal de janeiro a julho de 2025: 46.836 reais e 62 centavos."><div class="ba-fill ba-before" style="--w:86.1%" aria-hidden="true"></div></div>
+              </div>
+              <div class="ba-row">
+                <div class="ba-meta"><span>Jan–jul 2026</span><b>R$ 54.419,94</b></div>
+                <div class="ba-track" role="img" aria-label="Receita média mensal de janeiro a julho de 2026: 54.419 reais e 94 centavos, alta de 16,2 por cento."><div class="ba-fill ba-after" style="--w:100%" aria-hidden="true"></div></div>
+              </div>
+              <span class="ba-delta">+16,2% de receita</span>
+            </div>
+
+            <div class="ba-group">
+              <h4>Ticket por pedido</h4>
+              <p>Cada pedido passou de <b>R$ 76,82</b> para <b>R$ 124,65</b>.</p>
+              <div class="ba-row">
+                <div class="ba-meta"><span>Jan–jul 2025</span><b>R$ 76,82</b></div>
+                <div class="ba-track" role="img" aria-label="Ticket por pedido de janeiro a julho de 2025: 76 reais e 82 centavos."><div class="ba-fill ba-before" style="--w:61.6%" aria-hidden="true"></div></div>
+              </div>
+              <div class="ba-row">
+                <div class="ba-meta"><span>Jan–jul 2026</span><b>R$ 124,65</b></div>
+                <div class="ba-track" role="img" aria-label="Ticket por pedido de janeiro a julho de 2026: 124 reais e 65 centavos, alta de 62,3 por cento."><div class="ba-fill ba-after" style="--w:100%" aria-hidden="true"></div></div>
+              </div>
+              <span class="ba-delta">+62,3% por pedido</span>
+            </div>
+            <figcaption>Barras proporcionais ao maior valor de cada gráfico. Períodos iguais: janeiro a julho de cada ano.</figcaption>
+          </figure>
+
+          <div class="case-rep reveal">
+            <h3>A venda mudou de lugar — e de dependência</h3>
+            <p class="case-sub">O produto principal passou a sustentar quase metade da receita, e a venda ficou menos dependente de publicidade.</p>
+
+            <div class="mix-group">
+              <h4>Quadros montados na receita</h4>
+              <p>De <b>10,1%</b> para <b>49,0%</b>: quase metade da receita passou a vir do produto principal.</p>
+              <div class="mix-row">
+                <span>Jan–jul 2025</span>
+                <div class="mix-bar" role="img" aria-label="Em 2025, os quadros montados eram 10,1 por cento da receita."><div class="mix-fill" style="--w:10.1%" aria-hidden="true"></div></div>
+                <b>10,1%</b>
+              </div>
+              <div class="mix-row">
+                <span>Jan–jul 2026</span>
+                <div class="mix-bar" role="img" aria-label="Em 2026, os quadros montados passaram a 49 por cento da receita."><div class="mix-fill" style="--w:49%" aria-hidden="true"></div></div>
+                <b>49,0%</b>
+              </div>
+            </div>
+
+            <div class="mix-group">
+              <h4>Vendas por publicidade na receita</h4>
+              <p>De <b>25,8%</b> para <b>14,9%</b>: a receita cresceu com uma fatia menor vinda de anúncio.</p>
+              <div class="mix-row">
+                <span>Jan–jul 2025</span>
+                <div class="mix-bar" role="img" aria-label="Em 2025, as vendas por publicidade eram 25,8 por cento da receita."><div class="mix-fill ads" style="--w:25.8%" aria-hidden="true"></div></div>
+                <b>25,8%</b>
+              </div>
+              <div class="mix-row">
+                <span>Jan–jul 2026</span>
+                <div class="mix-bar" role="img" aria-label="Em 2026, as vendas por publicidade caíram para 14,9 por cento da receita."><div class="mix-fill ads" style="--w:14.9%" aria-hidden="true"></div></div>
+                <b>14,9%</b>
+              </div>
+            </div>
+            <p class="case-note">A parte colorida da barra é a participação na receita de cada período. O restante da barra é o restante das vendas.</p>
+          </div>
+        </div>
+
+        <div class="numbers reveal">
+          <h3>Antes e depois, em números</h3>
+          <p class="case-sub">Janeiro a julho de 2025 contra janeiro a julho de 2026. Menos pedidos e menos unidades, com mais valor em cada venda.</p>
+          <div class="numbers-grid">
+            <div class="num-row"><span>Receita no período</span><b>R$ 327.856,33 <span class="arr-y" aria-hidden="true">→</span> R$ 380.939,58 <i>(+16,2%)</i></b></div>
+            <div class="num-row"><span>Receita média mensal</span><b>R$ 46.836,62 <span class="arr-y" aria-hidden="true">→</span> R$ 54.419,94</b></div>
+            <div class="num-row"><span>Ticket por pedido</span><b>R$ 76,82 <span class="arr-y" aria-hidden="true">→</span> R$ 124,65 <i>(+62,3%)</i></b></div>
+            <div class="num-row"><span>Preço médio por unidade</span><b>R$ 46,54 <span class="arr-y" aria-hidden="true">→</span> R$ 74,42</b></div>
+            <div class="num-row"><span>Pedidos</span><b>4.268 <span class="arr-y" aria-hidden="true">→</span> 3.056</b></div>
+            <div class="num-row"><span>Unidades vendidas</span><b>7.045 <span class="arr-y" aria-hidden="true">→</span> 5.119</b></div>
+            <div class="num-row"><span>Quadros montados na receita</span><b>10,1% <span class="arr-y" aria-hidden="true">→</span> 49,0%</b></div>
+            <div class="num-row"><span>Vendas por publicidade na receita</span><b>25,8% <span class="arr-y" aria-hidden="true">→</span> 14,9%</b></div>
+            <div class="num-row"><span>Valor líquido depois das tarifas registradas</span><b>R$ 215.218,52 <span class="arr-y" aria-hidden="true">→</span> R$ 279.062,55 <i>(+29,7%)</i></b></div>
+            <div class="num-row"><span>Valor líquido sobre a receita</span><b>65,6% <span class="arr-y" aria-hidden="true">→</span> 73,3%</b></div>
+          </div>
+        </div>
+
+        <div class="reading reveal">
+          <div class="box">
+            <h3>De volume barato para valor por venda</h3>
+            <p>Pedidos caíram de <b>4.268 para 3.056</b> e unidades de <b>7.045 para 5.119</b>. Mesmo assim, a receita subiu: o preço médio por unidade foi de <b>R$ 46,54 para R$ 74,42</b>.</p>
+          </div>
+          <div class="box">
+            <h3>O produto principal virou o centro</h3>
+            <p>Os quadros montados saíram de <b>10,1%</b> para <b>49,0%</b> da receita. A operação deixou de depender de muitos itens baratos e passou a vender concentrada no que vale mais.</p>
+          </div>
+          <div class="box">
+            <h3>Mais receita, menos dependência de anúncio</h3>
+            <p>As vendas por publicidade caíram de <b>25,8%</b> para <b>14,9%</b> da receita, e o valor líquido depois das tarifas subiu <b>29,7%</b>, de <b>65,6%</b> para <b>73,3%</b> da receita.</p>
+          </div>
+        </div>
+
+        <div class="case-next reveal">
+          <div>
+            <h3>O resultado gerado</h3>
+            <p>Em um ano, a mesma operação passou a faturar mais por mês, com menos pedidos, ticket maior e uma fatia menor da receita vindo de publicidade. É o retrato de janeiro a julho de 2025 contra janeiro a julho de 2026, com nome fictício — sem prometer que o mesmo resultado venha de uma única ação, nem que se repita igual em outra empresa.</p>
+          </div>
+          <div class="case-actions">
+            <button class="btn btn-signal" type="button" data-goto="questionario">Quero vender com mais valor <span aria-hidden="true">→</span></button>
+            <button class="btn btn-outline" type="button" data-goto="planos">Ver os planos</button>
+          </div>
+        </div>
+
+        <hr class="case-divider" aria-hidden="true" />
+
+        <div class="case-head reveal">
+          <span class="kicker">Case 2 · nome fictício</span>
+          <h3 class="case-title">Contas iniciadas pela equipe que chegaram a selo de vendedor indicado e nível Platinum.</h3>
+          <p><b>Grupo Alfa Marketplaces</b> é um nome fictício. Por trás dele, uma operação real multicanal da qual Mauricio fez parte. As contas <b>foram iniciadas com a equipe</b> — não eram contas prontas, herdadas de outra operação. O resultado deste case é a <b>escala e o nível que essas contas alcançaram</b>: 5 contas na Shopee com selo de vendedor indicado, sendo 1 loja oficial, e 3 lojas no Mercado Livre em nível Platinum.</p>
+        </div>
+
+        <div class="case-kpis reveal" aria-label="Resultado do case Grupo Alfa Marketplaces: escala e nível de conta alcançados">
+          <div class="case-kpi"><b>5 contas</b><span>Na Shopee, gerenciadas por Mauricio</span><small>Todas com <b>selo de vendedor indicado</b></small></div>
+          <div class="case-kpi"><b>1 oficial</b><span>Loja oficial entre as 5 contas da Shopee</span><small>As outras 4 também tinham o selo indicado</small></div>
+          <div class="case-kpi"><b>5 de 5</b><span>Contas da Shopee com selo de vendedor indicado</span><small>Nenhuma das 5 ficou sem o selo</small></div>
+          <div class="case-kpi"><b>3 Platinum</b><span>Lojas no Mercado Livre em nível Platinum</span><small>Atuação <b>em equipe</b>, não individual</small></div>
+        </div>
+        <p class="case-note">Contagem das contas da operação. Este case não traz número de vendas: o que ele comprova é escala de contas gerenciadas e nível alcançado em cada canal.</p>
+
+        <div class="count-chart reveal">
+          <h4>Contas por canal e nível alcançado</h4>
+          <p class="case-sub">Cada barra é a contagem de contas. A loja oficial é 1 das 5 contas da Shopee, não uma conta a mais.</p>
+          <div class="count-row">
+            <div class="count-label"><b>Shopee — contas gerenciadas</b><span>Gerenciamento de Mauricio</span></div>
+            <div class="count-track" role="img" aria-label="Shopee: 5 contas gerenciadas por Mauricio."><div class="count-fill count-shopee" style="--w:100%" aria-hidden="true"></div></div>
+            <span class="count-value">5</span>
+          </div>
+          <div class="count-row">
+            <div class="count-label"><b>Shopee — com selo de vendedor indicado</b><span>Todas as 5 contas gerenciadas</span></div>
+            <div class="count-track" role="img" aria-label="Shopee: 5 contas com selo de vendedor indicado, todas as gerenciadas."><div class="count-fill count-shopee" style="--w:100%" aria-hidden="true"></div></div>
+            <span class="count-value">5</span>
+          </div>
+          <div class="count-row">
+            <div class="count-label"><b>Shopee — loja oficial</b><span>1 das 5 contas acima</span></div>
+            <div class="count-track" role="img" aria-label="Shopee: 1 loja oficial, entre as 5 contas gerenciadas."><div class="count-fill count-oficial" style="--w:20%" aria-hidden="true"></div></div>
+            <span class="count-value">1</span>
+          </div>
+          <div class="count-row">
+            <div class="count-label"><b>Mercado Livre — lojas Platinum</b><span>Atuação em equipe</span></div>
+            <div class="count-track" role="img" aria-label="Mercado Livre: 3 lojas em nível Platinum, com atuação em equipe."><div class="count-fill count-ml" style="--w:60%" aria-hidden="true"></div></div>
+            <span class="count-value">3</span>
+          </div>
+          <div class="count-legend">
+            <span><i class="sw-shopee" aria-hidden="true"></i><b>Amarelo:</b> contas sob gerenciamento de Mauricio na Shopee</span>
+            <span><i class="sw-ml" aria-hidden="true"></i><b>Preto:</b> lojas do Mercado Livre trabalhadas em equipe</span>
+          </div>
+        </div>
+
+        <div class="reading reveal">
+          <div class="box">
+            <h3>O papel de Mauricio</h3>
+            <p>Na Shopee, Mauricio <b>gerenciava as 5 contas</b>, incluindo a loja oficial, e todas chegaram ao <b>selo de vendedor indicado</b>. No Mercado Livre, ele atuava <b>como parte da equipe</b> nas 3 lojas Platinum.</p>
+          </div>
+          <div class="box">
+            <h3>O papel da equipe</h3>
+            <p>As contas foram <b>iniciadas com a equipe</b> da operação, não herdadas prontas. O nível Platinum das 3 lojas do Mercado Livre é <b>resultado da equipe</b>, e não é atribuído a uma pessoa só.</p>
+          </div>
+          <div class="box">
+            <h3>O que este case mostra — e o que não promete</h3>
+            <p>Mostra experiência em <b>iniciar contas e levar a operação a selo e nível altos</b> nos dois canais de especialidade. Selo e nível dependem dos critérios de cada canal, do histórico da conta e da operação como um todo: <b>não são promessa</b> para uma conta nova, e sim o nível que aquela operação alcançou.</p>
+          </div>
+        </div>
+
+        <div class="case-next reveal">
+          <div>
+            <h3>Quer esse cuidado na sua operação?</h3>
+            <p>Responda ao questionário e veja o plano indicado para o seu momento — começar, organizar ou delegar o canal — com preço e limite definidos antes de qualquer conversa.</p>
+          </div>
+          <div class="case-actions">
+            <button class="btn btn-signal" type="button" data-goto="questionario">Responder ao questionário <span aria-hidden="true">→</span></button>
+            <button class="btn btn-outline" type="button" data-goto="planos">Ver os planos</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- QUESTIONÁRIO: uma tela, pergunta e respostas sempre visíveis -->
     <section id="questionario">
       <div class="wrap">
         <div class="flow" id="flow">
-          <div class="flow-progress" id="flowProgress" aria-hidden="true"></div>
-          <div class="flow-layout">
-            <div class="flow-main">
-              <div class="flow-top">
-                <span class="flow-step-label" id="flowStepLabel">Etapa 1 de 8 · 0 respostas</span>
-                <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
-              </div>
-              <div class="flow-stage" id="flowStage" aria-live="polite"></div>
+          <aside class="flow-side" aria-label="Suas respostas até aqui. Toque numa resposta amarela para voltar àquela pergunta e corrigir; as outras respostas ficam guardadas.">
+            <div class="side-head">
+              <span class="side-title">Suas respostas</span>
+              <span class="side-count" id="answersCount" aria-label="Quantidade de respostas feitas">0</span>
             </div>
-            <aside class="flow-side" aria-label="Suas respostas até aqui">
-              <div class="side-head">
-                <span class="side-title">Suas respostas</span>
-                <span class="side-count" id="answersCount" aria-label="Quantidade de respostas feitas">0</span>
-              </div>
-              <p class="side-hint">Toque numa resposta amarela para voltar àquela pergunta e corrigir. As outras respostas ficam guardadas.</p>
-              <div class="flow-answers" id="flowAnswers"></div>
-              <p class="side-empty">Suas respostas aparecem aqui em amarelo, conforme você avança.</p>
-            </aside>
+            <p class="side-hint">Toque numa resposta amarela para voltar àquela pergunta e corrigir. As outras respostas ficam guardadas.</p>
+            <div class="flow-answers" id="flowAnswers"></div>
+            <p class="side-empty">Suas respostas aparecem aqui em amarelo, conforme você avança.</p>
+          </aside>
+          <div class="flow-main">
+            <div class="flow-stage" id="flowStage" aria-live="polite"></div>
+          </div>
+          <div class="flow-foot">
+            <span class="flow-step-label" id="flowStepLabel">Etapa 1 de 9</span>
+            <div class="flow-progress-track" aria-hidden="true"><div class="flow-progress" id="flowProgress"></div></div>
+            <button class="flow-back" id="flowBack" type="button" hidden>← Voltar</button>
           </div>
         </div>
       </div>
@@ -889,6 +1367,8 @@
       <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
     </span>
     <span>
+      <button class="foot-link" type="button" data-goto="quem-atua">Quem atua</button> ·
+      <button class="foot-link" type="button" data-goto="experiencia">Experiência e cases</button> ·
       <button class="foot-link" type="button" data-goto="questionario">Questionário</button> ·
       <button class="foot-link" type="button" data-goto="planos">Planos</button> ·
       <button class="foot-link" type="button" data-goto="contato">Contato</button>
@@ -953,15 +1433,17 @@
     el.addEventListener('click', function(){
       var target = el.getAttribute('data-goto');
       if (target === 'planos') showView('planos', null, 'planos');
-      else if (target === 'contato') showView('inicio', 'contato', 'contato');
-      else if (target === 'questionario') showView('inicio', 'questionario', 'questionario');
-      else showView('inicio', null, 'inicio');
+      else if (target === 'inicio') showView('inicio', null, 'inicio');
+      else showView('inicio', target, target);
     });
   });
 
-  if (window.location.hash === '#planos') showView('planos', null, 'planos');
-  else if (window.location.hash === '#contato') showView('inicio', 'contato', 'contato');
-  else if (window.location.hash === '#questionario') showView('inicio', 'questionario', 'questionario');
+  var hashTarget = window.location.hash.slice(1);
+  if (hashTarget === 'case') hashTarget = 'experiencia';
+  if (hashTarget === 'planos') showView('planos', null, 'planos');
+  else if (['quem-atua', 'experiencia', 'questionario', 'contato'].indexOf(hashTarget) !== -1) {
+    showView('inicio', hashTarget, hashTarget);
+  }
 
   /* ---------- abas dentro da página de planos ---------- */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
@@ -1342,21 +1824,25 @@
         goToStep(target, 'back');
       });
     });
-    /* no celular a faixa é compacta: mostra a resposta mais recente */
-    answersBox.scrollLeft = answersBox.scrollWidth;
+    /* faixa compacta no topo: mantém em vista a resposta da pergunta
+       atual ao corrigir, ou a mais recente ao avançar */
+    var currentChip = answersBox.querySelector('.chip-answer.is-current');
+    if (currentChip && answersBox.scrollWidth > answersBox.clientWidth) {
+      answersBox.scrollLeft = Math.max(0, currentChip.offsetLeft - (answersBox.clientWidth - currentChip.offsetWidth) / 2);
+    } else {
+      answersBox.scrollLeft = answersBox.scrollWidth;
+    }
   }
 
   function setChrome(){
     progress.style.width = (showingUnlocked ? 100 : (step / TOTAL_STEPS * 100)) + '%';
-    var count = answersMade();
-    var countText = count + (count === 1 ? ' resposta' : ' respostas');
     stepLabel.textContent = showingUnlocked
-      ? 'Dados confirmados · ' + countText
+      ? 'Dados confirmados'
       : showingResult
-        ? 'Plano indicado para você · ' + countText
-        : 'Etapa ' + (step + 1) + ' de ' + TOTAL_STEPS + ' · ' + countText;
+        ? 'Plano indicado'
+        : 'Etapa ' + (step + 1) + ' de ' + TOTAL_STEPS;
     backBtn.hidden = step === 0 && !showingResult;
-    backBtn.textContent = showingUnlocked ? '← Voltar e ajustar dados' : '← Voltar';
+    backBtn.textContent = showingUnlocked ? '← Ajustar dados' : '← Voltar';
   }
 
   function goToStep(target, direction){
