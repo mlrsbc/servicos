@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Consultoria de marketplaces de Mauricio Rodrigues: diagnóstico, análise executiva e especialista por canal, com foco em Mercado Livre." />
+<link rel="icon" href="data:," />
+<title>Mauricio Rodrigues — Consultoria de Marketplaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6fb; --surface:#ffffff; --surface-2:#e9edf7; --ink:#0d1526; --muted:#4c5872;
+    --line:#d7deee; --brand:#1d46c8; --brand-ink:#ffffff; --brand-soft:#dbe4ff;
+    --signal:#f5c400; --signal-ink:#231a00; --good:#0e7a4d; --good-soft:#dcf2e7;
+    --shadow:0 24px 60px -24px rgba(13,32,90,.28);
+    --radius:20px; --ease:cubic-bezier(.22,1,.36,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0c101d; --surface:#141a2c; --surface-2:#1b2339; --ink:#eef1fa; --muted:#a7b1c9;
+      --line:#28324e; --brand:#7ea0ff; --brand-ink:#0a1230; --brand-soft:#22315e;
+      --signal:#e8bd2e; --signal-ink:#231a00; --good:#4cc38a; --good-soft:#173527;
+      --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0c101d; --surface:#141a2c; --surface-2:#1b2339; --ink:#eef1fa; --muted:#a7b1c9;
+    --line:#28324e; --brand:#7ea0ff; --brand-ink:#0a1230; --brand-soft:#22315e;
+    --signal:#e8bd2e; --signal-ink:#231a00; --good:#4cc38a; --good-soft:#173527;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;overflow-x:clip; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .45s var(--ease),color .45s var(--ease);
+  }
+  ::selection{background:var(--signal);color:var(--signal-ink)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brandmark{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+  .steps-mark{display:flex;align-items:flex-end;gap:2.5px;height:22px}
+  .steps-mark i{display:block;width:7px;border-radius:2px;background:var(--brand)}
+  .steps-mark i:nth-child(1){height:8px;opacity:.45}
+  .steps-mark i:nth-child(2){height:15px;opacity:.75}
+  .steps-mark i:nth-child(3){height:22px;background:var(--signal)}
+  .brandmark small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+  .nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .nav nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 13px;border-radius:999px;color:var(--muted);transition:color .25s,background .25s}
+  .nav nav a:hover{color:var(--ink);background:var(--surface-2)}
+  .theme-btn{
+    margin-left:6px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.05rem;line-height:1;
+    display:grid;place-items:center;transition:transform .35s var(--ease),background .25s;
+  }
+  .theme-btn:hover{transform:rotate(24deg)}
+  @media(max-width:760px){ .nav nav a:not(.nav-cta){display:none} .brandmark small{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--signal)}
+  h1{font-size:clamp(2.25rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-.032em;font-weight:900;margin:18px 0 20px}
+  h1 .hl{position:relative}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;background:var(--signal);z-index:-1;border-radius:3px;transform:scaleX(0);transform-origin:left;animation:swipe .9s var(--ease) .55s forwards}
+  @keyframes swipe{to{transform:scaleX(1)}}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:34em;margin:0 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;
+    font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s;
+  }
+  .btn-primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--brand) 70%,transparent)}
+  .btn-primary:hover{transform:translateY(-3px)}
+  .btn-primary .arr{transition:transform .3s var(--ease)}
+  .btn-primary:hover .arr{transform:translateX(4px)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .hero-note{margin-top:20px;font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .hero-note .dot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none;animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 45%,transparent)}55%{box-shadow:0 0 0 7px transparent}}
+
+  /* diagnostic panel — motion showing the work */
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+    padding:22px;position:relative;
+  }
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+  .panel-head strong{font-size:.95rem}
+  .panel-head .mono{font-size:.75rem;color:var(--muted)}
+  .listing{padding:16px 0 4px}
+  .listing .thumb{
+    height:86px;border-radius:14px;background:
+      linear-gradient(120deg,var(--brand-soft),var(--surface-2));
+    display:flex;align-items:center;justify-content:center;color:var(--brand);
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;position:relative;overflow:hidden;text-align:center;padding:0 14px;
+  }
+  .listing .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--surface) 55%,transparent) 50%,transparent 70%);transform:translateX(-110%);animation:shine 3.6s var(--ease) infinite}
+  @keyframes shine{55%,100%{transform:translateX(110%)}}
+  .check{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);align-items:flex-start;opacity:0;transform:translateY(10px)}
+  .check:last-child{border-bottom:0}
+  .panel.play .check{animation:rise .65s var(--ease) forwards}
+  .panel.play .check:nth-of-type(1){animation-delay:.25s}
+  .panel.play .check:nth-of-type(2){animation-delay:.75s}
+  .panel.play .check:nth-of-type(3){animation-delay:1.25s}
+  .panel.play .check:nth-of-type(4){animation-delay:1.75s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .check .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
+  .check b{display:block;font-size:.95rem}
+  .check span{color:var(--muted);font-size:.88rem}
+  .check>div{min-width:0} .check .val{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;white-space:nowrap;padding-top:2px}
+  .panel-foot{margin-top:14px;background:var(--surface-2);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9rem}
+  .panel-foot .mono{font-weight:600;color:var(--brand)}
+
+  /* ticker */
+  .ticker{border-block:1px solid var(--line);overflow:hidden;padding:13px 0;background:var(--surface)}
+  .ticker-track{display:flex;gap:44px;width:max-content;animation:tick 30s linear infinite;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ticker-track b{color:var(--brand);font-weight:600}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(56px,8vw,104px) 0}
+  .sec-head{max-width:46em;margin-bottom:clamp(30px,4.5vw,52px)}
+  h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-.028em;font-weight:900;margin:14px 0 14px}
+  .sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
+  @supports (animation-timeline: view()){
+    .reveal{animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+    @keyframes revealUp{from{transform:translateY(30px)}to{transform:none}}
+  }
+
+  /* pains */
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:920px){.pains{grid-template-columns:1fr}}
+  .pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .35s var(--ease),border-color .3s}
+  .pain:hover{transform:translateY(-5px);border-color:var(--brand)}
+  .pain .num{font-family:"IBM Plex Mono",monospace;color:var(--brand);font-weight:600;font-size:.85rem}
+  .pain h3{margin:12px 0 8px;font-size:1.18rem;letter-spacing:-.01em}
+  .pain p{margin:0;color:var(--muted);font-size:.96rem}
+  .pain .fix{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.92rem}
+  .pain .fix b{color:var(--good)}
+
+  /* packages — the staircase */
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  @media(max-width:980px){.pkgs{grid-template-columns:1fr}}
+  .pkg{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px;position:relative;
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+  }
+  .pkg:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  @media(min-width:981px){
+    .pkg:nth-child(2){margin-top:44px}
+    .pkg:nth-child(3){margin-top:88px}
+  }
+  .pkg .step{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .pkg h3{font-size:1.5rem;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.15}
+  .pkg .for{color:var(--muted);font-size:.96rem;margin:0 0 20px}
+  .price{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .price small{font-size:.92rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .price-note{font-size:.88rem;color:var(--good);font-weight:600;margin:8px 0 0}
+  .pkg ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
+  .pkg li{display:flex;gap:10px;font-size:.95rem}
+  .pkg li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
+  .pkg .not{margin-top:18px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--muted)}
+  .pkg .not b{color:var(--ink)}
+  .pkg.featured{border:2px solid var(--brand)}
+  .pkg .badge{position:absolute;top:-14px;left:24px;background:var(--signal);color:var(--signal-ink);font-weight:800;font-size:.78rem;padding:6px 14px;border-radius:999px;letter-spacing:.02em}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4.5vw,52px);box-shadow:var(--shadow)}
+  @media(max-width:860px){.calc{grid-template-columns:1fr}}
+  .calc h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;margin:0 0 10px;line-height:1.15}
+  .calc p{color:var(--muted);margin:0}
+  .calc-out{text-align:left}
+  .calc-out .label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .calc-fee{font-size:clamp(2.6rem,5vw,3.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.05;color:var(--brand)}
+  .calc-fee small{font-size:1rem;color:var(--muted);font-weight:600}
+  .calc-rule{font-size:.94rem;color:var(--muted);margin-top:6px;min-height:1.5em}
+  input[type=range]{width:100%;height:44px;accent-color:var(--brand);cursor:pointer;background:transparent}
+  .range-scale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted)}
+  .sales-read{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem}
+
+  /* quiz */
+  .quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  @media(max-width:860px){.quiz{grid-template-columns:1fr}}
+  .opts{display:grid;gap:12px}
+  .opt{
+    text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:18px 20px;
+    font:inherit;cursor:pointer;color:var(--ink);min-height:56px;width:100%;
+    transition:border-color .25s,background .25s,transform .3s var(--ease);
+  }
+  .opt:hover{transform:translateX(5px);border-color:var(--brand)}
+  .opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+  .opt b{display:block;font-size:1.02rem}
+  .opt span{color:var(--muted);font-size:.92rem}
+  .quiz-result{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:220px}
+  .quiz-result .step{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .quiz-result h3{margin:10px 0 8px;font-size:1.45rem;letter-spacing:-.02em}
+  .quiz-result p{color:var(--muted);margin:0 0 18px}
+  .quiz-result .swap{animation:swap .5s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* market */
+  .market{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:920px){.market{grid-template-columns:1fr}}
+  .mkt{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--surface)}
+  .mkt.mine{border:2px solid var(--signal);background:color-mix(in srgb,var(--signal) 8%,var(--surface))}
+  .mkt .who{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .mkt.mine .who{color:var(--brand)}
+  .mkt .big{font-size:1.55rem;font-weight:900;letter-spacing:-.02em;margin:12px 0 8px;line-height:1.15}
+  .mkt p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* limits + process */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .box h3{margin:0 0 16px;font-size:1.25rem;letter-spacing:-.01em}
+  .box ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .box li{display:flex;gap:11px;font-size:.97rem}
+  .box li .ic{flex:none;font-weight:800}
+  .box .yes .ic{color:var(--good)} .box .no .ic{color:#d64545}
+  .box li span{color:var(--muted)}
+  .box li b{font-weight:700}
+
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.5rem;color:var(--brand);font-weight:400;transition:transform .35s var(--ease);flex:none}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin:0 4px 22px;color:var(--muted);max-width:46em}
+
+  /* CTA */
+  .cta{background:var(--brand);color:var(--brand-ink);border-radius:32px;padding:clamp(36px,6vw,72px);text-align:left;position:relative;overflow:hidden}
+  .cta::before,.cta::after{content:"";position:absolute;border:2px solid color-mix(in srgb,var(--brand-ink) 22%,transparent);border-radius:50%}
+  .cta::before{width:340px;height:340px;right:-110px;top:-150px}
+  .cta::after{width:200px;height:200px;right:60px;bottom:-130px}
+  .cta h2{color:var(--brand-ink);margin-top:0;max-width:16em;position:relative;z-index:1}
+  .cta p{color:color-mix(in srgb,var(--brand-ink) 82%,transparent);max-width:38em;font-size:1.06rem;position:relative;z-index:1}
+  .cta .btn{background:var(--signal);color:var(--signal-ink);position:relative;z-index:1;margin-top:12px}
+  .cta .btn:hover{transform:translateY(-3px)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
+  footer a{font-weight:600;color:var(--brand);text-decoration:none;padding:8px 0;display:inline-block}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .reveal,.check{opacity:1;transform:none}
+    h1 .hl::after{transform:scaleX(1)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brandmark" href="#topo" aria-label="Mauricio Rodrigues — início">
+      <span class="steps-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Mauricio Rodrigues<small>CONSULTORIA DE MARKETPLACES</small></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#dores">O problema</a>
+      <a href="#pacotes">Pacotes</a>
+      <a href="#momento">Seu momento</a>
+      <a href="#mercado">Mercado</a>
+      <a class="nav-cta" href="#contato">Contato</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO: uma frase, uma ação -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Mercado Livre · Shopee · Marketplaces</span>
+        <h1>Sua loja no marketplace, <span class="hl">organizada para vender.</span></h1>
+        <p class="lead">Consultoria em degraus para quem está começando no online ou já vende de forma desorganizada: primeiro o diagnóstico, depois a direção, depois a operação do canal — cada passo com entrega e preço fechados.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pacotes">Ver os pacotes <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ, direto com o especialista — sem camada de agência no meio.</p>
+      </div>
+
+      <div class="panel" id="panel" aria-label="Exemplo ilustrativo de um diagnóstico de anúncio">
+        <div class="panel-head">
+          <strong>Diagnóstico de anúncio</strong>
+          <span class="mono">EXEMPLO ILUSTRATIVO</span>
+        </div>
+        <div class="listing">
+          <div class="thumb">FOTO PRINCIPAL</div>
+        </div>
+        <div class="check">
+          <span class="tick" aria-hidden="true">✓</span>
+          <div><b>Título e busca</b><span>Palavras que o cliente digita, na ordem certa</span></div>
+          <span class="val">SEO</span>
+        </div>
+        <div class="check">
+          <span class="tick" aria-hidden="true">✓</span>
+          <div><b>Preço com margem</b><span>Comissão, frete e custo dentro da conta</span></div>
+          <span class="val">R$ / un.</span>
+        </div>
+        <div class="check">
+          <span class="tick" aria-hidden="true">✓</span>
+          <div><b>Catálogo completo</b><span>Produtos que faltam e anúncios duplicados</span></div>
+          <span class="val">SKUs</span>
+        </div>
+        <div class="check">
+          <span class="tick" aria-hidden="true">✓</span>
+          <div><b>Reputação e concorrência</b><span>Onde você perde para quem vende o mesmo</span></div>
+          <span class="val">Posição</span>
+        </div>
+        <div class="panel-foot">
+          <span>Entrega: documento + reunião</span>
+          <span class="mono">PLANO PRIORIZADO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span>Catálogo</span><b>·</b><span>Precificação com margem</span><b>·</b><span>Ads</span><b>·</b><span>Reputação</span><b>·</b><span>Conversão</span><b>·</b><span>ACOS / ROAS</span><b>·</b><span>Estoque e expedição</span><b>·</b><span>KPIs</span><b>·</b>
+    </div>
+  </div>
+
+  <!-- DORES -->
+  <section id="dores">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">O problema</span>
+        <h2>Vender no marketplace não é postar produto e esperar.</h2>
+        <p>Três situações aparecem em quase toda loja que me procura. Se você reconhece alguma, já sabe por onde começar.</p>
+      </div>
+      <div class="pains">
+        <article class="pain reveal">
+          <span class="num">01</span>
+          <h3>“Tenho produto bom, mas ninguém acha meu anúncio.”</h3>
+          <p>Catálogo incompleto, título sem as palavras da busca, foto que não explica o produto e loja sem estrutura. O cliente compra do concorrente que apareceu primeiro.</p>
+          <p class="fix"><b>Resposta:</b> diagnóstico completo do catálogo, títulos, fotos e concorrência direta.</p>
+        </article>
+        <article class="pain reveal">
+          <span class="num">02</span>
+          <h3>“Vendo, mas não sei se sobra margem.”</h3>
+          <p>Preço copiado do concorrente sem contar comissão, frete, taxa e custo. A venda entra, o caixa não fecha — e ninguém sabe qual produto dá lucro de verdade.</p>
+          <p class="fix"><b>Resposta:</b> precificação produto a produto, com a conta aberta na planilha.</p>
+        </article>
+        <article class="pain reveal">
+          <span class="num">03</span>
+          <h3>“A operação consome o dia e nada evolui.”</h3>
+          <p>Perguntas, estoque, expedição e Ads disputando atenção sem prioridade nem indicador. Sem leitura de métrica, cada semana repete o mesmo esforço.</p>
+          <p class="fix"><b>Resposta:</b> direção executiva com métricas — ou um especialista cuidando do canal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACOTES -->
+  <section id="pacotes" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Pacotes de serviços</span>
+        <h2>Três degraus. Você sobe só quando fizer sentido.</h2>
+        <p>Cada pacote tem escopo, entrega e preço fechados antes de começar. Pedido fora do degrau contratado vira próximo degrau ou aditivo — nunca favor no mesmo valor, para nenhum dos dois lados sair perdendo.</p>
+      </div>
+
+      <div class="pkgs">
+        <article class="pkg reveal">
+          <span class="step">Degrau 1 · Entender</span>
+          <h3>Diagnóstico completo + plano de ação</h3>
+          <p class="for">Para quem quer saber exatamente onde está perdendo venda — antes de gastar com execução.</p>
+          <div class="price">R$ 800 <small>· pagamento único</small></div>
+          <ul>
+            <li>Loja e página no Mercado Livre analisadas por fora, sem mexer na sua conta</li>
+            <li>Catálogo completo × produtos faltantes</li>
+            <li>Títulos, SEO, fotos e descrições</li>
+            <li>Preço, frete, comissão e margem por produto</li>
+            <li>Concorrência direta e reputação</li>
+            <li>Plano de ação com prioridade, responsável e prazo</li>
+            <li>Entrega em documento + reunião de apresentação</li>
+          </ul>
+          <p class="not"><b>Não inclui execução.</b> Você sai sabendo o que fazer, em que ordem — e pode executar com sua equipe ou seguir para o próximo degrau.</p>
+        </article>
+
+        <article class="pkg featured reveal">
+          <span class="badge">Direção sem operar</span>
+          <span class="step">Degrau 2 · Direcionar</span>
+          <h3>Análise executiva e acompanhamento</h3>
+          <p class="for">Para quem já tem equipe ou operação rodando e precisa de leitura de métrica e estratégia, não de mais um operador.</p>
+          <div class="price">R$ 1.500 <small>· por ciclo</small></div>
+          <p class="price-note">50% do diagnóstico abatido para quem fez o Degrau 1.</p>
+          <ul>
+            <li>Acompanhamento e análise das métricas do canal</li>
+            <li>Estratégia executiva para a sua equipe executar</li>
+            <li>Prioridades da semana com critério, não achismo</li>
+            <li>Leitura de conversão, Ads, reputação e margem</li>
+            <li>Reuniões de direção com decisões registradas</li>
+          </ul>
+          <p class="not"><b>Sem operar a conta.</b> Eu direciono e cobro o indicador; a execução fica com a sua equipe.</p>
+        </article>
+
+        <article class="pkg reveal">
+          <span class="step">Degrau 3 · Operar o canal</span>
+          <h3>Especialista por canal</h3>
+          <p class="for">Para quem quer o canal cuidado por um especialista, com remuneração ligada ao que o canal vende.</p>
+          <div class="price">R$ 800<small>/mês</small> <small>ou 10% das vendas</small></div>
+          <p class="price-note">Vale o maior dos dois — a virada acontece em R$ 8.000 de vendas gerenciadas.</p>
+          <ul>
+            <li>Implantação e gestão no Mercado Livre e Shopee</li>
+            <li>Criação e otimização de anúncios e loja oficial</li>
+            <li>Precificação com margem e campanhas de Ads</li>
+            <li>Reputação, perguntas e atendimento acompanhados</li>
+            <li>Estoque e expedição acompanhados por indicador</li>
+            <li>Relatório mensal: vendas, conversão, ACOS, ROAS e margem</li>
+          </ul>
+          <p class="not"><b>Revisão a cada 3 meses</b>, com contrato mínimo de 3 meses. Percentual só sobre canais gerenciados, pedidos pagos e não cancelados.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section style="padding-top:0" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="calc reveal">
+        <div>
+          <span class="kicker">Transparência de preço</span>
+          <h3 id="calc-title">Quanto custa o Degrau 3 na sua loja?</h3>
+          <p>Arraste para o volume de vendas mensais do canal. A regra é simples: o maior entre o mínimo de R$ 800 e 10% das vendas gerenciadas. Conforme a loja cresce, a faixa é revista a cada 3 meses — o percentual cai quando o volume sobe.</p>
+          <p style="margin-top:22px">Vendas do canal: <span class="sales-read" id="salesRead">R$ 5.000/mês</span></p>
+          <input type="range" id="salesRange" min="0" max="40000" step="500" value="5000" aria-label="Vendas mensais do canal em reais">
+          <div class="range-scale"><span>R$ 0</span><span>R$ 8.000 · virada</span><span>R$ 40.000</span></div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <span class="label">Investimento mensal</span>
+          <div class="calc-fee" id="feeOut">R$ 800<small>/mês</small></div>
+          <p class="calc-rule" id="feeRule">Vale o mínimo da faixa inicial: 10% de R$ 5.000 seriam R$ 500.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENTO -->
+  <section id="momento" style="padding-top:0">
+    <div class="wrap">
+      <div class="quiz">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <span class="kicker">Seu momento</span>
+          <h2>Em que ponto a sua loja está?</h2>
+          <p>Escolha a situação mais parecida com a sua. A recomendação é o degrau certo para começar — sem empurrar pacote maior do que você precisa.</p>
+        </div>
+        <div class="reveal">
+          <div class="opts" role="group" aria-label="Situação da sua loja">
+            <button class="opt" type="button" data-rec="0" aria-pressed="true">
+              <b>Estou começando ou quase não vendo</b>
+              <span>Produto existe, loja não está estruturada, anúncio não aparece.</span>
+            </button>
+            <button class="opt" type="button" data-rec="1" aria-pressed="false">
+              <b>Vendo, mas de forma desorganizada</b>
+              <span>Margem incerta, catálogo bagunçado, ninguém lê os números.</span>
+            </button>
+            <button class="opt" type="button" data-rec="2" aria-pressed="false">
+              <b>Tenho equipe, falta direção</b>
+              <span>A operação roda, mas sem estratégia nem prioridade clara.</span>
+            </button>
+            <button class="opt" type="button" data-rec="3" aria-pressed="false">
+              <b>Quero alguém cuidando do canal</b>
+              <span>Não tenho quem opere o marketplace com critério.</span>
+            </button>
+          </div>
+          <div class="quiz-result" id="quizResult" style="margin-top:16px" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCADO -->
+  <section id="mercado" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Mercado e concorrência</span>
+        <h2>Por que não uma agência?</h2>
+        <p>Referência de posicionamento a partir do que o mercado pratica hoje — para você comparar com a conta aberta, não com promessa.</p>
+      </div>
+      <div class="market">
+        <article class="mkt reveal">
+          <span class="who">Agências de marketplace</span>
+          <div class="big">Setup a partir de R$ 2.997 + gestão a partir de R$ 2.997/mês</div>
+          <p>Faixas de agência vão de R$ 1.500 a R$ 20.000 conforme o volume de vendas, com estrutura, account manager e fila de atendimento entre você e quem executa.</p>
+        </article>
+        <article class="mkt reveal">
+          <span class="who">Consultorias de entrada</span>
+          <div class="big">Diagnóstico gratuito como isca</div>
+          <p>Muita consultoria oferece diagnóstico grátis para captar o cliente — geralmente raso, feito para vender o contrato seguinte, não para você decidir com clareza.</p>
+        </article>
+        <article class="mkt mine reveal">
+          <span class="who">Aqui</span>
+          <div class="big">Diagnóstico pago, profundo e seu: R$ 800</div>
+          <p>Você paga pelo diagnóstico e fica com o documento e o plano, execute comigo ou não. Depois, só sobe de degrau se o número justificar — direto com o especialista, sem camada no meio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITES -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Limites claros</span>
+        <h2>O que entra — e o que não entra.</h2>
+        <p>Especialista de canal não é funcionário operacional. Limite escrito antes protege a sua operação e a qualidade da entrega.</p>
+      </div>
+      <div class="split">
+        <div class="box reveal">
+          <h3>Entra no trabalho</h3>
+          <ul class="yes">
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Catálogo e anúncios</b> <span>— estrutura, título, foto, descrição e SEO.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Precificação com margem</b> <span>— comissão, frete e custo na conta.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Ads e campanhas</b> <span>— com leitura de ACOS e ROAS.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Indicadores</b> <span>— vendas, conversão, reputação e margem em relatório.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Processo e controle</b> <span>— planilhas e rotina para a operação não depender de memória.</span></div></li>
+          </ul>
+        </div>
+        <div class="box reveal">
+          <h3>Não entra</h3>
+          <ul class="no">
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Embalar e postar pedidos</b> <span>— expedição física é da sua operação.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Emitir nota fiscal</b> <span>— responsabilidade fiscal da sua empresa.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Estoque físico</b> <span>— acompanho o indicador, não conto caixa.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>SAC integral</b> <span>— perguntas e reputação acompanhadas, atendimento completo é outro escopo.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✕</span><div><b>Garantia de vendas</b> <span>— ninguém sério garante. O que eu garanto é método, entrega e número na mesa.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE + FAQ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <span class="kicker">Quem faz</span>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Mauricio Rodrigues, analista de e-commerce e marketplaces.</h2>
+          <p style="color:var(--muted);max-width:36em">Baseado em São Bernardo do Campo/SP, com atuação prática em Mercado Livre: catálogo, Ads, estoque, expedição, SAC e KPIs, com Google Sheets, Drive e Notion como ferramentas de controle. A consultoria PJ nasce dessa operação real — não de teoria de curso.</p>
+          <p style="color:var(--muted);max-width:36em">O modelo em degraus existe por um motivo: cliente que está começando não precisa de contrato grande, precisa da próxima decisão certa, com preço conhecido antes de assinar.</p>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Preciso dar acesso à minha conta no diagnóstico?</summary>
+            <p>Não. O diagnóstico é feito por fora, analisando loja, catálogo, anúncios e concorrência públicos. Acesso à operação só entra nos degraus seguintes, se você decidir seguir.</p>
+          </details>
+          <details>
+            <summary>E se eu fizer só o diagnóstico e executar sozinho?</summary>
+            <p>É um caminho válido e previsto. O documento e o plano são seus, com prioridade, responsável e prazo. Se depois quiser direção ou operação, 50% do diagnóstico é abatido na análise executiva.</p>
+          </details>
+          <details>
+            <summary>Como funciona o percentual do especialista?</summary>
+            <p>Vale o maior entre R$ 800/mês e 10% das vendas gerenciadas — a virada é em R$ 8.000. O percentual incide só sobre canais gerenciados, pedidos pagos e não cancelados, com revisão de faixa a cada 3 meses e contrato mínimo de 3 meses.</p>
+          </details>
+          <details>
+            <summary>Você atende quais canais?</summary>
+            <p>O foco principal é Mercado Livre, com implantação também em Shopee no Degrau 3. Começar por um canal bem feito rende mais do que espalhar esforço em todos ao mesmo tempo.</p>
+          </details>
+          <details>
+            <summary>Existe garantia de resultado?</summary>
+            <p>Não existe garantia de vendas — quem promete isso está vendendo ilusão. O compromisso aqui é escopo fechado, entrega documentada e indicador acompanhado para você decidir com número, não com esperança.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contato" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Comece pelo degrau que a sua loja precisa hoje.</h2>
+        <p>Me chame no LinkedIn contando em que ponto a loja está: começando, vendendo desorganizado ou com equipe sem direção. A resposta já indica o degrau certo — sem empurrar pacote.</p>
+        <a class="btn" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Falar com Mauricio no LinkedIn <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink)">Mauricio Rodrigues</strong> · Consultoria de marketplaces · São Bernardo do Campo/SP</span>
+    <span>
+      <a href="#pacotes">Pacotes</a> &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+
+  /* theme toggle (in-memory; default follows system) */
+  var btn = document.getElementById('themeBtn');
+  function systemDark(){ return window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  btn.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
+    root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* hero panel plays its checks when visible */
+  var panel = document.getElementById('panel');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ panel.classList.add('play'); io.disconnect(); }
+      });
+    }, {threshold:.3});
+    io.observe(panel);
+
+  } else {
+    panel.classList.add('play');
+  }
+
+  /* ticker: duplicate content for a seamless loop */
+  var ticker = document.getElementById('ticker');
+  ticker.innerHTML += ticker.innerHTML;
+
+  /* fee calculator */
+  var range = document.getElementById('salesRange');
+  var salesRead = document.getElementById('salesRead');
+  var feeOut = document.getElementById('feeOut');
+  var feeRule = document.getElementById('feeRule');
+  function brl(n){ return 'R$ ' + n.toLocaleString('pt-BR'); }
+  function updateFee(){
+    var sales = Number(range.value);
+    var pct = Math.round(sales * 0.10);
+    var fee = Math.max(800, pct);
+    salesRead.textContent = brl(sales) + '/mês';
+    feeOut.innerHTML = brl(fee) + '<small>/mês</small>';
+    if (sales < 8000){
+      feeRule.textContent = 'Vale o mínimo da faixa inicial: 10% de ' + brl(sales) + ' seriam ' + brl(pct) + '.';
+    } else if (sales === 8000){
+      feeRule.textContent = 'Ponto de virada: 10% de R$ 8.000 igualam o mínimo de R$ 800.';
+    } else {
+      feeRule.textContent = 'Vale o percentual: 10% de ' + brl(sales) + ' em vendas gerenciadas. Faixa revista a cada 3 meses.';
+    }
+  }
+  range.addEventListener('input', updateFee);
+  updateFee();
+
+  /* moment quiz */
+  var recs = [
+    { step:'Comece pelo Degrau 1', title:'Diagnóstico completo + plano de ação — R$ 800',
+      text:'Antes de investir em execução, você precisa saber o que falta no catálogo, onde o anúncio perde busca e qual preço sustenta margem. O diagnóstico entrega isso em documento, com plano priorizado.' },
+    { step:'Comece pelo Degrau 1', title:'Diagnóstico completo + plano de ação — R$ 800',
+      text:'Vender desorganizado costuma esconder margem negativa em parte do catálogo. O diagnóstico abre a conta produto a produto e ordena as correções por impacto.' },
+    { step:'Degrau 2 é o seu caso', title:'Análise executiva e acompanhamento — R$ 1.500',
+      text:'Sua equipe executa; falta quem leia métrica, defina prioridade e cobre o indicador. Direção executiva sem operar a conta — e com 50% do diagnóstico abatido se você passar por ele antes.' },
+    { step:'Degrau 3 é o seu caso', title:'Especialista por canal — R$ 800/mês ou 10%',
+      text:'O canal passa a ser cuidado por especialista, com remuneração ligada às vendas gerenciadas e relatório mensal de conversão, ACOS, ROAS e margem. Revisão de faixa a cada 3 meses.' }
+  ];
+  var result = document.getElementById('quizResult');
+  var opts = document.querySelectorAll('.opt');
+  function showRec(i){
+    var r = recs[i];
+    result.innerHTML = '<div class="swap"><span class="step">' + r.step + '</span>' +
+      '<h3>' + r.title + '</h3><p>' + r.text + '</p>' +
+      '<a class="btn btn-primary" href="#pacotes" style="min-height:48px">Ver o pacote <span class="arr" aria-hidden="true">→</span></a></div>';
+  }
+  opts.forEach(function(opt){
+    opt.addEventListener('click', function(){
+      opts.forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      opt.setAttribute('aria-pressed','true');
+      showRec(Number(opt.getAttribute('data-rec')));
+    });
+  });
+  showRec(0);
+})();
+</script>
+</body>
+</html>
