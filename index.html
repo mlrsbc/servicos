@@ -6,6 +6,15 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Consultoria de marketplaces de Mauricio Rodrigues: diagnóstico, análise executiva e especialista por canal, com foco em Mercado Livre." />
 <link rel="icon" href="data:," />
+<script>
+  /* tema salvo pelo visitante: aplicado antes da pintura para nao piscar */
+  try {
+    var savedTheme = localStorage.getItem('mr-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+  } catch (e) {}
+</script>
 <title>Mauricio Rodrigues — Consultoria de Marketplaces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,14 +125,15 @@
   }
   .listing .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--surface) 55%,transparent) 50%,transparent 70%);transform:translateX(-110%);animation:shine 3.6s var(--ease) infinite}
   @keyframes shine{55%,100%{transform:translateX(110%)}}
-  .check{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);align-items:flex-start;opacity:0;transform:translateY(10px)}
+  .check{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
   .check:last-child{border-bottom:0}
-  .panel.play .check{animation:rise .65s var(--ease) forwards}
-  .panel.play .check:nth-of-type(1){animation-delay:.25s}
-  .panel.play .check:nth-of-type(2){animation-delay:.75s}
-  .panel.play .check:nth-of-type(3){animation-delay:1.25s}
-  .panel.play .check:nth-of-type(4){animation-delay:1.75s}
-  @keyframes rise{to{opacity:1;transform:none}}
+  /* conteudo visivel desde o inicio: a animacao so realca, nunca esconde (sem vaos em branco) */
+  .panel.play .check{animation:rise .5s var(--ease) both}
+  .panel.play .check:nth-of-type(1){animation-delay:0s}
+  .panel.play .check:nth-of-type(2){animation-delay:.12s}
+  .panel.play .check:nth-of-type(3){animation-delay:.24s}
+  .panel.play .check:nth-of-type(4){animation-delay:.36s}
+  @keyframes rise{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
   .check .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
   .check b{display:block;font-size:.95rem}
   .check span{color:var(--muted);font-size:.88rem}
@@ -139,6 +149,9 @@
 
   /* ---------- sections ---------- */
   section{padding:clamp(56px,8vw,104px) 0}
+  /* ancora nao fica escondida atras do cabecalho fixo */
+  section[id], main[id], .hero[id]{scroll-margin-top:88px}
+  @media(max-width:760px){ section[id], main[id]{scroll-margin-top:80px} }
   .sec-head{max-width:46em;margin-bottom:clamp(30px,4.5vw,52px)}
   h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-.028em;font-weight:900;margin:14px 0 14px}
   .sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
@@ -228,6 +241,58 @@
   .mkt .big{font-size:1.55rem;font-weight:900;letter-spacing:-.02em;margin:12px 0 8px;line-height:1.15}
   .mkt p{margin:0;color:var(--muted);font-size:.95rem}
 
+
+  /* comparison (competitor-level structure, specialist price) */
+  .compare{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface)}
+  .cmp-row{display:grid;grid-template-columns:.85fr 1.25fr 1.15fr}
+  .cmp-row + .cmp-row{border-top:1px solid var(--line)}
+  .cmp-cell{padding:22px 24px;min-width:0}
+  .cmp-cell + .cmp-cell{border-left:1px solid var(--line)}
+  .cmp-head .cmp-cell{padding:16px 24px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface-2)}
+  .cmp-head .cmp-mine{color:var(--brand)}
+  .cmp-what{font-weight:800;letter-spacing:-.01em;font-size:1.05rem}
+  .cmp-what span{display:block;font-weight:500;color:var(--muted);font-size:.9rem;margin-top:4px;letter-spacing:0}
+  .cmp-cell ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.95rem;color:var(--muted)}
+  .cmp-cell li{display:flex;gap:9px}
+  .cmp-cell li::before{content:"—";color:var(--brand);font-weight:700;flex:none}
+  .cmp-cell b{color:var(--ink)}
+  .cmp-mine{background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
+  .cmp-mine .price-line{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.15;margin-bottom:8px}
+  .cmp-mine .price-line small{font-size:.9rem;color:var(--muted);font-weight:600}
+  @media(max-width:860px){
+    .cmp-row{grid-template-columns:1fr}
+    .cmp-head{display:none}
+    .cmp-cell{padding:18px 20px}
+    .cmp-cell + .cmp-cell{border-left:0;border-top:1px dashed var(--line)}
+    .cmp-cell::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+    .cmp-what::before{content:"";margin:0}
+    .cmp-mine::before{color:var(--brand)}
+  }
+  .structure{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .structure span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:600}
+  .structure span b{color:var(--good)}
+  .method-note{margin-top:20px;background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:18px 20px;color:var(--muted);font-size:.94rem;max-width:none}
+  .method-note b{color:var(--ink)}
+
+  /* scenario examples (labelled, no invented clients/metrics) */
+  .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:920px){.examples{grid-template-columns:1fr}}
+  .example{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:0}
+  .ex-tag{align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--signal-ink);background:var(--signal);border-radius:999px;padding:5px 12px}
+  .example h3{margin:16px 0 8px;font-size:1.2rem;letter-spacing:-.01em;line-height:1.25}
+  .example .scenario{margin:0;color:var(--muted);font-size:.96rem}
+  .example .delivery{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+  .example .delivery b{display:block;font-size:.85rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:9px}
+  .example ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.94rem}
+  .example li{display:flex;gap:9px}
+  .example li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
+  .example .ex-price{margin-top:auto;padding-top:20px;font-weight:800}
+  .example .ex-price span{display:block;font-weight:500;color:var(--muted);font-size:.9rem;margin-top:2px}
+
+  .source-note{margin-top:18px;font-size:.86rem;color:var(--muted);max-width:62em}
+  .source-note a{color:var(--brand);font-weight:600}
+  .calc-note{margin-top:14px;font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+
   /* limits + process */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:860px){.split{grid-template-columns:1fr}}
@@ -240,6 +305,7 @@
   .box li span{color:var(--muted)}
   .box li b{font-weight:700}
 
+  .faq h3{font-size:1.45rem;letter-spacing:-.02em;margin:10px 0 8px}
   .faq details{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
   .faq summary::-webkit-details-marker{display:none}
@@ -282,6 +348,7 @@
       <a href="#pacotes">Pacotes</a>
       <a href="#momento">Seu momento</a>
       <a href="#mercado">Mercado</a>
+      <a href="#exemplos">Exemplos</a>
       <a class="nav-cta" href="#contato">Contato</a>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
     </nav>
@@ -408,10 +475,10 @@
           <span class="step">Degrau 2 · Direcionar</span>
           <h3>Análise executiva e acompanhamento</h3>
           <p class="for">Para quem já tem equipe ou operação rodando e precisa de leitura de métrica e estratégia, não de mais um operador.</p>
-          <div class="price">R$ 1.500 <small>· por ciclo</small></div>
+          <div class="price">R$ 1.500<small>/mês</small> <small>· ciclo mensal</small></div>
           <p class="price-note">50% do diagnóstico abatido para quem fez o Degrau 1.</p>
           <ul>
-            <li>Acompanhamento e análise das métricas do canal</li>
+            <li>Ciclo mensal de acompanhamento e análise das métricas do canal</li>
             <li>Estratégia executiva para a sua equipe executar</li>
             <li>Prioridades da semana com critério, não achismo</li>
             <li>Leitura de conversão, Ads, reputação e margem</li>
@@ -425,7 +492,7 @@
           <h3>Especialista por canal</h3>
           <p class="for">Para quem quer o canal cuidado por um especialista, com remuneração ligada ao que o canal vende.</p>
           <div class="price">R$ 800<small>/mês</small> <small>ou 10% das vendas</small></div>
-          <p class="price-note">Vale o maior dos dois — a virada acontece em R$ 8.000 de vendas gerenciadas.</p>
+          <p class="price-note">Faixa inicial, começando em R$ 800 ou 10% — vale o maior dos dois, com virada em R$ 8.000 de vendas gerenciadas. Com volume maior, o percentual cai na revisão trimestral.</p>
           <ul>
             <li>Implantação e gestão no Mercado Livre e Shopee</li>
             <li>Criação e otimização de anúncios e loja oficial</li>
@@ -447,7 +514,7 @@
         <div>
           <span class="kicker">Transparência de preço</span>
           <h3 id="calc-title">Quanto custa o Degrau 3 na sua loja?</h3>
-          <p>Arraste para o volume de vendas mensais do canal. A regra é simples: o maior entre o mínimo de R$ 800 e 10% das vendas gerenciadas. Conforme a loja cresce, a faixa é revista a cada 3 meses — o percentual cai quando o volume sobe.</p>
+          <p>Arraste para o volume de vendas mensais do canal. Esta é a <strong>faixa inicial</strong>, começando em R$ 800/mês ou 10% das vendas gerenciadas — vale o maior dos dois. Conforme o volume sobe, o percentual cai: a faixa é revista a cada 3 meses e renegociada para baixo, sem tabela fixa prometida aqui.</p>
           <p style="margin-top:22px">Vendas do canal: <span class="sales-read" id="salesRead">R$ 5.000/mês</span></p>
           <input type="range" id="salesRange" min="0" max="40000" step="500" value="5000" aria-label="Vendas mensais do canal em reais">
           <div class="range-scale"><span>R$ 0</span><span>R$ 8.000 · virada</span><span>R$ 40.000</span></div>
@@ -456,6 +523,7 @@
           <span class="label">Investimento mensal</span>
           <div class="calc-fee" id="feeOut">R$ 800<small>/mês</small></div>
           <p class="calc-rule" id="feeRule">Vale o mínimo da faixa inicial: 10% de R$ 5.000 seriam R$ 500.</p>
+          <p class="calc-note">Simulação da faixa inicial. Em volumes maiores, o valor mostrado é o teto dessa faixa — o percentual efetivo é renegociado para baixo na revisão trimestral, conforme o volume real do canal.</p>
         </div>
       </div>
     </div>
@@ -495,31 +563,165 @@
     </div>
   </section>
 
-  <!-- MERCADO -->
+  <!-- MERCADO: comparacao profissional com evidencia publica -->
   <section id="mercado" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">Mercado e concorrência</span>
-        <h2>Por que não uma agência?</h2>
-        <p>Referência de posicionamento a partir do que o mercado pratica hoje — para você comparar com a conta aberta, não com promessa.</p>
+        <h2>Mesmo nível de estrutura. Preço de especialista, não de agência.</h2>
+        <p>Comparação com propostas públicas reais do mercado, com fonte e data no fim da seção. Os valores daqui não baixaram para acompanhar ninguém: diagnóstico R$ 800, análise executiva R$ 1.500/mês e especialista R$ 800/mês ou 10% — escopo fechado, direto com quem executa, sem virar funcionário operacional da sua loja.</p>
       </div>
-      <div class="market">
-        <article class="mkt reveal">
-          <span class="who">Agências de marketplace</span>
-          <div class="big">Setup a partir de R$ 2.997 + gestão a partir de R$ 2.997/mês</div>
-          <p>Faixas de agência vão de R$ 1.500 a R$ 20.000 conforme o volume de vendas, com estrutura, account manager e fila de atendimento entre você e quem executa.</p>
+
+      <div class="compare reveal" role="table" aria-label="Comparação entre propostas de mercado e os pacotes de Mauricio Rodrigues">
+        <div class="cmp-row cmp-head" role="row">
+          <div class="cmp-cell" role="columnheader">O que você compara</div>
+          <div class="cmp-cell" role="columnheader">Mercado — propostas públicas</div>
+          <div class="cmp-cell cmp-mine" role="columnheader">Aqui — Mauricio Rodrigues</div>
+        </div>
+
+        <div class="cmp-row" role="row">
+          <div class="cmp-cell cmp-what" role="cell">Diagnóstico / estudo<span>Entender antes de gastar com execução</span></div>
+          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
+            <ul>
+              <li><div><b>Agrega, estudo de canal por módulos: R$ 1.200 a R$ 3.000</b> — Prateleira R$ 1.200 por site de venda, Concorrência mais R$ 800 por site, Dinheiro na mesa R$ 2.500 e Plano R$ 3.000.</div></li>
+              <li><div>Diagnóstico gratuito de consultoria de entrada, geralmente raso e feito para vender o contrato seguinte.</div></li>
+            </ul>
+          </div>
+          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
+            <div class="price-line">R$ 800 <small>· pagamento único</small></div>
+            <ul>
+              <li><div>Diagnóstico completo em um documento só: catálogo, títulos e SEO, fotos, preço com margem, concorrência e reputação.</div></li>
+              <li><div>Plano de ação priorizado, com responsável e prazo — seu, execute comigo ou não.</div></li>
+              <li><div>50% abatido na análise executiva para quem sobe de degrau.</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cmp-row" role="row">
+          <div class="cmp-cell cmp-what" role="cell">Implantação / setup<span>Colocar a loja de pé no canal</span></div>
+          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
+            <ul>
+              <li><div><b>Goodds: setup a partir de R$ 2.997 por canal</b>, antes da gestão mensal começar.</div></li>
+            </ul>
+          </div>
+          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
+            <div class="price-line">Sem setup de R$ 2.997</div>
+            <ul>
+              <li><div>Implantação e gestão no Mercado Livre e Shopee dentro do Degrau 3, na faixa inicial de R$ 800/mês ou 10% das vendas gerenciadas.</div></li>
+              <li><div>Escopo fechado antes de começar: pedido fora do degrau vira próximo degrau ou aditivo, nunca favor.</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cmp-row" role="row">
+          <div class="cmp-cell cmp-what" role="cell">Gestão mensal do canal<span>Quem cuida da loja todo mês</span></div>
+          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
+            <ul>
+              <li><div><b>Goodds: gestão a partir de R$ 2.997/mês</b>; operação completa (fullcommerce) a <b>R$ 7.997/mês</b>.</div></li>
+              <li><div><b>Faixas de agência de R$ 1.500 a R$ 20.000/mês</b>, conforme o volume de vendas, mais comissão em parte das propostas.</div></li>
+              <li><div><b>Agrega: loja oficial operada a partir de 5%</b> das vendas nos sites de venda, com implantação e prazo definidos em proposta.</div></li>
+              <li><div>Proposta pública de gestão encontrada na pesquisa: <b>1 loja por R$ 1.299/mês</b> ou modelo híbrido de <b>R$ 899/mês + 5%</b> de comissão.</div></li>
+            </ul>
+          </div>
+          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
+            <div class="price-line">R$ 800/mês <small>ou 10% · faixa inicial</small></div>
+            <ul>
+              <li><div>Especialista por canal abaixo da entrada das agências e da proposta de 1 loja — e sem setup.</div></li>
+              <li><div>Conforme o volume sobe, o percentual cai na revisão trimestral; a simulação da faixa inicial está na calculadora acima.</div></li>
+              <li><div>Quem já tem equipe pode ficar no Degrau 2: <b>análise executiva por R$ 1.500/mês</b>, direção e métrica sem operar a conta.</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cmp-row" role="row">
+          <div class="cmp-cell cmp-what" role="cell">Estrutura e limites<span>O que sustenta a entrega</span></div>
+          <div class="cmp-cell" role="cell" data-label="Mercado — propostas públicas">
+            <ul>
+              <li><div>Estrutura de agência: account manager e fila de atendimento entre você e quem executa.</div></li>
+              <li><div>Escopo genérico de “gestão completa”, que pode virar operação integral sem limite escrito.</div></li>
+            </ul>
+          </div>
+          <div class="cmp-cell cmp-mine" role="cell" data-label="Aqui — Mauricio Rodrigues">
+            <div class="price-line">Direto com o especialista</div>
+            <ul>
+              <li><div>Mesma estrutura de trabalho — catálogo, margem, Ads, reputação e relatório — sem camada no meio.</div></li>
+              <li><div>Limites escritos antes de assinar: especialista de canal, não funcionário operacional. O que entra e o que não entra está na próxima seção.</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="structure reveal" aria-label="Estrutura de trabalho incluída">
+        <span><b>✓</b> Catálogo e SEO</span>
+        <span><b>✓</b> Precificação com margem</span>
+        <span><b>✓</b> Ads com ACOS e ROAS</span>
+        <span><b>✓</b> Reputação acompanhada</span>
+        <span><b>✓</b> Relatório mensal</span>
+        <span><b>✓</b> Plano priorizado</span>
+        <span><b>✓</b> Escopo e preço fechados</span>
+      </div>
+
+      <p class="method-note reveal"><b>Como esta comparação foi montada:</b> investiguei propostas públicas de concorrentes com evidência (preço, escopo e fonte), entendi como cada modelo funciona e construí a versão adaptada ao modelo em degraus — sem copiar texto, marca ou código de ninguém. Onde o mercado cobra setup e mensalidade de agência, aqui a entrada é o diagnóstico de R$ 800 e a gestão começa em R$ 800/mês ou 10%.</p>
+
+      <p class="source-note">Fontes, consultadas em 16/12/2026 — valores de mercado mudam, confira na fonte antes de comparar: <a href="https://www.goodds.com.br/guias/assistente-ou-agencia-de-mercado-livre" target="_blank" rel="noopener">Goodds — setup a partir de R$ 2.997 por canal e gestão a partir de R$ 2.997/mês</a> (página atualizada em 15/12/2026); <a href="https://www.goodds.com.br/fullcommerce" target="_blank" rel="noopener">Goodds Fullcommerce — R$ 7.997/mês</a>; <a href="https://www.agrega.com.br/precos" target="_blank" rel="noopener">Agrega — estudo de canal por módulos de R$ 1.200 a R$ 3.000 e loja operada a partir de 5% das vendas</a> (página atualizada em 17/11/2026; detalhes dos módulos em <a href="https://www.agrega.com.br/estudo-de-canal" target="_blank" rel="noopener">Estudo de canal</a>); faixa de agência de R$ 1.500 a R$ 20.000 conforme o volume: levantamento da Mais Resultado citado pela Agrega (artigo original atualizado em 24/03/2026); <a href="https://copy-of-copy-of-transfor-pub8yq4.gamma.site/" target="_blank" rel="noopener">proposta pública de gestão — 1 loja por R$ 1.299/mês ou híbrido de R$ 899/mês + 5%</a> (sem data de atualização publicada na página).</p>
+    </div>
+  </section>
+
+  <!-- EXEMPLOS: cenarios e entregas, sem cliente ou metrica inventados -->
+  <section id="exemplos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Exemplos de cenário e entrega</span>
+        <h2>Como o trabalho aparece na prática.</h2>
+        <p>Os três quadros abaixo são <strong>exemplos de cenário e de entrega</strong> — não são depoimentos, clientes reais nem resultados prometidos. Servem para você reconhecer a sua situação e saber exatamente o que recebe em cada degrau.</p>
+      </div>
+      <div class="examples">
+        <article class="example reveal">
+          <span class="ex-tag">Exemplo · cenário ilustrativo</span>
+          <h3>Loja começando no Mercado Livre</h3>
+          <p class="scenario">Produto existe, mas a loja não está estruturada: catálogo incompleto, anúncio que não aparece na busca e preço definido sem a conta da margem.</p>
+          <div class="delivery">
+            <b>Entrega do exemplo</b>
+            <ul>
+              <li>Documento de diagnóstico: catálogo × faltantes, títulos e SEO, fotos e concorrência direta</li>
+              <li>Preço, frete, comissão e margem abertos produto a produto</li>
+              <li>Plano de ação priorizado, com responsável e prazo, apresentado em reunião</li>
+            </ul>
+          </div>
+          <p class="ex-price">Degrau 1 — R$ 800 <span>pagamento único, sem execução incluída</span></p>
         </article>
-        <article class="mkt reveal">
-          <span class="who">Consultorias de entrada</span>
-          <div class="big">Diagnóstico gratuito como isca</div>
-          <p>Muita consultoria oferece diagnóstico grátis para captar o cliente — geralmente raso, feito para vender o contrato seguinte, não para você decidir com clareza.</p>
+
+        <article class="example reveal">
+          <span class="ex-tag">Exemplo · cenário ilustrativo</span>
+          <h3>Vendendo, mas sem saber a margem</h3>
+          <p class="scenario">A loja vende de forma desorganizada: preço copiado do concorrente, Ads sem leitura de ACOS e ROAS e ninguém sabe qual produto dá lucro.</p>
+          <div class="delivery">
+            <b>Entrega do exemplo</b>
+            <ul>
+              <li>Diagnóstico que abre a conta de cada produto e ordena as correções por impacto</li>
+              <li>Na sequência, ciclo mensal de direção: métricas lidas, prioridades da semana e decisões registradas</li>
+              <li>Sua equipe executa; a direção e a cobrança do indicador ficam com o especialista</li>
+            </ul>
+          </div>
+          <p class="ex-price">Degrau 1 → Degrau 2 — R$ 800, depois R$ 1.500/mês <span>com 50% do diagnóstico abatido na análise executiva</span></p>
         </article>
-        <article class="mkt mine reveal">
-          <span class="who">Aqui</span>
-          <div class="big">Diagnóstico pago, profundo e seu: R$ 800</div>
-          <p>Você paga pelo diagnóstico e fica com o documento e o plano, execute comigo ou não. Depois, só sobe de degrau se o número justificar — direto com o especialista, sem camada no meio.</p>
+
+        <article class="example reveal">
+          <span class="ex-tag">Exemplo · cenário ilustrativo</span>
+          <h3>Canal sem dono na operação</h3>
+          <p class="scenario">Não há quem cuide do marketplace com critério: anúncios parados, reputação sem acompanhamento e campanhas rodando sem leitura.</p>
+          <div class="delivery">
+            <b>Entrega do exemplo</b>
+            <ul>
+              <li>Implantação e gestão do canal: anúncios, loja, precificação com margem e Ads</li>
+              <li>Reputação, perguntas, estoque e expedição acompanhados por indicador</li>
+              <li>Relatório mensal de vendas, conversão, ACOS, ROAS e margem</li>
+            </ul>
+          </div>
+          <p class="ex-price">Degrau 3 — R$ 800/mês ou 10% <span>faixa inicial, vale o maior dos dois; revisão a cada 3 meses</span></p>
         </article>
       </div>
+      <p class="source-note">Exemplos montados a partir dos escopos fechados dos pacotes acima. Nenhum nome, depoimento ou número de resultado foi inventado: quando houver cases reais autorizados, eles entram aqui com a fonte.</p>
     </div>
   </section>
 
@@ -567,6 +769,8 @@
           <p style="color:var(--muted);max-width:36em">O modelo em degraus existe por um motivo: cliente que está começando não precisa de contrato grande, precisa da próxima decisão certa, com preço conhecido antes de assinar.</p>
         </div>
         <div class="faq reveal">
+          <span class="kicker">Dúvidas</span>
+          <h3>Perguntas frequentes</h3>
           <details>
             <summary>Preciso dar acesso à minha conta no diagnóstico?</summary>
             <p>Não. O diagnóstico é feito por fora, analisando loja, catálogo, anúncios e concorrência públicos. Acesso à operação só entra nos degraus seguintes, se você decidir seguir.</p>
@@ -577,7 +781,7 @@
           </details>
           <details>
             <summary>Como funciona o percentual do especialista?</summary>
-            <p>Vale o maior entre R$ 800/mês e 10% das vendas gerenciadas — a virada é em R$ 8.000. O percentual incide só sobre canais gerenciados, pedidos pagos e não cancelados, com revisão de faixa a cada 3 meses e contrato mínimo de 3 meses.</p>
+            <p>É a faixa inicial, começando em R$ 800/mês ou 10% das vendas gerenciadas — vale o maior dos dois, com virada em R$ 8.000. Conforme o volume sobe, o percentual cai na revisão de faixa a cada 3 meses, sem tabela fixa prometida. O percentual incide só sobre canais gerenciados, pedidos pagos e não cancelados, com contrato mínimo de 3 meses.</p>
           </details>
           <details>
             <summary>Você atende quais canais?</summary>
@@ -619,12 +823,14 @@
   "use strict";
   var root = document.documentElement;
 
-  /* theme toggle (in-memory; default follows system) */
+  /* theme toggle: default follows system, choice persists across reloads */
   var btn = document.getElementById('themeBtn');
   function systemDark(){ return window.matchMedia('(prefers-color-scheme: dark)').matches; }
   btn.addEventListener('click', function(){
     var current = root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
-    root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('mr-theme', next); } catch (e) {}
   });
 
   /* hero panel plays its checks when visible */
@@ -634,9 +840,11 @@
       entries.forEach(function(e){
         if (e.isIntersecting){ panel.classList.add('play'); io.disconnect(); }
       });
-    }, {threshold:.3});
+    }, {threshold:.15});
     io.observe(panel);
 
+    /* fallback: mesmo se o observador falhar, o card nunca fica parado */
+    setTimeout(function(){ panel.classList.add('play'); }, 900);
   } else {
     panel.classList.add('play');
   }
@@ -660,9 +868,9 @@
     if (sales < 8000){
       feeRule.textContent = 'Vale o mínimo da faixa inicial: 10% de ' + brl(sales) + ' seriam ' + brl(pct) + '.';
     } else if (sales === 8000){
-      feeRule.textContent = 'Ponto de virada: 10% de R$ 8.000 igualam o mínimo de R$ 800.';
+      feeRule.textContent = 'Ponto de virada da faixa inicial: 10% de R$ 8.000 igualam o mínimo de R$ 800.';
     } else {
-      feeRule.textContent = 'Vale o percentual: 10% de ' + brl(sales) + ' em vendas gerenciadas. Faixa revista a cada 3 meses.';
+      feeRule.textContent = 'Na faixa inicial, 10% de ' + brl(sales) + ' seriam ' + brl(pct) + ' — teto da simulação. Com esse volume, o percentual cai na revisão trimestral.';
     }
   }
   range.addEventListener('input', updateFee);
@@ -674,8 +882,8 @@
       text:'Antes de investir em execução, você precisa saber o que falta no catálogo, onde o anúncio perde busca e qual preço sustenta margem. O diagnóstico entrega isso em documento, com plano priorizado.' },
     { step:'Comece pelo Degrau 1', title:'Diagnóstico completo + plano de ação — R$ 800',
       text:'Vender desorganizado costuma esconder margem negativa em parte do catálogo. O diagnóstico abre a conta produto a produto e ordena as correções por impacto.' },
-    { step:'Degrau 2 é o seu caso', title:'Análise executiva e acompanhamento — R$ 1.500',
-      text:'Sua equipe executa; falta quem leia métrica, defina prioridade e cobre o indicador. Direção executiva sem operar a conta — e com 50% do diagnóstico abatido se você passar por ele antes.' },
+    { step:'Degrau 2 é o seu caso', title:'Análise executiva e acompanhamento — R$ 1.500/mês',
+      text:'Sua equipe executa; falta quem leia métrica, defina prioridade e cobre o indicador. Ciclo mensal de direção executiva, sem operar a conta — e com 50% do diagnóstico abatido se você passar por ele antes.' },
     { step:'Degrau 3 é o seu caso', title:'Especialista por canal — R$ 800/mês ou 10%',
       text:'O canal passa a ser cuidado por especialista, com remuneração ligada às vendas gerenciadas e relatório mensal de conversão, ACOS, ROAS e margem. Revisão de faixa a cada 3 meses.' }
   ];
