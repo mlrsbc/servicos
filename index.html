@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Consultoria de marketplaces de Mauricio Rodrigues: responda algumas perguntas e descubra em que ponto da jornada sua operação está e qual plano se encaixa — da loja inicial ao milhão em vendas." />
-<link rel="icon" href="data:," />
+<meta name="description" content="MR Consultoria de Marketplaces: consultoria para empresas que estão começando a vender online, com diagnóstico, precificação com margem e planos por etapa da operação." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Ctext x='29' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EMR%3C/text%3E%3Ccircle cx='52' cy='38' r='4' fill='%23F5C400'/%3E%3C/svg%3E" />
 <script>
   /* tema salvo pelo visitante: aplicado antes da pintura para nao piscar */
   try {
@@ -15,31 +15,31 @@
     }
   } catch (e) {}
 </script>
-<title>Mauricio Rodrigues — Consultoria de Marketplaces</title>
+<title>MR Consultoria de Marketplaces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f6fb; --surface:#ffffff; --surface-2:#e9edf7; --ink:#0d1526; --muted:#4c5872;
-    --line:#d7deee; --brand:#1d46c8; --brand-ink:#ffffff; --brand-soft:#dbe4ff;
-    --signal:#f5c400; --signal-ink:#231a00; --good:#0e7a4d; --good-soft:#dcf2e7;
-    --shadow:0 24px 60px -24px rgba(13,32,90,.28);
-    --radius:20px; --ease:cubic-bezier(.22,1,.36,1);
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#f2f2f0; --ink:#111111; --muted:#55554f;
+    --line:#e2e2de; --brand:#111111; --brand-ink:#ffffff; --brand-soft:#f2f2f0;
+    --signal:#f5c400; --signal-ink:#111111;
+    --shadow:0 24px 60px -28px rgba(17,17,17,.35);
+    --radius:14px; --ease:cubic-bezier(.22,1,.36,1);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#0c101d; --surface:#141a2c; --surface-2:#1b2339; --ink:#eef1fa; --muted:#a7b1c9;
-      --line:#28324e; --brand:#7ea0ff; --brand-ink:#0a1230; --brand-soft:#22315e;
-      --signal:#e8bd2e; --signal-ink:#231a00; --good:#4cc38a; --good-soft:#173527;
-      --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+      --bg:#111111; --surface:#1a1a1a; --surface-2:#262624; --ink:#ffffff; --muted:#c6c6c0;
+      --line:#333331; --brand:#ffffff; --brand-ink:#111111; --brand-soft:#262624;
+      --signal:#f5c400; --signal-ink:#111111;
+      --shadow:0 24px 60px -28px rgba(0,0,0,.8);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#0c101d; --surface:#141a2c; --surface-2:#1b2339; --ink:#eef1fa; --muted:#a7b1c9;
-    --line:#28324e; --brand:#7ea0ff; --brand-ink:#0a1230; --brand-soft:#22315e;
-    --signal:#e8bd2e; --signal-ink:#231a00; --good:#4cc38a; --good-soft:#173527;
-    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+    --bg:#111111; --surface:#1a1a1a; --surface-2:#262624; --ink:#ffffff; --muted:#c6c6c0;
+    --line:#333331; --brand:#ffffff; --brand-ink:#111111; --brand-soft:#262624;
+    --signal:#f5c400; --signal-ink:#111111;
+    --shadow:0 24px 60px -28px rgba(0,0,0,.8);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -51,9 +51,8 @@
   }
   ::selection{background:var(--signal);color:var(--signal-ink)}
   a{color:inherit}
-  :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px;box-shadow:0 0 0 6px var(--signal)}
   .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
-  .mono{font-family:"IBM Plex Mono",monospace}
 
   /* ---------- nav ---------- */
   header{
@@ -63,63 +62,67 @@
     border-bottom:1px solid var(--line);
   }
   .nav{display:flex;align-items:center;gap:18px;min-height:64px}
-  .brandmark{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
-  .steps-mark{display:flex;align-items:flex-end;gap:2.5px;height:22px}
-  .steps-mark i{display:block;width:7px;border-radius:2px;background:var(--brand)}
-  .steps-mark i:nth-child(1){height:8px;opacity:.45}
-  .steps-mark i:nth-child(2){height:15px;opacity:.75}
-  .steps-mark i:nth-child(3){height:22px;background:var(--signal)}
-  .brandmark small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+  .brandmark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+  .mr-logo{
+    flex:none;width:46px;height:46px;border-radius:8px;background:#111111;color:#ffffff;
+    border:1px solid #2c2c2c;display:flex;align-items:center;justify-content:center;
+    font-size:1.12rem;font-weight:800;letter-spacing:-.02em;
+  }
+  .mr-logo i{font-style:normal;color:var(--signal)}
+  .mr-logo.small{width:40px;height:40px;font-size:.98rem}
+  .brandmark small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;letter-spacing:.14em;margin-top:2px}
   .nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
   .nav nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 13px;border-radius:999px;color:var(--muted);transition:color .25s,background .25s}
   .nav nav a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav nav a.nav-cta{background:var(--brand);color:var(--brand-ink);border-radius:10px;box-shadow:inset 0 -3px 0 var(--signal)}
+  .nav nav a.nav-cta:hover{background:var(--brand);color:var(--brand-ink)}
   .theme-btn{
-    margin-left:6px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    margin-left:6px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);
     background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.05rem;line-height:1;
     display:grid;place-items:center;transition:transform .35s var(--ease),background .25s;
   }
   .theme-btn:hover{transform:rotate(24deg)}
   @media(max-width:860px){ .nav nav a:not(.nav-cta){display:none} }
-  @media(max-width:760px){ .brandmark small{display:none} }
+  @media(max-width:760px){ .brandmark{font-size:.94rem} .mr-logo{width:42px;height:42px} }
 
   /* ---------- hero ---------- */
   .hero{padding:clamp(44px,7vw,88px) 0 clamp(36px,5vw,60px);overflow:hidden}
-  .kicker{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:600}
-  .kicker::before{content:"";width:26px;height:2px;background:var(--signal)}
-  h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.03;letter-spacing:-.032em;font-weight:900;margin:18px 0 20px;max-width:15em}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700}
+  .kicker::before{content:"";width:30px;height:5px;border-radius:3px;background:var(--signal)}
+  h1{font-size:clamp(2.15rem,5.4vw,4rem);line-height:1.06;letter-spacing:-.028em;font-weight:800;margin:18px 0 20px;max-width:15em}
   h1 .hl{position:relative;white-space:nowrap}
   h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;background:var(--signal);z-index:-1;border-radius:3px;transform:scaleX(0);transform-origin:left;animation:swipe .9s var(--ease) .55s forwards}
   @keyframes swipe{to{transform:scaleX(1)}}
   .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:38em;margin:0 0 30px}
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .btn{
-    display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:12px;
     font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;
     font-family:inherit;
     transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s,border-color .25s;
   }
-  .btn-primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--brand) 70%,transparent)}
-  .btn-primary:hover{transform:translateY(-3px)}
+  .btn-primary{background:var(--brand);color:var(--brand-ink);box-shadow:inset 0 -4px 0 var(--signal)}
+  .btn-primary:hover{transform:translateY(-3px);background:var(--signal);color:var(--signal-ink);box-shadow:inset 0 -4px 0 var(--ink)}
   .btn-primary .arr{transition:transform .3s var(--ease)}
   .btn-primary:hover .arr{transform:translateX(4px)}
   .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--surface-2)}
   .hero-note{margin-top:20px;font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center}
-  .hero-note .dot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none;animation:pulse 2.2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 45%,transparent)}55%{box-shadow:0 0 0 7px transparent}}
+  .hero-note .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none;animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--signal) 55%,transparent)}55%{box-shadow:0 0 0 7px transparent}}
 
   /* faixa da jornada no hero */
-  .journey-strip{margin-top:clamp(36px,5vw,56px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+  .journey-strip{margin-top:clamp(36px,5vw,56px);background:#111111;color:#ffffff;border:1px solid #2c2c2c;border-radius:16px;padding:24px clamp(18px,3vw,30px);box-shadow:var(--shadow)}
   .journey-strip .js-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px}
   .journey-strip .js-head strong{font-size:.98rem;letter-spacing:-.01em}
-  .journey-strip .js-head span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .journey-strip .js-head span{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#c6c6c0}
   .js-track{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
   .js-step{position:relative;padding-top:16px}
-  .js-step::before{content:"";position:absolute;top:5px;left:0;right:0;height:3px;border-radius:3px;background:var(--surface-2)}
-  .js-step::after{content:"";position:absolute;top:1px;left:0;width:11px;height:11px;border-radius:50%;background:var(--surface);border:3px solid var(--brand)}
+  .js-step::before{content:"";position:absolute;top:5px;left:0;right:0;height:3px;border-radius:3px;background:#333331}
+  .js-step::after{content:"";position:absolute;top:1px;left:0;width:11px;height:11px;border-radius:50%;background:#111111;border:3px solid #ffffff}
   .js-step:last-child::after{background:var(--signal);border-color:var(--signal)}
   .js-step b{display:block;font-size:.86rem;line-height:1.25;letter-spacing:-.01em}
-  .js-step span{display:block;color:var(--muted);font-size:.78rem;margin-top:3px;line-height:1.35}
+  .js-step span{display:block;color:#c6c6c0;font-size:.78rem;margin-top:3px;line-height:1.35}
   @media(max-width:860px){
     .js-track{grid-template-columns:1fr;gap:2px}
     .js-step{padding:10px 0 10px 26px}
@@ -134,7 +137,7 @@
   section[id], main[id]{scroll-margin-top:88px}
   @media(max-width:760px){ section[id], main[id]{scroll-margin-top:80px} }
   .sec-head{max-width:46em;margin-bottom:clamp(28px,4.5vw,48px)}
-  h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-.028em;font-weight:900;margin:14px 0 14px}
+  h2{font-size:clamp(1.85rem,3.8vw,2.8rem);line-height:1.1;letter-spacing:-.024em;font-weight:800;margin:14px 0 14px}
   .sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
   .reveal{opacity:1}
   @supports (animation-timeline: view()){
@@ -144,19 +147,19 @@
 
   /* ---------- fluxo interativo (quiz) ---------- */
   .flow{
-    background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
     padding:clamp(24px,4.5vw,48px);position:relative;overflow:hidden;
   }
   .flow::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--surface-2)}
-  .flow-progress{position:absolute;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--brand),var(--signal));width:0;transition:width .6s var(--ease);z-index:1}
+  .flow-progress{position:absolute;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--ink) 55%,var(--signal));width:0;transition:width .6s var(--ease);z-index:1}
   .flow-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-  .flow-step-label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .flow-step-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700}
   .flow-back{
     background:none;border:none;font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);
     cursor:pointer;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;gap:7px;
     transition:color .25s,opacity .25s;
   }
-  .flow-back:hover{color:var(--brand)}
+  .flow-back:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:4px}
   .flow-back[hidden]{display:none}
   .flow-stage{min-height:340px}
   @media(max-width:640px){.flow-stage{min-height:0}}
@@ -169,20 +172,20 @@
   .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   @media(max-width:700px){.opts{grid-template-columns:1fr}}
   .opt{
-    text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:18px 20px;
+    text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:18px 20px;
     font:inherit;cursor:pointer;color:var(--ink);min-height:64px;width:100%;
     display:flex;gap:14px;align-items:flex-start;
     transition:border-color .25s,background .25s,transform .3s var(--ease),box-shadow .3s var(--ease);
   }
-  .opt:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--brand) 65%,transparent)}
+  .opt:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 14px 28px -20px rgba(17,17,17,.45)}
   .opt:active{transform:translateY(-1px) scale(.995)}
-  .opt.picked{border-color:var(--brand);background:var(--brand-soft)}
+  .opt.picked{border-color:var(--ink);background:var(--surface-2);box-shadow:inset 0 -4px 0 var(--signal)}
   .opt .opt-ic{
-    flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--brand);
-    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;margin-top:1px;
+    flex:none;width:34px;height:34px;border-radius:7px;background:var(--brand);color:var(--brand-ink);
+    display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-top:1px;
     transition:background .25s,color .25s;
   }
-  .opt:hover .opt-ic,.opt.picked .opt-ic{background:var(--brand);color:var(--brand-ink)}
+  .opt:hover .opt-ic,.opt.picked .opt-ic{background:var(--signal);color:var(--signal-ink)}
   .opt b{display:block;font-size:1.04rem;line-height:1.3;letter-spacing:-.01em}
   .opt span.desc{color:var(--muted);font-size:.92rem;display:block;margin-top:3px;line-height:1.45}
   .flow-answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -191,7 +194,7 @@
     display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);
     border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;animation:chipIn .4s var(--ease) both;
   }
-  .chip-answer i{font-style:normal;color:var(--good);font-weight:800}
+  .chip-answer i{font-style:normal;background:var(--signal);color:var(--signal-ink);font-weight:800;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem}
   @keyframes chipIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
 
   /* resultado */
@@ -207,7 +210,7 @@
   .mini-step:last-child::before{display:none}
   .mini-step .ball{
     flex:none;width:29px;height:29px;border-radius:50%;border:3px solid var(--line);background:var(--surface);
-    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--muted);
+    display:grid;place-items:center;font-size:.72rem;font-weight:600;color:var(--muted);
     position:relative;z-index:1;transition:all .4s var(--ease);
   }
   .mini-step.done .ball{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
@@ -221,26 +224,28 @@
     font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;vertical-align:2px;
   }
   .plan-card{
-    border:2px solid var(--brand);border-radius:24px;padding:clamp(22px,3.5vw,32px);background:var(--bg);
+    border:2px solid var(--ink);border-radius:16px;padding:clamp(22px,3.5vw,32px);background:var(--bg);
     position:relative;overflow:hidden;
   }
-  .plan-card::after{content:"";position:absolute;width:220px;height:220px;border:2px solid color-mix(in srgb,var(--brand) 18%,transparent);border-radius:50%;right:-90px;top:-110px;pointer-events:none}
-  .plan-card .plan-tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .plan-card::after{content:"";position:absolute;width:14px;height:14px;background:var(--signal);border-radius:50%;right:22px;top:22px;pointer-events:none}
+  .plan-card .plan-tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700}
   .plan-card h4{font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-.024em;line-height:1.15;margin:9px 0 6px}
   .plan-card .plan-for{color:var(--muted);margin:0 0 18px;font-size:.98rem}
-  .price{font-size:2.15rem;font-weight:900;letter-spacing:-.032em;line-height:1.05}
+  .price{font-size:2.15rem;font-weight:800;letter-spacing:-.032em;line-height:1.05}
   .price small{font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:0}
-  .price-note{font-size:.9rem;color:var(--good);font-weight:600;margin:7px 0 0}
+  .price-note{font-size:.9rem;color:var(--ink);font-weight:600;margin:7px 0 0;display:flex;align-items:center;gap:8px}
+  .price-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);flex:none}
   .plan-card ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;position:relative;z-index:1}
   .plan-card li{display:flex;gap:10px;font-size:.96rem}
-  .plan-card li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
+  .plan-card li::before{content:"→";color:var(--ink);font-weight:700;flex:none}
   .limits{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
   .limits span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:.84rem;font-weight:600}
-  .limits span b{color:var(--brand)}
+  .limits span{box-shadow:inset 0 -3px 0 var(--signal)}
+  .limits span b{color:var(--ink)}
   .next-step{
-    margin-top:18px;background:var(--surface-2);border-radius:16px;padding:16px 18px;font-size:.95rem;position:relative;z-index:1;
+    margin-top:18px;background:var(--surface-2);border-radius:12px;padding:16px 18px;font-size:.95rem;position:relative;z-index:1;
   }
-  .next-step .ns-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600;display:block;margin-bottom:5px}
+  .next-step .ns-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700;display:block;margin-bottom:5px}
   .result-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
   .result-actions .btn{min-height:52px}
 </style>
@@ -249,16 +254,16 @@
 <style>
   /* ---------- abas de serviços ---------- */
   .tabs{
-    display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;
     padding:6px;width:max-content;max-width:100%;margin-bottom:clamp(26px,4vw,40px);position:relative;
   }
   .tab-btn{
     border:none;background:transparent;font:inherit;font-weight:700;font-size:.98rem;color:var(--muted);
-    padding:12px 22px;border-radius:999px;cursor:pointer;min-height:48px;white-space:nowrap;
+    padding:12px 22px;border-radius:9px;cursor:pointer;min-height:48px;white-space:nowrap;
     transition:color .25s,background .35s var(--ease);
   }
   .tab-btn:hover{color:var(--ink)}
-  .tab-btn[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--brand) 75%,transparent)}
+  .tab-btn[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:inset 0 -4px 0 var(--signal)}
   @media(max-width:640px){
     .tabs{width:100%}
     .tab-btn{flex:1;padding:12px 8px;font-size:.9rem}
@@ -273,20 +278,21 @@
   @media(max-width:1020px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:680px){.svc-grid{grid-template-columns:1fr}}
   .svc{
-    background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 26px;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 26px;
     display:flex;flex-direction:column;position:relative;
     transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
   }
-  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
-  .svc .svc-tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--ink)}
+  .svc .svc-tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  .svc .svc-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);flex:none}
   .svc h3{font-size:1.32rem;letter-spacing:-.02em;line-height:1.18;margin:10px 0 6px}
   .svc .svc-for{color:var(--muted);font-size:.94rem;margin:0 0 18px}
   .svc .price{font-size:1.85rem}
   .svc ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
   .svc li{display:flex;gap:10px;font-size:.94rem}
-  .svc li::before{content:"→";color:var(--brand);font-weight:700;flex:none}
+  .svc li::before{content:"→";color:var(--ink);font-weight:700;flex:none}
   .svc .limits{margin-top:auto;padding-top:20px}
-  .svc.highlight{border:2px solid var(--brand)}
+  .svc.highlight{border:2px solid var(--ink)}
   .svc .badge{position:absolute;top:-14px;left:22px;background:var(--signal);color:var(--signal-ink);font-weight:800;font-size:.76rem;padding:6px 14px;border-radius:999px;letter-spacing:.02em;z-index:1}
 
   /* jornada evolutiva (aba) */
@@ -297,28 +303,26 @@
   }
   .stage:last-child{border-bottom:0}
   .stage-num{
-    width:58px;height:58px;border-radius:18px;background:var(--surface);border:2px solid var(--line);
-    display:grid;place-items:center;font-size:1.45rem;font-weight:900;letter-spacing:-.03em;color:var(--brand);
-    transition:transform .35s var(--ease),border-color .3s,background .3s,color .3s;
+    width:58px;height:58px;border-radius:10px;background:#111111;border:1px solid #2c2c2c;
+    display:grid;place-items:center;font-size:1.45rem;font-weight:800;letter-spacing:-.03em;color:#ffffff;
+    box-shadow:inset 0 -4px 0 var(--signal);
+    transition:transform .35s var(--ease);
   }
-  .stage:hover .stage-num{transform:rotate(-5deg) scale(1.06);border-color:var(--brand)}
+  .stage:hover .stage-num{transform:translateY(-4px)}
   .stage.final .stage-num{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
   .stage h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2;margin:4px 0 4px}
-  .stage .stage-range{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--brand);letter-spacing:.04em}
+  .stage .stage-range{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.06em}
   .stage .pain{color:var(--muted);margin:10px 0 0;font-size:.97rem}
   .stage .pain b{color:var(--ink)}
-  .stage-detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;align-self:start}
-  .stage-detail .sd-label{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:8px}
+  .stage-detail{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;align-self:start}
+  .stage-detail .sd-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:8px}
   .stage-detail .sd-svcs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-  .stage-detail .sd-svcs span{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700}
-  :root[data-theme="dark"] .stage-detail .sd-svcs span{color:var(--ink)}
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .stage-detail .sd-svcs span{color:var(--ink)}
-  }
+  .stage-detail .sd-svcs span{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+  .stage-detail .sd-svcs span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);flex:none}
   .stage-detail p{margin:0;font-size:.95rem;color:var(--muted)}
   .stage-detail p b{color:var(--ink)}
   .stage-detail .sd-next{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem}
-  .stage-detail .sd-next b{color:var(--good)}
+  .stage-detail .sd-next b{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:3px}
   @media(max-width:820px){
     .stage{grid-template-columns:58px minmax(0,1fr)}
     .stage-detail{grid-column:1 / -1}
@@ -331,8 +335,9 @@
   .box h3{margin:0 0 16px;font-size:1.25rem;letter-spacing:-.01em}
   .box ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .box li{display:flex;gap:11px;font-size:.97rem}
-  .box li .ic{flex:none;font-weight:800}
-  .box .yes .ic{color:var(--good)} .box .no .ic{color:#d64545}
+  .box li .ic{flex:none;font-weight:800;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:.82rem;margin-top:1px}
+  .box .yes .ic{background:var(--signal);color:var(--signal-ink)}
+  .box .no .ic{background:var(--surface-2);color:var(--muted)}
   .box li span{color:var(--muted)}
   .box li b{font-weight:700}
 
@@ -340,23 +345,24 @@
   .faq details{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font-size:1.5rem;color:var(--brand);font-weight:400;transition:transform .35s var(--ease);flex:none}
-  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq summary::after{content:"+";font-size:1.3rem;color:var(--ink);font-weight:600;transition:transform .35s var(--ease),background .25s;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center}
+  .faq details[open] summary::after{transform:rotate(45deg);background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
   .faq details p{margin:0 4px 22px;color:var(--muted);max-width:46em}
 
   /* CTA */
-  .cta{background:var(--brand);color:var(--brand-ink);border-radius:32px;padding:clamp(36px,6vw,72px);position:relative;overflow:hidden}
-  .cta::before,.cta::after{content:"";position:absolute;border:2px solid color-mix(in srgb,var(--brand-ink) 22%,transparent);border-radius:50%}
-  .cta::before{width:340px;height:340px;right:-110px;top:-150px}
-  .cta::after{width:200px;height:200px;right:60px;bottom:-130px}
-  .cta h2{color:var(--brand-ink);margin-top:0;max-width:16em;position:relative;z-index:1}
-  .cta p{color:color-mix(in srgb,var(--brand-ink) 84%,transparent);max-width:38em;font-size:1.06rem;position:relative;z-index:1}
-  .cta .btn{background:var(--signal);color:var(--signal-ink);position:relative;z-index:1;margin-top:12px}
+  .cta{background:#111111;color:#ffffff;border:1px solid #2c2c2c;border-radius:16px;padding:clamp(36px,6vw,72px);position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;width:16px;height:16px;background:var(--signal);border-radius:50%;right:clamp(24px,5vw,56px);top:clamp(24px,5vw,48px)}
+  .cta h2{color:#ffffff;margin-top:0;max-width:16em;position:relative;z-index:1}
+  .cta h2::before{content:"";display:block;width:44px;height:6px;border-radius:3px;background:var(--signal);margin-bottom:22px}
+  .cta p{color:#d8d8d2;max-width:38em;font-size:1.06rem;position:relative;z-index:1}
+  .cta .btn{background:var(--signal);color:var(--signal-ink);position:relative;z-index:1;margin-top:12px;box-shadow:inset 0 -4px 0 #ffffff}
   .cta .btn:hover{transform:translateY(-3px)}
 
   footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.9rem}
   .foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
-  footer a{font-weight:600;color:var(--brand);text-decoration:none;padding:8px 0;display:inline-block}
+  footer a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:4px;padding:8px 0;display:inline-block}
+  .foot-brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:700;line-height:1.3}
+  .foot-brand small{display:block;color:var(--muted);font-weight:500}
 
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -370,9 +376,9 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brandmark" href="#topo" aria-label="Mauricio Rodrigues — início">
-      <span class="steps-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>Mauricio Rodrigues<small>CONSULTORIA DE MARKETPLACES</small></span>
+    <a class="brandmark" href="#topo" aria-label="MR Consultoria de Marketplaces — início">
+      <span class="mr-logo" aria-hidden="true">MR<i>.</i></span>
+      <span>MR Consultoria<small>DE MARKETPLACES</small></span>
     </a>
     <nav aria-label="Seções">
       <a href="#descobrir">Descobrir meu plano</a>
@@ -390,14 +396,14 @@
   <!-- HERO -->
   <div class="hero">
     <div class="wrap">
-      <span class="kicker">Mercado Livre · Shopee · Marketplaces</span>
-      <h1>Em que ponto da jornada <span class="hl">sua loja está?</span></h1>
-      <p class="lead">Responda algumas perguntas só clicando nas opções. Você descobre sua posição na jornada — da operação inicial ao milhão em vendas — e o plano que se encaixa no seu momento, com escopo, limites e preço fechados.</p>
+      <span class="kicker">Para empresas começando a vender online</span>
+      <h1>Consultoria de marketplaces para quem está começando a <span class="hl">vender online</span>.</h1>
+      <p class="lead">Se a sua empresa ainda não sabe por onde começar, ou já vende sem saber a margem de cada produto e sem controle dos números, responda às perguntas abaixo. O resultado indica a etapa atual da operação e o plano correspondente, com escopo, limites e preço definidos.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#descobrir">Descobrir meu plano <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#servicos">Ver todos os serviços</a>
       </div>
-      <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ, direto com o especialista — sem camada de agência no meio.</p>
+      <p class="hero-note"><span class="dot" aria-hidden="true"></span> Atendimento PJ remoto, direto com Mauricio Rodrigues.</p>
 
       <div class="journey-strip" aria-label="Etapas da jornada da operação">
         <div class="js-head">
@@ -422,8 +428,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">Descubra seu plano</span>
-        <h2>Seis perguntas. Só clicar.</h2>
-        <p>Sem formulário, sem cadastro. Cada resposta aproxima a recomendação do seu momento real — e você pode voltar e mudar qualquer uma.</p>
+        <h2>Em que etapa sua operação está?</h2>
+        <p>São seis perguntas com opções clicáveis. Não é necessário preencher formulário nem fazer cadastro, e qualquer resposta pode ser alterada.</p>
       </div>
 
       <div class="flow reveal" id="flow">
@@ -444,7 +450,7 @@
       <div class="sec-head reveal">
         <span class="kicker">Todos os serviços</span>
         <h2>Planos com escopo, limite e preço fechados.</h2>
-        <p>Cada serviço é limitado por canais, produtos, reuniões e quem executa. Pedido fora do pacote vira aditivo fechado ou o próximo serviço — nunca favor no mesmo valor, para nenhum dos dois lados sair perdendo.</p>
+        <p>Cada serviço é limitado por canais, produtos, reuniões e responsável pela execução. Solicitações fora do pacote são tratadas como aditivo ou como o próximo serviço.</p>
       </div>
 
       <div class="tabs reveal" role="tablist" aria-label="Categorias de serviços">
@@ -778,8 +784,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">Limites claros</span>
-        <h2>Especialista de canal, não funcionário operacional.</h2>
-        <p>O que entra e o que não entra fica escrito antes de assinar. É isso que mantém o preço justo e a entrega sob controle — para os dois lados.</p>
+        <h2>O que entra e o que não entra em cada plano.</h2>
+        <p>Os limites de cada serviço são definidos antes da contratação, para que escopo, prazo e preço fiquem claros desde o início.</p>
       </div>
       <div class="split">
         <div class="box reveal">
@@ -787,7 +793,7 @@
           <ul class="yes">
             <li><span class="ic" aria-hidden="true">✓</span><div><b>Catálogo, anúncios e SEO</b> <span>— títulos, fotos orientadas, descrição e categoria.</span></div></li>
             <li><span class="ic" aria-hidden="true">✓</span><div><b>Precificação com margem</b> <span>— comissão, frete e custo dentro da conta, produto a produto.</span></div></li>
-            <li><span class="ic" aria-hidden="true">✓</span><div><b>Ads com leitura</b> <span>— campanhas acompanhadas por ACOS e ROAS, não por achismo.</span></div></li>
+            <li><span class="ic" aria-hidden="true">✓</span><div><b>Ads com leitura</b> <span>— campanhas acompanhadas por ACOS e ROAS.</span></div></li>
             <li><span class="ic" aria-hidden="true">✓</span><div><b>Reputação e indicadores</b> <span>— vendas, conversão, visitas e avaliações acompanhados.</span></div></li>
             <li><span class="ic" aria-hidden="true">✓</span><div><b>Relatório e prioridade</b> <span>— você sabe o que foi feito, o que mudou e o que vem depois.</span></div></li>
           </ul>
@@ -809,8 +815,8 @@
   <section id="duvidas" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">Dúvidas frequentes</span>
-        <h2>Antes de chamar, o essencial.</h2>
+        <span class="kicker">Dúvidas</span>
+        <h2>Perguntas frequentes</h2>
       </div>
       <div class="faq reveal">
         <details>
@@ -835,7 +841,7 @@
         </details>
         <details>
           <summary>Você atende quais canais?</summary>
-          <p>Foco principal em Mercado Livre, com atuação também em Shopee e outros marketplaces conforme a etapa da operação. O canal certo para o seu momento aparece no diagnóstico — não empurro canal que sua operação ainda não sustenta.</p>
+          <p>Foco principal em Mercado Livre, com atuação também em Shopee e outros marketplaces conforme a etapa da operação. A escolha do canal considera a etapa atual da operação e é definida no diagnóstico.</p>
         </details>
       </div>
     </div>
@@ -845,9 +851,9 @@
   <section id="contato" style="padding-top:0">
     <div class="wrap">
       <div class="cta reveal">
-        <h2>Descobriu sua etapa? Vamos conversar sobre o próximo passo.</h2>
-        <p>Me chame no LinkedIn contando em que ponto sua operação está — ou só diga o plano que o fluxo recomendou. Respondo direto, sem robô e sem camada de agência no meio.</p>
-        <a class="btn" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Falar com Mauricio no LinkedIn <span aria-hidden="true">→</span></a>
+        <h2>Entre em contato para definir o próximo passo.</h2>
+        <p>Envie uma mensagem pelo LinkedIn informando a etapa indicada no fluxo ou o serviço de interesse. O atendimento é feito diretamente por Mauricio Rodrigues.</p>
+        <a class="btn" href="https://www.linkedin.com/in/mauricio-rodrigues-sbc/" target="_blank" rel="noopener">Falar no LinkedIn <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -856,7 +862,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>Mauricio Rodrigues — Consultoria de Marketplaces · São Bernardo do Campo/SP · Atendimento PJ remoto</span>
+    <span class="foot-brand"><span class="mr-logo small" aria-hidden="true">MR<i>.</i></span><span>MR Consultoria de Marketplaces<small>São Bernardo do Campo/SP · Atendimento PJ remoto</small></span></span>
     <span>
       <a href="#descobrir">Descobrir meu plano</a> ·
       <a href="#servicos">Serviços</a> ·
